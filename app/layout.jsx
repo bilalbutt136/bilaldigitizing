@@ -105,7 +105,7 @@ export async function generateMetadata() {
       }
     },
     verification: {
-      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'BOvOmb7LJUUlzjbW8ms6yvV7UZa6tm7CYT1wHVfCOHc'
     }
   };
 }
