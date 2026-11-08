@@ -1,8 +1,9 @@
 export default function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bdigitizing.com';
+  const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bdigitizing.com';
+  const baseUrl = rawUrl.replace(/\/+$/, '');
   
   return [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
+    { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/order`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/embroidery-digitizing-studio`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/services/embroidery-digitizing`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
