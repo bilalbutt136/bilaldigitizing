@@ -9,6 +9,9 @@ export const revalidate = 3600;
 export const metadata = {
   title: 'Privacy Policy | BDigitizing',
   description: 'Privacy Policy for BDigitizing regarding data collection, payment processing, and user information.',
+  alternates: {
+    canonical: '/privacy'
+  }
 };
 
 export default async function PrivacyPolicyPage() {

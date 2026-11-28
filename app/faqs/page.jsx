@@ -575,7 +575,7 @@ export default function FAQsPage() {
             </Link>
 
             <a
-              href="mailto:orders@bdigitizing-pro.com"
+              href="mailto:support@bdigitizing.com"
               style={{
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid rgba(255, 255, 255, 0.2)',

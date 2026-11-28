@@ -1,12 +1,16 @@
 import HomePageClient from '../../src/components/public/HomePageClient';
 
-// A shareable, SEO-friendly URL for the Embroidery Digitizing homepage tab.
-// The existing /services/embroidery-digitizing route keeps its separate pricing page.
+// Dedicated paid-search landing URL for the Embroidery Digitizing homepage tab.
+// Kept noindex so it never cannibalizes / or /services/embroidery-digitizing in Google Search.
 export const metadata = {
   title: 'Embroidery Digitizing Services | DST, PES & EMB',
   description: 'Factory-grade embroidery digitizing with manual stitch pathing, commercial-ready DST, PES and EMB files, and professional sew-out samples.',
   alternates: {
-    canonical: '/embroidery-digitizing-studio'
+    canonical: '/services/embroidery-digitizing'
+  },
+  robots: {
+    index: false,
+    follow: true
   },
   openGraph: {
     title: 'Embroidery Digitizing Services | DST, PES & EMB',

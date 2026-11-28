@@ -1034,8 +1034,9 @@ export const HeroSection = () => {
                     {/* Original artwork: full resolution and uncropped */}
                     <img
                       src={getOptimizedImageUrl(currentImage.imageUrl, 1080)}
-                      alt={currentImage?.title || "Studio Showcase"}
-                      loading="lazy"
+                      alt={currentImage?.title ? `${currentImage.title}${currentImage?.category ? ` — ${currentImage.category} Sample` : ''}` : "BDigitizing Studio Embroidery & Patch Showcase"}
+                      loading="eager"
+                      fetchPriority="high"
                       decoding="async"
                       onError={(e) => {
                         e.currentTarget.onerror = null;

@@ -8,19 +8,20 @@ import { ErrorBoundary } from '../src/components/ErrorBoundary';
 import { ClientLayoutShell } from '../src/components/layout/ClientLayoutShell';
 import { fetchPublicCatalogServer } from '../src/lib/catalog/serverCatalog';
 import { getSiteBranding, brandingToSiteSettings } from '../src/lib/branding/serverBranding';
+import { buildOrganizationAndWebsiteGraph } from '../src/lib/seo/structuredData';
 
 const interFont = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   display: 'optional',
-  adjustFontFallback: true
+  adjustFontFallback: true,
 });
 
 const headingFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-plus-jakarta',
   display: 'optional',
-  adjustFontFallback: true
+  adjustFontFallback: true,
 });
 
 const getMetadataBase = () => {
@@ -139,10 +140,10 @@ export default async function RootLayout({ children }) {
     }
   };
 
-  const organizationLogoUrl = new URL(
-    branding.header_logo_url || '/logo.png',
-    getMetadataBase()
-  ).toString();
+  const structuredGraph = buildOrganizationAndWebsiteGraph({
+    branding,
+    siteSettings: catalogWithBranding?.siteSettings || {}
+  });
 
   const metaPixelId = String(
     catalogWithBranding?.siteSettings?.metaPixelId ||
@@ -182,21 +183,7 @@ export default async function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "BDigitizing Studio",
-              "url": process.env.NEXT_PUBLIC_SITE_URL || "https://bdigitizing.com",
-              "logo": organizationLogoUrl,
-              "description": "Premium Commercial Machine Embroidery Digitizing, Vector Art Tracing, & Custom Physical Patches.",
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "telephone": process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+1 (347) 915-4498",
-                "contactType": "Customer Service",
-                "areaServed": ["US", "GB", "CA", "AU"],
-                "availableLanguage": "English"
-              }
-            })
+            __html: JSON.stringify(structuredGraph)
           }}
         />
         <script

@@ -239,6 +239,9 @@ export const PortfolioPage = () => {
           </div>
 
           {/* Portfolio Grid */}
+          <h2 style={{ fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)', fontWeight: 900, textAlign: 'center', color: 'var(--color-text-primary)', margin: '0 0 1.5rem' }}>
+            {activeFilter === 'all' ? 'All Verified Production Samples' : `${CATEGORIES.find(c => c.key === activeFilter)?.label || 'Studio'} Samples`}
+          </h2>
           {filteredItems.length === 0 ? (
             <div className="card" style={{ padding: '4rem 2rem', textAlign: 'center', background: 'var(--bg-card)', border: '1.5px dashed var(--border-color)', borderRadius: '20px', maxWidth: '600px', margin: '0 auto' }}>
               <Sparkles size={40} style={{ color: 'var(--orange-500)', margin: '0 auto 1rem' }} />
@@ -315,7 +318,7 @@ export const PortfolioPage = () => {
                       }}>
                         <img
                           src={getOptimizedImageUrl(item.afterImg, 828)}
-                          alt={item.title || 'Portfolio Work'}
+                          alt={item.title && item.title !== 'Embroidery Digitizing' ? item.title : `${item.categoryLabel} Production Sample (${item.formats})`}
                           loading="lazy"
                           decoding="async"
                           onError={(e) => {

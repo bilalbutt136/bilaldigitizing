@@ -7,6 +7,8 @@ import { ServicesSection } from './ServicesSection';
 import { TrustStatsBar } from './TrustStatsBar';
 import { WhyChooseUs } from './WhyChooseUs';
 import { TestimonialsFAQ } from './TestimonialsFAQ';
+import { SeoGuideSection } from '../seo/SeoGuideSection';
+import { HOME_SEO_CONTENT } from '../../lib/seo/seoGuides';
 import { FinalCTA } from './FinalCTA';
 import { BDigitizingMobileApp } from '../mobile/BDigitizingMobileApp';
 import MobileWelcomeOffer from '../mobile/MobileWelcomeOffer';
@@ -87,6 +89,7 @@ export default function HomePageClient({ initialAppMode = false, initialAppTab =
           <TrustStatsBar />
           <WhyChooseUs />
           <TestimonialsFAQ />
+          <SeoGuideSection {...HOME_SEO_CONTENT} sectionId="home-seo-guide" />
           <FinalCTA />
         </>
       )}

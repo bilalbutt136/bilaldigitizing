@@ -7,6 +7,19 @@ import {
   FileCheck
 } from 'lucide-react';
 
+export const metadata = {
+  title: 'Upload Artwork & Order Digitizing, Vector or Patches',
+  description: 'Upload your logo or artwork to order commercial embroidery digitizing, manual vector redraws, or custom patches with instant pricing and fast delivery.',
+  alternates: {
+    canonical: '/order'
+  },
+  openGraph: {
+    title: 'Upload Artwork & Order Digitizing, Vector or Patches',
+    description: 'Upload your logo or artwork to order commercial embroidery digitizing, manual vector redraws, or custom patches with instant pricing and fast delivery.',
+    url: '/order'
+  }
+};
+
 export default async function OrderPage({ searchParams }) {
   const params = await searchParams;
   const rawService = params?.service || params?.type || null;

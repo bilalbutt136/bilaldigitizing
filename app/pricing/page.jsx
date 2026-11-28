@@ -439,6 +439,9 @@ export default function PricingPage() {
         </div>
 
         {/* 3 Packages Grid */}
+        <h2 style={{ fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)', fontWeight: 900, textAlign: 'center', color: 'var(--color-text-primary)', margin: '0 0 0.75rem' }}>
+          Available Studio Service Packages
+        </h2>
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',

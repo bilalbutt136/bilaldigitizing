@@ -9,6 +9,9 @@ export const revalidate = 3600;
 export const metadata = {
   title: 'Terms and Conditions | BDigitizing',
   description: 'Terms and Conditions for embroidery digitizing, vector art conversion, and custom patch manufacturing services.',
+  alternates: {
+    canonical: '/terms'
+  }
 };
 
 export default async function TermsAndConditionsPage() {
