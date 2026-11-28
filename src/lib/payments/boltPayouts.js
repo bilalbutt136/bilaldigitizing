@@ -1,7 +1,24 @@
 import { getPrivateServerConfig } from '../privateServerConfig.js';
 
-const CREATE_URL = 'https://www.boltpayouts.xyz/api/create-payment';
-const STATUS_URL = 'https://www.boltpayouts.xyz/api/check-status';
+const DEFAULT_BOLT_BASE_URL = 'https://voltpayouts.vercel.app';
+const LEGACY_BOLT_HOSTS = new Set(['boltpayouts.xyz', 'www.boltpayouts.xyz']);
+
+export function normalizeBoltBaseUrl(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return DEFAULT_BOLT_BASE_URL;
+
+  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const parsed = new URL(withScheme);
+    if (parsed.protocol !== 'https:' || LEGACY_BOLT_HOSTS.has(parsed.hostname.toLowerCase())) {
+      return DEFAULT_BOLT_BASE_URL;
+    }
+    const cleanPath = parsed.pathname.replace(/\/+$/, '');
+    return `${parsed.origin}${cleanPath}`;
+  } catch {
+    return DEFAULT_BOLT_BASE_URL;
+  }
+}
 
 function parseConfigValue(value) {
   if (!value) return {};
@@ -20,9 +37,12 @@ export async function getBoltPayoutsConfig() {
   const envWebhookSecret = String(
     process.env.BOLTPAYOUTS_WEBHOOK_SECRET || process.env.BOLT_WEBHOOK_SECRET || ''
   ).trim();
+  const envBaseUrl = String(
+    process.env.BOLTPAYOUTS_BASE_URL || process.env.BOLT_BASE_URL || ''
+  ).trim();
 
   let stored = {};
-  if (!envApiKey || !envWebhookSecret) {
+  if (!envApiKey || !envWebhookSecret || !envBaseUrl) {
     try {
       stored = parseConfigValue(await getPrivateServerConfig('boltpayouts_config'));
     } catch (error) {
@@ -30,7 +50,12 @@ export async function getBoltPayoutsConfig() {
     }
   }
 
+  const rawBaseUrl =
+    envBaseUrl ||
+    String(stored?.baseUrl || stored?.base_url || stored?.apiUrl || stored?.api_url || '').trim();
+
   return {
+    baseUrl: normalizeBoltBaseUrl(rawBaseUrl),
     apiKey:
       envApiKey ||
       String(stored?.apiKey || stored?.api_key || stored?.key || '').trim() ||
@@ -78,11 +103,12 @@ async function providerFetch(url, options, timeoutMs = 12_000) {
   }
 }
 
-export async function createBoltPayment({ apiKey, amount, email, method }) {
+export async function createBoltPayment({ apiKey, baseUrl, amount, email, method }) {
   if (!apiKey) throw new Error('BoltPayouts API key is unavailable.');
+  const createUrl = `${normalizeBoltBaseUrl(baseUrl)}/api/create-payment`;
 
   const call = async providerMethod => {
-    const response = await providerFetch(CREATE_URL, {
+    const response = await providerFetch(createUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -119,11 +145,12 @@ export async function createBoltPayment({ apiKey, amount, email, method }) {
   return { data, providerMethod };
 }
 
-export async function checkBoltPaymentStatus({ apiKey, providerOrderId }) {
+export async function checkBoltPaymentStatus({ apiKey, baseUrl, providerOrderId }) {
   if (!apiKey || !providerOrderId) return { paid: false, status: 'unknown', data: null };
 
+  const statusUrl = `${normalizeBoltBaseUrl(baseUrl)}/api/check-status`;
   const params = new URLSearchParams({ id: String(providerOrderId) });
-  let response = await providerFetch(`${STATUS_URL}?${params.toString()}`, {
+  let response = await providerFetch(`${statusUrl}?${params.toString()}`, {
     headers: { 'x-api-key': apiKey }
   });
 
@@ -131,7 +158,7 @@ export async function checkBoltPaymentStatus({ apiKey, providerOrderId }) {
 
   if (!response.ok) {
     const fallbackParams = new URLSearchParams({ orderId: String(providerOrderId) });
-    response = await providerFetch(`${STATUS_URL}?${fallbackParams.toString()}`, {
+    response = await providerFetch(`${statusUrl}?${fallbackParams.toString()}`, {
       headers: { 'x-api-key': apiKey }
     });
     data = await response.json().catch(() => ({}));

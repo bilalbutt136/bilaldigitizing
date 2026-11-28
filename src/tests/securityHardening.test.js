@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { resolveAuthoritativePayment, PaymentAuthorizationError } from '../lib/payments/paymentAuthorization.js';
-import { formatBoltAmount } from '../lib/payments/boltPayouts.js';
+import { formatBoltAmount, normalizeBoltBaseUrl } from '../lib/payments/boltPayouts.js';
 import { canAccessConversation } from '../lib/chat/authorization.js';
 import { sanitizeCmsHtml } from '../lib/sanitizeHtml.js';
 
@@ -266,15 +266,24 @@ describe('Security Hardening Regression Coverage', () => {
     const helper = fs.readFileSync('src/lib/payments/boltPayouts.js', 'utf8');
 
     assert.match(createRoute, /getBoltPayoutsConfig/);
+    assert.match(createRoute, /baseUrl:\s*config\.baseUrl/);
     assert.equal(createRoute.includes("from('site_config')"), false);
     assert.match(statusRoute, /getServerAuthUser/);
     assert.match(statusRoute, /Authentication required/);
+    assert.match(statusRoute, /baseUrl:\s*config\.baseUrl/);
     assert.equal(statusRoute.includes("from('site_config')"), false);
     assert.match(webhookRoute, /timingSafeEqual/);
     assert.equal(webhookRoute.includes("from('site_config')"), false);
     assert.match(helper, /privateServerConfig/);
     assert.match(helper, /settle_wallet_deposit_once/);
     assert.match(helper, /provider_reference/);
+    assert.equal(helper.includes('https://www.boltpayouts.xyz/api/'), false);
+    assert.equal(normalizeBoltBaseUrl(), 'https://voltpayouts.vercel.app');
+    assert.equal(normalizeBoltBaseUrl('https://www.boltpayouts.xyz'), 'https://voltpayouts.vercel.app');
+    assert.equal(normalizeBoltBaseUrl('https://boltpayouts.xyz/'), 'https://voltpayouts.vercel.app');
+    assert.equal(normalizeBoltBaseUrl('http://insecure.example.com'), 'https://voltpayouts.vercel.app');
+    assert.equal(normalizeBoltBaseUrl('https://voltpayouts.vercel.app/'), 'https://voltpayouts.vercel.app');
+    assert.equal(normalizeBoltBaseUrl('https://custom.gateway.example.com/'), 'https://custom.gateway.example.com');
   });
 
 });

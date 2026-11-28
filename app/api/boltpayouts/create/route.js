@@ -75,6 +75,7 @@ async function POST_impl(request) {
     const method = normalizeBoltMethod(body.method || 'card');
     const { data: providerData, providerMethod } = await createBoltPayment({
       apiKey: config.apiKey,
+      baseUrl: config.baseUrl,
       amount: providerAmount,
       email: payment.targetEmail,
       method

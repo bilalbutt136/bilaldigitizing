@@ -168,6 +168,7 @@ async function GET_impl(request) {
     try {
       const providerStatus = await checkBoltPaymentStatus({
         apiKey: config.apiKey,
+        baseUrl: config.baseUrl,
         providerOrderId
       });
 
