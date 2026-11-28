@@ -5,9 +5,31 @@ import Link from 'next/link';
 import { ChevronRight, Clock, User, Tag, ArrowRight } from 'lucide-react';
 import { supabase } from '../../src/lib/supabase/client';
 import { MASTER_DEFAULT_BLOGS, getBlogSlug } from '../../src/data/blogsData';
+import { JsonLd } from '../../src/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, getSiteBaseUrl } from '../../src/lib/seo/structuredData';
 
 export default function BlogsPage() {
   const [blogPosts, setBlogPosts] = useState(MASTER_DEFAULT_BLOGS);
+  const baseUrl = getSiteBaseUrl();
+  const breadcrumbSchema = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Blogs & Guides', path: '/blogs' }
+  ]);
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'BDigitizing Studio Technical Insights',
+    description: 'Technical guides on 3D puff cap digitizing, DST vs EMB vs PES formats, stitch underlay engineering, Pantone vector separations, and custom patch backings.',
+    url: `${baseUrl}/blogs`,
+    publisher: { '@id': `${baseUrl}/#organization` },
+    blogPost: blogPosts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: `${baseUrl}/blogs/${getBlogSlug(post)}`,
+      datePublished: post.publishedDate || '2026-08-15T00:00:00Z',
+      author: { '@type': 'Person', name: post.author || 'Master Bilal' }
+    }))
+  };
 
   useEffect(() => {
     const fetchBlogs = async () => {
@@ -25,6 +47,8 @@ export default function BlogsPage() {
 
   return (
     <div style={{ background: 'var(--bg-main)', color: 'var(--color-text-primary)', minHeight: '100vh', paddingBottom: '6rem' }}>
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={blogSchema} />
 
       {/* Blog Header Hero */}
       <div style={{ background: 'var(--hero-bg, var(--bg-surface, #0f172a))', padding: 'clamp(2.5rem, 5vh, 4rem) 1.25rem', textAlign: 'center', color: 'var(--hero-text-primary, var(--color-text-primary))', borderBottom: '1px solid var(--border-color)' }}>

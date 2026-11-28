@@ -10,19 +10,19 @@ import { PATCHES_SEO_CONTENT } from '../../src/lib/seo/seoGuides';
 export const revalidate = 300;
 
 export const metadata = {
-  title: 'Custom Embroidered, Woven & 3D PVC Patches | BDigitizing',
+  title: 'Custom Embroidered, Woven & 3D PVC Patches',
   description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces. Free 12-hour digital proof, Velcro or iron-on backing, and worldwide air delivery.',
   alternates: {
     canonical: '/custom-patches'
   },
   openGraph: {
-    title: 'Custom Embroidered, Woven & 3D PVC Patches | BDigitizing',
+    title: 'Custom Embroidered, Woven & 3D PVC Patches',
     description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces. Free 12-hour digital proof, Velcro or iron-on backing, and worldwide air delivery.',
     url: '/custom-patches'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Embroidered, Woven & 3D PVC Patches | BDigitizing',
+    title: 'Custom Embroidered, Woven & 3D PVC Patches',
     description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces. Free 12-hour digital proof, Velcro or iron-on backing, and worldwide air delivery.'
   }
 };

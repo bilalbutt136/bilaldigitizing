@@ -7,7 +7,7 @@ import { sanitizeCmsHtml } from '../../src/lib/sanitizeHtml';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Privacy Policy | BDigitizing',
+  title: 'Privacy Policy',
   description: 'Privacy Policy for BDigitizing regarding data collection, payment processing, and user information.',
   alternates: {
     canonical: '/privacy'

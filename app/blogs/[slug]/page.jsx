@@ -1,3 +1,4 @@
+/* oxlint-disable react/only-export-components -- Next.js App Router pages export metadata helpers alongside the component */
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';

@@ -7,7 +7,7 @@ import { sanitizeCmsHtml } from '../../src/lib/sanitizeHtml';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Terms and Conditions | BDigitizing',
+  title: 'Terms and Conditions',
   description: 'Terms and Conditions for embroidery digitizing, vector art conversion, and custom patch manufacturing services.',
   alternates: {
     canonical: '/terms'
