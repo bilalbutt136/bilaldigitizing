@@ -36,7 +36,7 @@ export const TestimonialsFAQ = () => {
     : activeTestimonials.filter(t => !String(t.service || '').toLowerCase().includes('patch'));
 
   return (
-    <section id="testimonials" style={{ padding: '5.5rem 0', background: 'transparent', position: 'relative' }}>
+    <section id="testimonials" style={{ padding: '3.75rem 0', background: 'transparent', position: 'relative' }}>
       <div className="container">
         
         {/* Testimonials Block */}

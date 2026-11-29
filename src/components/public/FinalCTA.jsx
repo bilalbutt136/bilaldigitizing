@@ -50,7 +50,7 @@ export const FinalCTA = () => {
       width: '100%',
       backgroundColor: 'var(--cta-bg)',
       position: 'relative',
-      padding: '6rem 0',
+      padding: '4.5rem 0',
       overflow: 'hidden',
       display: 'flex',
       flexDirection: 'column',

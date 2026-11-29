@@ -173,20 +173,20 @@ export const WhyChooseUs = () => {
     : activeDefaultSteps;
 
   return (
-    <section id="why-choose-us" style={{ padding: '5.5rem 0', background: 'transparent', position: 'relative' }}>
+    <section id="why-choose-us" style={{ padding: '3.75rem 0', background: 'transparent', position: 'relative' }}>
       <style>{`
         .vip-trust-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
           gap: 1.5rem;
-          margin-bottom: 5.5rem;
+          margin-bottom: 3.5rem;
         }
         .vip-trust-card {
           position: relative;
           background: var(--color-surface, var(--bg-card));
           border: 1.5px solid var(--color-border, var(--border-color));
           border-radius: 20px;
-          padding: 2rem 1.75rem;
+          padding: 1.75rem 1.5rem;
           transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           display: flex;
           flex-direction: column;

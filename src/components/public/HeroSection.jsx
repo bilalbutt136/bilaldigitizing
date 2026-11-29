@@ -615,62 +615,8 @@ export const HeroSection = () => {
 
       <div className="container" style={{ position: 'relative', zIndex: 1, maxWidth: '1380px', width: '100%', boxSizing: 'border-box' }}>
 
-        {/* Top Navigation Tabs Switcher (Embroidery & Custom Patches Focus) */}
-        <div className="vip-hero-duplicate-tabs" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 'clamp(0.85rem, 1.8vw, 1.25rem)', width: '100%' }}>
-          <div
-            className="hero-nav-tabs-wrapper"
-            style={{
-              display: 'inline-flex',
-              background: 'var(--hero-tabs-bg, var(--color-surface))',
-              border: '1px solid var(--hero-tabs-border, var(--color-border))',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
-              padding: '0.28rem',
-              borderRadius: '9999px',
-              boxShadow: 'var(--shadow-sm)',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: '0.25rem',
-              maxWidth: '100%',
-              boxSizing: 'border-box'
-            }}
-          >
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const isSelected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  className="hero-nav-tab-btn"
-                  data-active={isSelected ? 'true' : 'false'}
-                  onClick={() => handleTabClick(tab.id)}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    padding: '0.48rem 1.2rem',
-                    borderRadius: '9999px',
-                    border: 'none',
-                    background: isSelected
-                      ? 'linear-gradient(135deg, var(--color-secondary), var(--color-primary))'
-                      : 'transparent',
-                    color: isSelected ? 'var(--color-text-on-primary, #ffffff)' : 'var(--hero-tabs-text, var(--color-text-primary))',
-                    fontWeight: isSelected ? 800 : 700,
-                    fontSize: '0.84rem',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                    boxShadow: isSelected ? '0 4px 14px var(--color-primary-glow)' : 'none'
-                  }}
-                >
-                  <Icon size={14} style={{ color: isSelected ? 'inherit' : 'var(--hero-tabs-icon, var(--color-primary))', opacity: isSelected ? 1 : 0.9 }} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-        </div>
+        {/* Single Flagship Embroidery Focus - Navigation Tabs Retired */}
+        <div className="vip-hero-duplicate-tabs" style={{ display: 'none' }} aria-hidden="true" />
 
         {/* 2-Column Hero Dynamic Presentation (Balanced 50/50 Grid - Aligned to Center) */}
         <div className="hero-grid-layout" style={{

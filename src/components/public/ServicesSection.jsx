@@ -102,7 +102,7 @@ export const ServicesSection = () => {
     <section
       id="services"
       style={{
-        padding: '4.5rem 0 5.5rem',
+        padding: '3.5rem 0 4.25rem',
         background: 'transparent',
         color: 'var(--text-main)',
         fontFamily: 'var(--font-body, "Inter", sans-serif)',
