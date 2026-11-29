@@ -180,9 +180,9 @@ export const ServicesSection = () => {
                   className="card"
                   style={{
                     background: 'var(--color-surface, var(--bg-card))',
-                    border: '1.5px solid var(--color-border)',
-                    borderRadius: '20px',
-                    padding: '1.85rem 1.75rem',
+                    border: '2px solid var(--color-border)',
+                    borderRadius: '22px',
+                    padding: '2.1rem 1.85rem',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -193,46 +193,46 @@ export const ServicesSection = () => {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
                       <div
                         style={{
-                          width: '42px',
-                          height: '42px',
+                          width: '44px',
+                          height: '44px',
                           borderRadius: '12px',
                           background: 'var(--color-primary-light)',
-                          border: '1px solid var(--color-border)',
+                          border: '1.5px solid var(--color-border)',
                           color: 'var(--color-primary)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center'
                         }}
                       >
-                        <Layers size={20} />
+                        <Layers size={22} />
                       </div>
                       <span
                         style={{
-                          fontSize: '0.73rem',
+                          fontSize: '0.76rem',
                           fontWeight: 850,
                           background: 'var(--color-primary-light)',
                           color: 'var(--color-primary)',
                           border: '1px solid var(--color-border)',
-                          padding: '0.28rem 0.72rem',
+                          padding: '0.32rem 0.8rem',
                           borderRadius: '9999px',
-                          letterSpacing: '0.04em',
+                          letterSpacing: '0.05em',
                           textTransform: 'uppercase'
                         }}
                       >
                         {spec.badge}
                       </span>
                     </div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--color-text-primary)', marginBottom: '0.5rem', letterSpacing: '-0.015em' }}>
+                    <h3 style={{ fontSize: '1.32rem', fontWeight: 900, color: 'var(--color-text-primary)', marginBottom: '0.55rem', letterSpacing: '-0.015em' }}>
                       {spec.title}
                     </h3>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.55, marginBottom: '1.1rem' }}>
+                    <p style={{ fontSize: '0.93rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '1.15rem' }}>
                       {spec.desc}
                     </p>
                   </div>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.45rem' }}>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.5rem' }}>
                     {spec.bullets.map((pt) => (
-                      <li key={pt} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--color-text-primary)', fontWeight: 600 }}>
-                        <CheckCircle2 size={15} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
+                      <li key={pt} style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontSize: '0.88rem', color: 'var(--color-text-primary)', fontWeight: 650 }}>
+                        <CheckCircle2 size={16} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -242,25 +242,25 @@ export const ServicesSection = () => {
             </div>
 
             {/* Direct Action Strip */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '4rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '2.85rem' }}>
               <Link
                 href="/order?service=embroidery&source=get_started"
                 className="btn-vip-primary"
-                style={{ padding: '0.88rem 1.75rem', fontSize: '0.95rem', textDecoration: 'none' }}
+                style={{ padding: '0.95rem 2rem', fontSize: '1rem', fontWeight: 850, borderRadius: '12px', textDecoration: 'none' }}
               >
                 <span>Start Embroidery Order</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={17} />
               </Link>
               <Link
                 href="/services/embroidery-digitizing"
                 className="btn btn-outline"
                 style={{
-                  padding: '0.88rem 1.45rem',
-                  borderRadius: '0.75rem',
+                  padding: '0.95rem 1.75rem',
+                  borderRadius: '12px',
                   borderColor: 'var(--color-border)',
                   color: 'var(--color-text-primary)',
-                  fontWeight: 700,
-                  fontSize: '0.92rem',
+                  fontWeight: 800,
+                  fontSize: '0.96rem',
                   textDecoration: 'none',
                   display: 'inline-flex',
                   alignItems: 'center',

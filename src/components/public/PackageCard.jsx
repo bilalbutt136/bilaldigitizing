@@ -108,15 +108,15 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
       }}
       style={{
         background: 'var(--color-surface, #ffffff)',
-        border: isPopular ? `2px solid ${tierTheme.color}` : '1.5px solid var(--color-border)',
-        borderRadius: '18px',
-        padding: '1.75rem 1.4rem 1.35rem',
+        border: isPopular ? `2.5px solid ${tierTheme.color}` : '2px solid var(--color-border)',
+        borderRadius: '22px',
+        padding: '2.1rem 1.65rem 1.6rem',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         height: '100%',
-        boxShadow: isPopular ? `0 12px 30px ${tierTheme.glow}` : 'var(--shadow-sm)',
+        boxShadow: isPopular ? `0 14px 34px ${tierTheme.glow}` : 'var(--shadow-sm)',
         transform: isPopular ? 'translateY(-4px)' : 'none',
         transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
         cursor: 'pointer',
@@ -127,20 +127,20 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
       {badgeText && (
         <span style={{
           position: 'absolute',
-          top: '-12px',
+          top: '-13px',
           left: '50%',
           transform: 'translateX(-50%)',
           background: tierTheme.color,
           color: '#ffffff',
-          padding: '0.25rem 1rem',
+          padding: '0.32rem 1.25rem',
           borderRadius: '9999px',
-          fontSize: '0.7rem',
+          fontSize: '0.78rem',
           fontWeight: 900,
-          letterSpacing: '0.06em',
+          letterSpacing: '0.07em',
           textTransform: 'uppercase',
           whiteSpace: 'nowrap',
           zIndex: 20,
-          boxShadow: `0 4px 12px ${tierTheme.glow}`
+          boxShadow: `0 4px 14px ${tierTheme.glow}`
         }}>
           {badgeText}
         </span>
@@ -148,15 +148,15 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
 
       <div>
         {/* Header with Icon and Category Tag */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.85rem' }}>
-          <div style={{ background: tierTheme.bgLight, color: tierTheme.color, padding: '0.5rem', borderRadius: '10px', display: 'flex', flexShrink: 0 }}>
-            <IconComp size={20} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.95rem' }}>
+          <div style={{ background: tierTheme.bgLight, color: tierTheme.color, padding: '0.6rem', borderRadius: '12px', display: 'flex', flexShrink: 0 }}>
+            <IconComp size={22} />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ fontSize: '0.68rem', fontWeight: 800, color: tierTheme.color, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 850, color: tierTheme.color, textTransform: 'uppercase', letterSpacing: '0.06em', display: 'block' }}>
               {tierTheme.serviceLabel} · #{idx + 1}
             </span>
-            <h3 style={{ fontSize: '1.125rem', fontFamily: 'var(--font-heading, "Inter", sans-serif)', fontWeight: 900, margin: '0.1rem 0 0', color: 'var(--color-text-primary)', lineHeight: 1.25, minHeight: '2.8rem', display: 'flex', alignItems: 'center' }}>
+            <h3 style={{ fontSize: '1.25rem', fontFamily: 'var(--font-heading, "Inter", sans-serif)', fontWeight: 900, margin: '0.15rem 0 0', color: 'var(--color-text-primary)', lineHeight: 1.25, minHeight: '2.8rem', display: 'flex', alignItems: 'center' }}>
               {cat.title}
             </h3>
 
@@ -167,20 +167,20 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
                 <div style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.35rem',
+                  gap: '0.4rem',
                   background: tierTheme.bgLight,
                   color: tierTheme.color,
-                  border: `1px solid ${tierTheme.border}`,
-                  padding: '0.22rem 0.6rem',
-                  borderRadius: '7px',
-                  fontSize: '0.76rem',
-                  fontWeight: 800,
+                  border: `1.5px solid ${tierTheme.border}`,
+                  padding: '0.28rem 0.75rem',
+                  borderRadius: '9px',
+                  fontSize: '0.82rem',
+                  fontWeight: 850,
                   marginTop: '0.45rem',
                   marginBottom: '0.35rem'
                 }}>
                   <span>📏</span>
                   <span>Max Size: <strong>{sizeInfo.limit}</strong></span>
-                  <span style={{ opacity: 0.85, fontWeight: 700, fontSize: '0.72rem' }}>• {sizeInfo.label}</span>
+                  <span style={{ opacity: 0.85, fontWeight: 750, fontSize: '0.76rem' }}>• {sizeInfo.label}</span>
                 </div>
               );
             })()}
@@ -188,40 +188,40 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
         </div>
 
         {descriptionText && (
-          <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '1rem', lineHeight: 1.45, minHeight: '2.8rem' }}>
+          <p style={{ fontSize: '0.84rem', color: 'var(--color-text-muted)', marginBottom: '1.1rem', lineHeight: 1.5, minHeight: '2.8rem' }}>
             {descriptionText}
           </p>
         )}
 
         {/* Price Box - Centered in the middle */}
         <div style={{
-          marginBottom: '1.15rem',
-          padding: '0.85rem 1rem',
+          marginBottom: '1.25rem',
+          padding: '1.1rem 1.25rem',
           background: 'var(--color-surface-elevated, var(--bg-surface))',
-          borderRadius: '12px',
-          border: '1px solid var(--color-border)',
+          borderRadius: '16px',
+          border: '1.5px solid var(--color-border)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           textAlign: 'center'
         }}>
-          <div style={{ display: 'inline-flex', alignItems: 'baseline', justifyContent: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-            <div style={{ fontSize: '2.25rem', fontWeight: 900, color: tierTheme.color, lineHeight: 1, letterSpacing: '-0.03em' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'baseline', justifyContent: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <div style={{ fontSize: '2.65rem', fontWeight: 900, color: tierTheme.color, lineHeight: 1, letterSpacing: '-0.035em' }}>
               {displayRate}
             </div>
             {displayStrikePrice && (
-              <div style={{ fontSize: '1.1rem', color: 'var(--color-text-muted)', textDecoration: 'line-through', fontWeight: 700 }}>
+              <div style={{ fontSize: '1.2rem', color: 'var(--color-text-muted)', textDecoration: 'line-through', fontWeight: 700 }}>
                 {displayStrikePrice}
               </div>
             )}
             {promoPercent > 0 && (
-              <span style={{ fontSize: '0.72rem', padding: '0.18rem 0.5rem', borderRadius: '6px', background: '#ecfdf5', color: '#047857', fontWeight: 800, border: '1px solid #a7f3d0' }}>
+              <span style={{ fontSize: '0.78rem', padding: '0.22rem 0.6rem', borderRadius: '8px', background: '#ecfdf5', color: '#047857', fontWeight: 900, border: '1px solid #a7f3d0' }}>
                 {promoPercent}% OFF
               </span>
             )}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)', fontWeight: 800, marginTop: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.04em', textAlign: 'center' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', fontWeight: 850, marginTop: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'center' }}>
             {unitText}
           </div>
         </div>
@@ -233,7 +233,7 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
               <div style={{ background: 'var(--color-primary-light)', color: 'var(--color-primary)', padding: '0.15rem', borderRadius: '50%', marginTop: '2px', flexShrink: 0, display: 'flex' }}>
                 <CheckCircle size={13} />
               </div>
-              <span style={{ fontSize: '0.825rem', color: 'var(--color-text-primary)', fontWeight: 600, lineHeight: 1.35 }}>
+              <span style={{ fontSize: '0.88rem', color: 'var(--color-text-primary)', fontWeight: 650, lineHeight: 1.35 }}>
                 {feat}
               </span>
             </div>
@@ -242,7 +242,7 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
       </div>
 
       {/* Bottom Order CTA */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <button
           type="button"
           onClick={(e) => {
@@ -252,30 +252,30 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
           style={{
             width: '100%',
             justifyContent: 'center',
-            fontWeight: 800,
-            fontSize: '0.9rem',
-            padding: '0.75rem 1rem',
-            borderRadius: '10px',
+            fontWeight: 850,
+            fontSize: '0.98rem',
+            padding: '0.88rem 1.25rem',
+            borderRadius: '12px',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.4rem',
+            gap: '0.45rem',
             cursor: 'pointer',
             background: tierTheme.btnGradient,
             color: '#ffffff',
             border: 'none',
-            boxShadow: `0 4px 14px ${tierTheme.glow}`,
+            boxShadow: `0 6px 18px ${tierTheme.glow}`,
             transition: 'transform 0.2s ease'
           }}
           onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.02)'}
           onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
         >
           <span>{buttonText}</span>
-          <ArrowRight size={15} />
+          <ArrowRight size={17} />
         </button>
 
         {turnaroundText && (
-          <div style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--color-text-muted)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem' }}>
-            <Clock size={13} style={{ color: tierTheme.color }} /> Express Delivery: {turnaroundText}
+          <div style={{ textAlign: 'center', fontSize: '0.82rem', color: 'var(--color-text-muted)', fontWeight: 750, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', marginTop: '0.2rem' }}>
+            <Clock size={14} style={{ color: tierTheme.color }} /> Express Delivery: {turnaroundText}
           </div>
         )}
       </div>

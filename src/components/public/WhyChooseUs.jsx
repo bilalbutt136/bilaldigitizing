@@ -184,9 +184,9 @@ export const WhyChooseUs = () => {
         .vip-trust-card {
           position: relative;
           background: var(--color-surface, var(--bg-card));
-          border: 1.5px solid var(--color-border, var(--border-color));
-          border-radius: 20px;
-          padding: 1.75rem 1.5rem;
+          border: 2px solid var(--color-border, var(--border-color));
+          border-radius: 22px;
+          padding: 2rem 1.65rem;
           transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           display: flex;
           flex-direction: column;
@@ -220,8 +220,8 @@ export const WhyChooseUs = () => {
         .vip-step-card {
           position: relative;
           background: var(--color-surface, var(--bg-card));
-          border: 1.5px solid var(--color-border, var(--border-color));
-          border-radius: 20px;
+          border: 2px solid var(--color-border, var(--border-color));
+          border-radius: 22px;
           padding: 2.25rem 1.75rem;
           transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           display: flex;
@@ -311,10 +311,10 @@ export const WhyChooseUs = () => {
                   {item.badge}
                 </span>
               </div>
-              <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--navy-950)', marginBottom: '0.45rem', letterSpacing: '-0.015em' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--navy-950)', marginBottom: '0.45rem', letterSpacing: '-0.015em' }}>
                 {item.title}
               </h3>
-              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.55, margin: 0 }}>
+              <p style={{ fontSize: '0.94rem', fontWeight: 550, color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
                 {item.description || item.desc}
               </p>
             </div>
@@ -376,11 +376,11 @@ export const WhyChooseUs = () => {
                   </div>
                 </div>
 
-                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--navy-950)', marginBottom: '0.45rem', letterSpacing: '-0.015em', lineHeight: 1.35 }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--navy-950)', marginBottom: '0.45rem', letterSpacing: '-0.015em', lineHeight: 1.35 }}>
                   {item.title}
                 </h3>
 
-                <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.55, margin: 0 }}>
+                <p style={{ fontSize: '0.94rem', fontWeight: 550, color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
                   {item.description || item.desc}
                 </p>
               </div>

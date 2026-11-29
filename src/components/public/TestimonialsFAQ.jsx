@@ -67,13 +67,13 @@ export const TestimonialsFAQ = () => {
                   className="card"
                   style={{
                     background: 'var(--bg-card)',
-                    padding: '2.25rem 2rem',
-                    borderRadius: '20px',
-                    boxShadow: 'var(--shadow-sm)',
+                    padding: '2.35rem 2.1rem',
+                    borderRadius: '22px',
+                    boxShadow: 'var(--shadow-md)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    border: '1px solid var(--border-color)',
+                    border: '2px solid var(--color-border)',
                     position: 'relative'
                   }}
                 >
@@ -98,7 +98,7 @@ export const TestimonialsFAQ = () => {
                         {serviceLabel}
                       </span>
                     </div>
-                    <p style={{ color: 'var(--color-text-secondary, var(--navy-800))', fontSize: '0.975rem', lineHeight: 1.65, marginBottom: '2rem', fontStyle: 'italic' }}>
+                    <p style={{ color: 'var(--color-text-secondary, var(--navy-800))', fontSize: '1.02rem', fontWeight: 550, lineHeight: 1.65, marginBottom: '2rem', fontStyle: 'italic' }}>
                       "{t.comment}"
                     </p>
                   </div>
@@ -108,32 +108,32 @@ export const TestimonialsFAQ = () => {
                       <img 
                         src={t.avatar} 
                         alt={t.name} 
-                        style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--color-border)' }}
+                        style={{ width: '46px', height: '46px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--color-border)' }}
                       />
                     ) : (
                       <div style={{
-                        width: '44px',
-                        height: '44px',
+                        width: '46px',
+                        height: '46px',
                         borderRadius: '50%',
                         background: 'linear-gradient(135deg, var(--color-secondary), var(--color-primary))',
                         color: 'var(--color-text-on-primary, #ffffff)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        fontWeight: 800,
-                        fontSize: '1.05rem',
+                        fontWeight: 900,
+                        fontSize: '1.1rem',
                         border: '2px solid var(--color-border)',
-                        boxShadow: '0 2px 6px var(--color-primary-glow)',
+                        boxShadow: '0 2px 8px var(--color-primary-glow)',
                         flexShrink: 0
                       }}>
                         {(t.name || 'U').charAt(0).toUpperCase()}
                       </div>
                     )}
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--color-text-primary, var(--navy-950))', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                        {t.name} <CheckCircle2 size={14} style={{ color: 'var(--color-success, #10b981)' }} />
+                      <div style={{ fontWeight: 900, fontSize: '0.98rem', color: 'var(--color-text-primary, var(--navy-950))', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                        {t.name} <CheckCircle2 size={15} style={{ color: 'var(--color-success, #10b981)' }} />
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted, var(--text-muted))', fontWeight: 600 }}>{t.role}</div>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--color-text-muted, var(--text-muted))', fontWeight: 650 }}>{t.role}</div>
                     </div>
                   </div>
                 </div>
