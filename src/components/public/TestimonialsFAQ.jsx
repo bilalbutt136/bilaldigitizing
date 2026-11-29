@@ -13,7 +13,7 @@ export const TestimonialsFAQ = () => {
 
   const dbSettings = homePageConfig?.settings || {};
   const testTitle = dbSettings.testimonials_title || 'Trusted by Commercial Embroiderers & Apparel Brands';
-  const testSub = dbSettings.testimonials_sub || 'From complex 3D puff cap digitizing to factory-direct custom patches, commercial apparel shops trust our precision on every run.';
+  const testSub = dbSettings.testimonials_sub || 'From complex 3D puff cap digitizing to crisp left chest polo logos, commercial embroidery shops trust our stitch precision on every run.';
 
   const mappedTestimonials = (appState.testimonials || []).map(t => ({
     name: t.client_name || t.name || 'Verified Client',
@@ -25,10 +25,10 @@ export const TestimonialsFAQ = () => {
     isActive: t.is_active !== false
   }));
 
-  // Filter testimonials based on category or show all active
+  // Filter testimonials based on category; keep the main homepage focused strictly on Embroidery Digitizing
   const activeTestimonials = mappedTestimonials.filter(t => t.isActive && !String(t.service || '').toLowerCase().includes('vector'));
   const filteredTestimonials = activeTestimonials.filter(t => {
-    if (activeTab === 'all') return true;
+    if (activeTab === 'all') return !String(t.service || '').toLowerCase().includes('patch');
     return matchCategory(t.service, activeTab);
   });
   const displayTestimonials = filteredTestimonials.length > 0 ? filteredTestimonials : activeTestimonials;

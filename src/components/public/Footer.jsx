@@ -176,7 +176,7 @@ export const Footer = () => {
               </span>
             </div>
             <p style={{ fontSize: '0.875rem', lineHeight: 1.7, marginBottom: '1.25rem', color: '#cbd5e1' }}>
-              Premier commercial embroidery digitizing studio and factory-direct custom patches atelier backed by <strong>11+ years of master craftsmanship</strong>.
+              Premier commercial manual embroidery digitizing studio backed by <strong>11+ years of master stitch engineering</strong>.
             </p>
             <div style={{
               display: 'inline-flex',
@@ -260,13 +260,6 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/custom-patches" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
-                  Custom Physical Patches
-                </Link>
-              </li>
-              <li>
                 <Link href="/pricing" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
                    onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                    onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
@@ -274,7 +267,7 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/order" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                <Link href="/order?service=embroidery" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
                    onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                    onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Start an Order

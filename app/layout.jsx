@@ -56,21 +56,20 @@ export async function generateMetadata() {
       title: 'BDigitizing'
     },
     title: {
-      default: 'Embroidery Digitizing & Custom Patches | BDigitizing',
+      default: 'Commercial Embroidery Digitizing | BDigitizing',
       template: '%s | BDigitizing Studio'
     },
-    description: 'Commercial embroidery digitizing for machine-ready DST, PES and EMB files in 4–12 hours, plus custom embroidered, woven, and 3D PVC patches.',
+    description: 'Commercial manual embroidery digitizing for machine-ready DST, PES, and EMB stitch files in 4–12 hours with free minor revisions.',
     keywords: [
       'Embroidery Digitizing',
+      'Commercial Embroidery Digitizing',
       'Machine Embroidery Files',
       'DST Format',
       'PES Format',
       'Wilcom EMB Source',
-      'Custom Patches',
-      'Embroidered Patches',
-      '3D PVC Patches',
       '3D Puff Embroidery',
-      'Cap Embroidery'
+      'Cap Embroidery',
+      'Left Chest Logo Digitizing'
     ],
     authors: [{ name: 'BDigitizing Studio', url: '/' }],
     creator: 'BDigitizing Studio',
@@ -81,8 +80,8 @@ export async function generateMetadata() {
       telephone: false
     },
     openGraph: {
-      title: 'Embroidery Digitizing & Custom Patches | BDigitizing',
-      description: 'Commercial embroidery digitizing for machine-ready DST, PES and EMB files in 4–12 hours, plus custom embroidered, woven, and 3D PVC patches.',
+      title: 'Commercial Embroidery Digitizing | BDigitizing',
+      description: 'Commercial manual embroidery digitizing for machine-ready DST, PES, and EMB stitch files in 4–12 hours with free minor revisions.',
       url: '/',
       siteName: 'BDigitizing Studio',
       locale: 'en_US',
@@ -91,8 +90,8 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'BDigitizing | Commercial Embroidery Digitizing & Custom Patches Studio',
-      description: 'Commercial embroidery digitizing for machine-ready DST, PES and EMB files in 4–12 hours, plus custom embroidered, woven, and 3D PVC patches.',
+      title: 'BDigitizing | Commercial Embroidery Digitizing Studio',
+      description: 'Commercial manual embroidery digitizing for machine-ready DST, PES, and EMB stitch files in 4–12 hours with free minor revisions.',
       images: [ogImageUrl]
     },
     robots: {

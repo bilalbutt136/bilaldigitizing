@@ -40,13 +40,13 @@ const ICON_MAP = {
 
 const DEFAULT_SERVICE_DATA = {
   all: {
-    badge: 'Commercial Embroidery Digitizing & Custom Patches',
-    title: 'Precision Embroidery & Custom Patches',
+    badge: 'Commercial Embroidery Digitizing Studio',
+    title: 'Precision Embroidery Digitizing for Shops & Brands',
     highlight: '4–12 Hour Delivery · Zero Thread Breaks · Free Revisions',
-    description: '100% hand-mapped Wilcom stitch files built for Tajima, Brother & Barudan commercial machines — paired with factory-direct custom patches shipped worldwide.',
+    description: '100% hand-mapped Wilcom stitch files engineered for left chest polos, structured 3D puff caps, sleeves, and full jacket backs across Tajima, Brother & Barudan machines.',
     features: [
-      'Embroidery Digitizing · From $10 · Left chest, 3D puff caps & full jacket backs',
-      'Custom Physical Patches · From $3.50/pc (50+ Min) · Embroidered, Woven & 3D PVC',
+      'Embroidery Digitizing · Starts $10 · Left chest, 3D puff caps & jacket backs',
+      'All Commercial Formats · Tajima .DST, Wilcom .EMB, Brother .PES & PDF run sheet',
       'Clean Sew-Out Guarantee · Calculated pull compensation & free minor revisions'
     ],
     stats: [
@@ -56,10 +56,10 @@ const DEFAULT_SERVICE_DATA = {
       { value: 'Free', label: 'Minor Revisions', icon: 'ShieldCheck' }
     ],
     primary_cta: 'Upload Artwork & Order Now',
-    primary_btn_action: '/order',
-    secondary_cta: 'Compare Packages & Rates',
-    secondary_btn_action: '#services',
-    previewTitle: 'Verified Sew-Out & Patch Portfolio',
+    primary_btn_action: '/order?service=embroidery&source=get_started',
+    secondary_cta: 'Compare Embroidery Packages',
+    secondary_btn_action: '#homepage-packages',
+    previewTitle: 'Verified Commercial Sew-Out Portfolio',
     slideshow_interval: 5
   },
   embroidery: {
@@ -169,10 +169,8 @@ export const HeroSection = () => {
 
       const cat = (item.category || '').toLowerCase();
       if (cat.includes('vector')) return false;
-      if (activeTab === 'all') return true;
-      if (activeTab === 'embroidery') return cat.includes('embroid') || cat === 'general';
       if (activeTab === 'patches') return cat.includes('patch');
-      return true;
+      return cat.includes('embroid') || cat === 'general' || !cat;
     });
 
     if (categoryMatches.length > 0) {
@@ -206,9 +204,11 @@ export const HeroSection = () => {
       }
     }
 
-    // 3. Fallback to any active portfolio items in database
+    // 3. Fallback to active embroidery portfolio items in database (exclude patches on main homepage)
     const anyActiveItems = (portfolioSource || []).filter(item => {
       if (item.is_active === false) return false;
+      const cat = String(item.category || '').toLowerCase();
+      if (cat.includes('vector') || (activeTab !== 'patches' && cat.includes('patch'))) return false;
       const img = item.digitized_image || item.digitizedImage || item.afterImg || item.after_img || item.image || item.original_image;
       return Boolean(img);
     });
@@ -357,7 +357,7 @@ export const HeroSection = () => {
       if (el) el.scrollIntoView({ behavior: 'smooth' });
       else navigate(actionStr);
     } else if (actionStr.includes('orderWizard') || actionStr === '/order') {
-      const sType = activeTab === 'patches' ? 'patch' : (activeTab === 'embroidery' ? 'embroidery' : 'all');
+      const sType = activeTab === 'patches' ? 'patch' : 'embroidery';
       if (openOrderWizard) openOrderWizard({ type: sType });
       else protectedNavigate('customer', true, { type: sType });
     } else {
@@ -366,8 +366,12 @@ export const HeroSection = () => {
   };
 
   const handlePrimaryAction = () => {
-    const serviceType = activeTab === 'patches' ? 'patch' : (activeTab === 'embroidery' ? 'embroidery' : 'all');
-    if (primaryBtnAction && primaryBtnAction.startsWith('/') && primaryBtnAction !== '/order' && !primaryBtnAction.includes('orderWizard') && !primaryBtnAction.includes('pricing')) {
+    const serviceType = activeTab === 'patches' ? 'patch' : 'embroidery';
+    if (primaryBtnAction && primaryBtnAction.startsWith('/') && !primaryBtnAction.startsWith('/order') && !primaryBtnAction.includes('orderWizard') && !primaryBtnAction.includes('pricing')) {
+      navigate(primaryBtnAction);
+      return;
+    }
+    if (primaryBtnAction && primaryBtnAction.startsWith('/order')) {
       navigate(primaryBtnAction);
       return;
     }
@@ -382,24 +386,21 @@ export const HeroSection = () => {
 
   const handleSecondaryAction = () => {
     resolveAction(secondaryBtnAction, () => {
-      const targetId = activeTab !== 'all' ? `${activeTab}-packages-grid` : 'services';
+      const targetId = activeTab !== 'all' ? `${activeTab}-packages-grid` : 'homepage-packages';
       const el = document.getElementById(targetId) || document.getElementById('services');
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
-      } else if (activeTab === 'embroidery') {
-        navigate('/services/embroidery-digitizing');
       } else if (activeTab === 'patches') {
         navigate('/custom-patches');
       } else {
-        navigate('/pricing');
+        navigate('/services/embroidery-digitizing');
       }
     });
   };
 
   const tabs = [
-    { id: 'all', label: 'All Services', icon: LayoutGrid },
-    { id: 'embroidery', label: 'Embroidery Digitizing', icon: Layers },
-    { id: 'patches', label: 'Custom Patches', icon: Tag }
+    { id: 'all', label: 'Embroidery Overview', icon: LayoutGrid },
+    { id: 'embroidery', label: 'Stitch Specs & Caps', icon: Layers }
   ];
 
   return (

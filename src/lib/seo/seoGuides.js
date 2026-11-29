@@ -1,25 +1,25 @@
 export const HOME_SEO_CONTENT = {
-  badge: 'Commercial Production Standards',
-  title: 'Embroidery Digitizing & Custom Patches Engineered Under One Roof',
-  subtitle: 'Built for embroidery shops, promotional decorators, and apparel brands that demand snag-free machine files and factory-direct custom patches.',
+  badge: 'Manual Wilcom Stitch Engineering',
+  title: 'Commercial Embroidery Digitizing Built for Zero Thread Breaks',
+  subtitle: 'Built for multi-head embroidery shops, promotional decorators, and apparel brands that demand clean machine files in DST, PES & EMB.',
   cards: [
     {
-      title: 'Commercial Embroidery Digitizing',
+      title: 'Left Chest, Cap & 3D Puff Digitizing',
       eyebrow: 'FROM $10 · 4–12H DELIVERY',
-      description: '100% manual stitch pathing in Wilcom for left chest logos, structured 3D puff caps, sleeves, applique, and full jacket backs with calculated pull compensation.',
-      href: '/services/embroidery-digitizing',
-      linkLabel: 'View Embroidery Digitizing Service'
+      description: '100% manual stitch pathing in Wilcom for left chest polos, structured 3D puff caps, sleeves, and chest crests with calculated pull compensation.',
+      href: '/order?service=embroidery',
+      linkLabel: 'Order Embroidery Digitizing'
     },
     {
-      title: 'Custom Manufactured Patches',
-      eyebrow: 'FROM $3.50/PC · 12H FREE DIGITAL PROOF',
-      description: 'Factory-direct embroidered, high-density woven, waterproof 3D PVC rubber, and laser leather patches with military Velcro, heat-seal iron-on, or sew-on backings.',
-      href: '/custom-patches',
-      linkLabel: 'Explore Custom Patches'
+      title: 'Full Jacket Backs, Applique & Specs',
+      eyebrow: 'ALL MACHINE FORMATS · FREE REVISIONS',
+      description: 'Large high-stitch-count designs engineered with balanced lightweight underlays, jump trims, and full PDF production color run sheets.',
+      href: '/services/embroidery-digitizing',
+      linkLabel: 'View Digitizing Specifications'
     }
   ],
-  specsHeading: 'Supported Embroidery Machine Formats & Patch Specs',
-  specsIntro: 'Every digitizing and custom patch order is calibrated to your commercial equipment, garment substrate, and deadline.',
+  specsHeading: 'Supported Embroidery Machine Formats & Quality Specs',
+  specsIntro: 'Every digitizing file is calibrated to your commercial equipment, garment fabric, and shop turnaround deadline.',
   specs: [
     {
       label: 'Commercial Multi-Head Formats',
@@ -30,8 +30,8 @@ export const HOME_SEO_CONTENT = {
       detail: 'Brother & Baby Lock (.PES, .PEC), Janome (.JEF, .SEW), Husqvarna & Pfaff (.VP3, .VIP, .HUS), Singer (.XXX)'
     },
     {
-      label: 'Custom Patch Materials & Backings',
-      detail: 'Embroidered Twill, Woven, 3D PVC Rubber & Leather with Velcro Hook & Loop, Iron-On, Peel-and-Stick or Sew-On'
+      label: 'Fabric & Underlay Calibration',
+      detail: 'Center walk, edge run, zig-zag & tatami underlays tuned for piqué polos, structured caps, fleece, twill & leather'
     },
     {
       label: 'Production Worksheet Included',
@@ -41,7 +41,7 @@ export const HOME_SEO_CONTENT = {
   faqs: [
     {
       q: 'How much does commercial embroidery digitizing cost at BDigitizing?',
-      a: 'Flat-rate embroidery digitizing starts at $10 for left chest and cap logos up to 4" x 4", $20 for mid-size jacket and sleeve designs up to 7" x 7", and $30–$35 for full jacket back and 3D puff foam designs up to 12" x 12".'
+      a: 'Flat-rate embroidery digitizing starts at $10 for left chest and cap logos up to 4" x 4", $20 for mid-size jacket and sleeve designs up to 7" x 7", and $30 for full jacket back and 3D puff foam designs up to 12" x 12".'
     },
     {
       q: 'How fast is turnaround for embroidery digitizing?',
@@ -56,8 +56,8 @@ export const HOME_SEO_CONTENT = {
       a: 'We deliver .DST, .EMB, .PES, .EXP, .JEF, .VP3, .XXX, and other requested machine formats along with a high-resolution PDF stitch production worksheet at no extra charge.'
     },
     {
-      q: 'What is the minimum order quantity for custom physical patches?',
-      a: 'Custom embroidered, woven, PVC, and leather patches start at a 50-piece minimum order, including a free digital proof within 12 hours and worldwide air delivery.'
+      q: 'Can you digitize 3D Puff foam embroidery for structured caps?',
+      a: 'Yes. We digitize 3D EVA puff foam cap logos with proper end-seal capping stitches, high satin density, and center-outward sequencing so structured cap seams align cleanly.'
     },
     {
       q: 'Are minor stitch revisions included for free?',
@@ -65,10 +65,10 @@ export const HOME_SEO_CONTENT = {
     }
   ],
   relatedLinks: [
-    { label: 'Compare All Studio Pricing Packages', href: '/pricing' },
+    { label: 'Compare Embroidery Pricing Packages', href: '/pricing' },
     { label: 'Browse Verified Sew-Out Portfolio', href: '/portfolio' },
-    { label: 'Read Technical Digitizing & Patch Guides', href: '/blogs' },
-    { label: 'Upload Artwork & Place Order', href: '/order' }
+    { label: 'Read Technical Digitizing Guides', href: '/blogs' },
+    { label: 'Upload Artwork & Place Order', href: '/order?service=embroidery' }
   ]
 };
 

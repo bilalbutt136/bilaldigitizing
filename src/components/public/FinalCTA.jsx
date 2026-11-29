@@ -13,10 +13,8 @@ export const FinalCTA = () => {
   const dbSettings = homePageConfig?.settings || {};
 
   const currentService = activeHomeServiceTab === 'patches' || activeHomeServiceTab === 'patch' ? 'patch'
-      : activeHomeServiceTab === 'embroidery' ? 'embroidery' : null;
-  const startOrderHref = currentService
-    ? `/order?service=${currentService}&source=get_started`
-    : '/order?source=get_started';
+      : 'embroidery';
+  const startOrderHref = `/order?service=${currentService}&source=get_started`;
 
   const getDynamicContent = () => {
     if (activeHomeServiceTab === 'patch' || activeHomeServiceTab === 'patches') {
@@ -27,8 +25,8 @@ export const FinalCTA = () => {
       };
     } else if (activeHomeServiceTab === 'all' || !activeHomeServiceTab) {
       return {
-        title: dbSettings.cta_all_title || 'Ready to Elevate Your Embroidery & Custom Patches?',
-        desc: dbSettings.cta_all_desc || 'Upload your logo for precision commercial embroidery digitizing or factory-direct custom patches with zero thread breaks and free revisions.',
+        title: dbSettings.cta_all_title || 'Ready for Snag-Free Embroidery Files?',
+        desc: dbSettings.cta_all_desc || 'Upload your logo for 100% manual commercial embroidery digitizing in .DST, .PES & .EMB formats with 4–12 hour delivery and free revisions.',
         btnText: dbSettings.cta_all_btn || 'Upload Artwork & Start Order'
       };
     }

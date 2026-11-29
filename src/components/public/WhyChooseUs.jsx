@@ -52,7 +52,7 @@ export const WhyChooseUs = () => {
     if (desc.includes('Over a decade of master expertise')) return 'Over a decade of master craft trusted by 5,000+ brands.';
     if (desc.includes('No auto-tracing. Every stitch')) return 'Every stitch mapped by hand for clean, snag-free sew-outs.';
     if (desc.includes('We tweak and refine until')) return 'Free tweaks until you are 100% satisfied with your files.';
-    if (desc.includes('Express shipping for patches')) return 'Instant file downloads plus express worldwide patch shipping.';
+    if (desc.includes('Express shipping for patches')) return 'Fast 4–12 hour global delivery straight to your dashboard & email.';
     if (desc.includes('Round-the-clock customer service')) return 'Real studio experts ready to help anytime via chat or email.';
     if (desc.includes('Enterprise-grade encryption')) return 'Encrypted checkout and safe file storage guaranteed.';
     if (desc.includes('Premium quality guaranteed on every single order')) return 'Flawless commercial sew-outs or your money back.';
@@ -100,7 +100,7 @@ export const WhyChooseUs = () => {
       icon: 'Globe',
       badge: 'WORLDWIDE',
       title: 'Fast Global Delivery',
-      description: 'Instant file downloads plus express worldwide patch shipping.'
+      description: 'Fast 4–12 hour machine file downloads anywhere in the world.'
     },
     {
       icon: 'Headset',
@@ -140,10 +140,10 @@ export const WhyChooseUs = () => {
     'From your logo to machine-ready stitch files in 4 easy steps.';
 
   const defaultAllSteps = [
-    { step_number: '01', icon: 'Upload', title: 'Upload Artwork', description: 'Drop your logo or sketch and pick your service.' },
-    { step_number: '02', icon: 'Layers', title: 'Master Processing', description: 'Our studio experts manually digitize your design.' },
-    { step_number: '03', icon: 'FileCheck', title: 'Free Proof Review', description: 'Check your high-res digital proof before final sew-out.' },
-    { step_number: '04', icon: 'Download', title: 'Download & Stitch', description: 'Instant machine files (.DST, .PES) or tracked patch delivery.' }
+    { step_number: '01', icon: 'Upload', title: 'Upload Logo & Specs', description: 'Drop your artwork and choose garment placement & machine format.' },
+    { step_number: '02', icon: 'Layers', title: 'Manual Stitch Mapping', description: 'Our master digitizers plot every stitch path, underlay & pull comp.' },
+    { step_number: '03', icon: 'Cpu', title: 'Sew-Out Verification', description: 'Digital stitch simulation + full PDF color sequence run sheet.' },
+    { step_number: '04', icon: 'Download', title: 'Download & Stitch', description: 'Receive ready-to-sew .DST, .PES, .EMB & .EXP files in 4–12 hrs.' }
   ];
 
   const defaultPatchSteps = [

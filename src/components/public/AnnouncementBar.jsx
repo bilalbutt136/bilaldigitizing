@@ -31,12 +31,11 @@ export const AnnouncementBar = () => {
     : null;
   const rates = activePromo?.serviceDiscounts || {};
   const embRate = activePromo?.serviceStatus?.embroidery === false ? 0 : Number(rates.embroidery ?? activePromo?.discountPercent ?? 0);
-  const pchRate = activePromo?.serviceStatus?.patch === false ? 0 : Number(rates.patch ?? activePromo?.discountPercent ?? 0);
 
   // Automatic text always reflects the currently valid offer. Custom text is
   // saved separately by the administrator and never overwritten by a campaign.
   const autoText = activePromo
-    ? `Studio Offer: ${embRate}% OFF Embroidery Digitizing${pchRate > 0 ? ` · ${pchRate}% OFF Custom Patches` : ''}`
+    ? `Studio Offer: ${embRate}% OFF Commercial Embroidery Digitizing`
     : '';
   const text = rawAnnouncement?.autoSync === true ? autoText : (rawAnnouncement?.text || '');
   const announcement = rawAnnouncement?.enabled === true && text.trim()

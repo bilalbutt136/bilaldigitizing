@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   PackageCheck,
   Layers,
-  Tag,
   Sparkles,
   ShieldCheck
 } from 'lucide-react';
@@ -28,7 +27,6 @@ export const ServicesSection = () => {
 
   const activeTab = normalizeCategory(activeHomeServiceTab || 'all');
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
-  const [homepagePackageTab, setHomepagePackageTab] = useState('embroidery');
 
   const handleLaunchOrder = (serviceType, tierKey = 'standard', pkgData = null) => {
     const sType = serviceType === 'patch' || serviceType === 'patches' ? 'patch' : 'embroidery';
@@ -50,7 +48,7 @@ export const ServicesSection = () => {
     }
   };
 
-  // Dynamic Tiers from DB grouped strictly by Embroidery Digitizing & Custom Patches
+  // Dynamic Tiers from DB grouped strictly by Embroidery Digitizing (homepage) & Custom Patches (header Services -> /custom-patches)
   const embroideryTiers = (dynamicPricingTiers || [])
     .filter(t => t?.is_active !== false && matchCategory(t.service_type, 'embroidery'))
     .sort((a, b) => (a.display_order || 0) - (b.display_order || 0));
@@ -60,7 +58,6 @@ export const ServicesSection = () => {
     .sort((a, b) => (a.display_order || 0) - (b.display_order || 0));
 
   const embroideryStart = getServiceStartingPrice(dynamicPricingTiers, 'embroidery');
-  const patchStart = getServiceStartingPrice(dynamicPricingTiers, 'patch');
 
   const serviceFaqs = {
     embroidery: [
@@ -101,8 +98,6 @@ export const ServicesSection = () => {
     ]
   };
 
-  const activeHomepageTiers = homepagePackageTab === 'patches' ? patchTiers : embroideryTiers;
-
   return (
     <section
       id="services"
@@ -117,15 +112,15 @@ export const ServicesSection = () => {
     >
       <div className="container">
         {/* ====================================================================
-            VIEW 1: UNIFIED VIP LANDING SHOWCASE ('all' default view)
+            VIEW 1: UNIFIED VIP LANDING SHOWCASE (Embroidery Digitizing Only)
            ==================================================================== */}
         {activeTab === 'all' && (
           <div>
             {/* Section Header */}
-            <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem' }}>
+            <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3rem' }}>
               <div className="badge-pill-glow" style={{ marginBottom: '0.9rem' }}>
                 <Sparkles size={14} style={{ color: 'var(--color-primary)' }} />
-                <span>Two Focused Studio Specialties</span>
+                <span>Manual Wilcom Stitch Engineering</span>
               </div>
               <h2
                 style={{
@@ -137,7 +132,7 @@ export const ServicesSection = () => {
                   lineHeight: 1.15
                 }}
               >
-                Choose Your Service &amp; <span className="text-gradient-orange">Launch in Seconds</span>
+                Production-Ready Embroidery &amp; <span className="text-gradient-orange">Launch in Seconds</span>
               </h2>
               <p
                 style={{
@@ -147,284 +142,150 @@ export const ServicesSection = () => {
                   margin: 0
                 }}
               >
-                Dedicated exclusively to commercial embroidery digitizing and physical custom patches — engineered for shops and brands that refuse second-rate stitch quality.
+                100% hand-mapped stitch files for caps, piqué polos, uniforms, and full jacket backs — engineered for commercial embroidery shops that demand zero thread breaks.
               </p>
             </div>
 
-            {/* 2 Flagship Studio Capability Cards */}
+            {/* 3 Flagship Embroidery Specialization Cards */}
             <div
-              className="grid-responsive-2"
+              className="grid-responsive-3"
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                gap: '1.75rem',
-                marginBottom: '4rem',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+                gap: '1.5rem',
+                marginBottom: '2.75rem',
                 alignItems: 'stretch'
               }}
             >
-              {/* Pillar 1: Commercial Embroidery Digitizing */}
-              <div
-                className="card"
-                style={{
-                  background: 'var(--color-surface, var(--bg-card))',
-                  border: '1.5px solid var(--color-border)',
-                  borderRadius: '22px',
-                  padding: '2.15rem 2rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  boxShadow: 'var(--shadow-md)',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-                    <div
-                      style={{
-                        width: '50px',
-                        height: '50px',
-                        borderRadius: '14px',
-                        background: 'var(--color-primary-light)',
-                        border: '1px solid var(--color-border)',
-                        color: 'var(--color-primary)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                      }}
-                    >
-                      <Layers size={24} />
+              {[
+                {
+                  badge: embroideryStart !== null ? `Starts ${formatUSD(embroideryStart)}` : 'Up to 4" × 4"',
+                  title: 'Left Chest & Piqué Polos',
+                  desc: 'Center-out stabilized stitch pathing with push-pull compensation keeps small lettering crisp down to 4mm on golf shirts and uniforms.',
+                  bullets: ['Contour + Tatami Underlay', '60wt Small Lettering Calibration', 'Tajima .DST, .EMB & .PES Included']
+                },
+                {
+                  badge: '2mm–3mm Foam',
+                  title: '3D Puff Foam Caps',
+                  desc: 'Heavy satin columns with clean endpoint capping stitches slice EVA foam neatly along structured cap front panels and seams.',
+                  bullets: ['Center-Outward Cap Sequencing', 'Zero Exposed Foam Edges', 'Barudan, Melco & Ricoma Tested']
+                },
+                {
+                  badge: 'Up to 12" × 12"',
+                  title: 'Full Jacket Backs & Applique',
+                  desc: 'High-stitch-count centerpieces built with directional density tuning and minimal jump trims to prevent puckering.',
+                  bullets: ['Lightweight Split-Fill Underlays', 'Tack-Down & Satin Applique Cuts', 'Full PDF Thread Run Sheet']
+                }
+              ].map((spec) => (
+                <div
+                  key={spec.title}
+                  className="card"
+                  style={{
+                    background: 'var(--color-surface, var(--bg-card))',
+                    border: '1.5px solid var(--color-border)',
+                    borderRadius: '20px',
+                    padding: '1.85rem 1.75rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    boxShadow: 'var(--shadow-sm)'
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
+                      <div
+                        style={{
+                          width: '42px',
+                          height: '42px',
+                          borderRadius: '12px',
+                          background: 'var(--color-primary-light)',
+                          border: '1px solid var(--color-border)',
+                          color: 'var(--color-primary)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }}
+                      >
+                        <Layers size={20} />
+                      </div>
+                      <span
+                        style={{
+                          fontSize: '0.73rem',
+                          fontWeight: 850,
+                          background: 'var(--color-primary-light)',
+                          color: 'var(--color-primary)',
+                          border: '1px solid var(--color-border)',
+                          padding: '0.28rem 0.72rem',
+                          borderRadius: '9999px',
+                          letterSpacing: '0.04em',
+                          textTransform: 'uppercase'
+                        }}
+                      >
+                        {spec.badge}
+                      </span>
                     </div>
-                    <span
-                      style={{
-                        fontSize: '0.76rem',
-                        fontWeight: 850,
-                        background: 'var(--color-primary-light)',
-                        color: 'var(--color-primary)',
-                        border: '1px solid var(--color-border)',
-                        padding: '0.32rem 0.8rem',
-                        borderRadius: '9999px',
-                        letterSpacing: '0.04em',
-                        textTransform: 'uppercase'
-                      }}
-                    >
-                      {embroideryStart !== null ? `Starts ${formatUSD(embroideryStart)} / Design` : 'Flat-Rate Pricing'}
-                    </span>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--color-text-primary)', marginBottom: '0.5rem', letterSpacing: '-0.015em' }}>
+                      {spec.title}
+                    </h3>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.55, marginBottom: '1.1rem' }}>
+                      {spec.desc}
+                    </p>
                   </div>
-
-                  <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--color-text-primary)', marginBottom: '0.55rem', letterSpacing: '-0.02em' }}>
-                    Commercial Embroidery Digitizing
-                  </h3>
-                  <p style={{ fontSize: '0.94rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                    100% hand-mapped Wilcom stitch files engineered for left chest polos, structured 3D puff caps, sleeves, and full jacket backs with zero thread breaks.
-                  </p>
-
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.65rem', display: 'grid', gap: '0.55rem' }}>
-                    {[
-                      'Tajima .DST, Wilcom .EMB, Brother .PES, Melco .EXP & JEF',
-                      '4–12 Hour Turnaround · 2–4 Hr Rush Priority Available',
-                      'Push-Pull Underlay Calibration + PDF Thread Run Sheet',
-                      'Free Minor Revisions Until Your Sew-Out Is Flawless'
-                    ].map((point) => (
-                      <li key={point} style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontSize: '0.86rem', color: 'var(--color-text-primary)', fontWeight: 600 }}>
-                        <CheckCircle2 size={16} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
-                        <span>{point}</span>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.45rem' }}>
+                    {spec.bullets.map((pt) => (
+                      <li key={pt} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--color-text-primary)', fontWeight: 600 }}>
+                        <CheckCircle2 size={15} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
+                        <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <Link
-                    href="/order?service=embroidery&source=get_started"
-                    className="btn-vip-primary"
-                    style={{ flex: '1 1 200px', padding: '0.82rem 1.25rem', fontSize: '0.92rem' }}
-                  >
-                    <span>Start Embroidery Order</span>
-                    <ArrowRight size={16} />
-                  </Link>
-                  <Link
-                    href="/services/embroidery-digitizing"
-                    className="btn btn-outline"
-                    style={{
-                      padding: '0.82rem 1.15rem',
-                      borderRadius: '0.75rem',
-                      borderColor: 'var(--color-border)',
-                      color: 'var(--color-text-primary)',
-                      fontWeight: 700,
-                      fontSize: '0.88rem',
-                      textDecoration: 'none',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center'
-                    }}
-                  >
-                    Specs &amp; Formats
-                  </Link>
-                </div>
-              </div>
-
-              {/* Pillar 2: Custom Physical Patches */}
-              <div
-                className="card"
-                style={{
-                  background: 'var(--color-surface, var(--bg-card))',
-                  border: '1.5px solid var(--color-border)',
-                  borderRadius: '22px',
-                  padding: '2.15rem 2rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  boxShadow: 'var(--shadow-md)',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-                    <div
-                      style={{
-                        width: '50px',
-                        height: '50px',
-                        borderRadius: '14px',
-                        background: 'var(--color-primary-light)',
-                        border: '1px solid var(--color-border)',
-                        color: 'var(--color-primary)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                      }}
-                    >
-                      <Tag size={24} />
-                    </div>
-                    <span
-                      style={{
-                        fontSize: '0.76rem',
-                        fontWeight: 850,
-                        background: 'var(--color-primary-light)',
-                        color: 'var(--color-primary)',
-                        border: '1px solid var(--color-border)',
-                        padding: '0.32rem 0.8rem',
-                        borderRadius: '9999px',
-                        letterSpacing: '0.04em',
-                        textTransform: 'uppercase'
-                      }}
-                    >
-                      {patchStart !== null ? `From ${formatUSD(patchStart)} / Pc · 50+ Min` : '50+ Piece Minimum'}
-                    </span>
-                  </div>
-
-                  <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--color-text-primary)', marginBottom: '0.55rem', letterSpacing: '-0.02em' }}>
-                    Custom Manufactured Patches
-                  </h3>
-                  <p style={{ fontSize: '0.94rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                    Factory-direct custom embroidered, ultra-fine woven, waterproof 3D molded PVC, and genuine laser-engraved leather emblems shipped globally to your door.
-                  </p>
-
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.65rem', display: 'grid', gap: '0.55rem' }}>
-                    {[
-                      'Embroidered Twill, Fine Woven, 3D PVC & Laser Leather',
-                      'Military Velcro, Heat-Seal Iron-On, Peel-Stick or Sew-On',
-                      'Free 12-Hour Digital Proof + Pre-Ship Sample Photo',
-                      'Sealed Merrowed Overlock & Clean Laser-Cut Borders'
-                    ].map((point) => (
-                      <li key={point} style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontSize: '0.86rem', color: 'var(--color-text-primary)', fontWeight: 600 }}>
-                        <CheckCircle2 size={16} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <Link
-                    href="/order?service=patch&source=get_started"
-                    className="btn-vip-primary"
-                    style={{ flex: '1 1 200px', padding: '0.82rem 1.25rem', fontSize: '0.92rem' }}
-                  >
-                    <span>Order Custom Patches</span>
-                    <ArrowRight size={16} />
-                  </Link>
-                  <Link
-                    href="/custom-patches"
-                    className="btn btn-outline"
-                    style={{
-                      padding: '0.82rem 1.15rem',
-                      borderRadius: '0.75rem',
-                      borderColor: 'var(--color-border)',
-                      color: 'var(--color-text-primary)',
-                      fontWeight: 700,
-                      fontSize: '0.88rem',
-                      textDecoration: 'none',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center'
-                    }}
-                  >
-                    Patch Craft Guide
-                  </Link>
-                </div>
-              </div>
+              ))}
             </div>
 
-            {/* Live Database Packages Grid Directly on Landing Page */}
+            {/* Direct Action Strip */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '4rem' }}>
+              <Link
+                href="/order?service=embroidery&source=get_started"
+                className="btn-vip-primary"
+                style={{ padding: '0.88rem 1.75rem', fontSize: '0.95rem', textDecoration: 'none' }}
+              >
+                <span>Start Embroidery Order</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/services/embroidery-digitizing"
+                className="btn btn-outline"
+                style={{
+                  padding: '0.88rem 1.45rem',
+                  borderRadius: '0.75rem',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-text-primary)',
+                  fontWeight: 700,
+                  fontSize: '0.92rem',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                Full Machine Formats &amp; Specs
+              </Link>
+            </div>
+
+            {/* Live Database Embroidery Packages Grid Directly on Landing Page */}
             <div id="homepage-packages" style={{ scrollMarginTop: '110px' }}>
-              <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+              <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', color: 'var(--color-primary)', fontWeight: 850, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '0.55rem' }}>
                   <ShieldCheck size={16} />
                   <span>Transparent Flat-Rate Tiers</span>
                 </div>
                 <h3 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.15rem)', fontWeight: 900, color: 'var(--color-text-primary)', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
-                  Select a Package Tier to Order Instantly
+                  Select an Embroidery Package to Order Instantly
                 </h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.96rem', maxWidth: '620px', margin: '0 auto 1.35rem' }}>
-                  Click any package below to upload your logo and lock in live pricing with zero hidden stitch-count surprises.
+                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.96rem', maxWidth: '620px', margin: '0 auto' }}>
+                  Click any package below to upload your logo and lock in flat-rate pricing with zero hidden stitch-count surprises.
                 </p>
-
-                {/* Switcher between Embroidery Packages and Custom Patch Batches */}
-                <div
-                  role="tablist"
-                  aria-label="Homepage service packages"
-                  style={{
-                    display: 'inline-flex',
-                    background: 'var(--color-surface)',
-                    border: '1.5px solid var(--color-border)',
-                    padding: '0.32rem',
-                    borderRadius: '9999px',
-                    gap: '0.3rem',
-                    boxShadow: 'var(--shadow-sm)'
-                  }}
-                >
-                  {[
-                    { id: 'embroidery', label: `Embroidery Digitizing (${embroideryTiers.length})` },
-                    { id: 'patches', label: `Custom Patches (${patchTiers.length})` }
-                  ].map((tab) => {
-                    const selected = homepagePackageTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={selected}
-                        onClick={() => setHomepagePackageTab(tab.id)}
-                        style={{
-                          padding: '0.55rem 1.25rem',
-                          borderRadius: '9999px',
-                          border: 'none',
-                          cursor: 'pointer',
-                          fontWeight: 800,
-                          fontSize: '0.86rem',
-                          background: selected ? 'var(--color-action-bg)' : 'transparent',
-                          color: selected ? '#ffffff' : 'var(--color-text-primary)',
-                          boxShadow: selected ? '0 4px 12px var(--color-primary-glow)' : 'none',
-                          transition: 'all 0.2s ease'
-                        }}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
               </div>
 
               <div
@@ -433,22 +294,22 @@ export const ServicesSection = () => {
                   gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 285px), 1fr))',
                   gap: '1.5rem',
                   alignItems: 'stretch',
-                  paddingTop: '0.75rem'
+                  paddingTop: '0.5rem'
                 }}
               >
-                {activeHomepageTiers.map((pkg, idx) => (
+                {embroideryTiers.map((pkg, idx) => (
                   <PackageCard
                     key={pkg.id || idx}
                     cat={pkg}
                     idx={idx}
                     onSelect={(selectedPkg) =>
                       handleLaunchOrder(
-                        homepagePackageTab === 'patches' ? 'patch' : 'embroidery',
+                        'embroidery',
                         idx === 0 ? 'basic' : idx === 1 ? 'standard' : 'premium',
                         selectedPkg
                       )
                     }
-                    forceCategory={homepagePackageTab === 'patches' ? 'patch' : 'embroidery'}
+                    forceCategory="embroidery"
                   />
                 ))}
               </div>

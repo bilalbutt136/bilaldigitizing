@@ -3,26 +3,27 @@ import { JsonLd } from '../src/components/seo/JsonLd';
 import { fetchPublicCatalogServer } from '../src/lib/catalog/serverCatalog';
 import { buildFaqJsonLd, buildServiceJsonLd } from '../src/lib/seo/structuredData';
 import { HOME_SEO_CONTENT } from '../src/lib/seo/seoGuides';
+import { matchCategory } from '../src/utils/categoryUtils';
 
 export const revalidate = 300;
 
 export const metadata = {
   title: {
-    absolute: 'Embroidery Digitizing & Custom Patches | BDigitizing'
+    absolute: 'Commercial Embroidery Digitizing | BDigitizing'
   },
-  description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files and custom manufactured patches.',
+  description: 'Commercial manual embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files with zero thread breaks.',
   alternates: {
     canonical: '/'
   },
   openGraph: {
-    title: 'Embroidery Digitizing & Custom Patches | BDigitizing',
-    description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files and custom manufactured patches.',
+    title: 'Commercial Embroidery Digitizing | BDigitizing',
+    description: 'Commercial manual embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files with zero thread breaks.',
     url: '/'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Embroidery Digitizing & Custom Patches | BDigitizing',
-    description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files and custom manufactured patches.'
+    title: 'Commercial Embroidery Digitizing | BDigitizing',
+    description: 'Commercial manual embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files with zero thread breaks.'
   }
 };
 
@@ -33,10 +34,10 @@ export default async function HomePage(props) {
   const initialServiceTab = searchParams?.service === 'embroidery' ? 'embroidery' : null;
 
   const catalog = await fetchPublicCatalogServer();
-  const tiers = catalog?.dynamicPricingTiers || [];
+  const tiers = (catalog?.dynamicPricingTiers || []).filter(t => matchCategory(t.service_type, 'embroidery'));
 
   const serviceSchema = buildServiceJsonLd({
-    name: 'Commercial Embroidery Digitizing & Custom Patches',
+    name: 'Commercial Embroidery Digitizing Studio',
     description: metadata.description,
     path: '/',
     serviceType: 'Embroidery Digitizing Service',
@@ -44,7 +45,7 @@ export default async function HomePage(props) {
     fallbackOffers: [
       { title: 'Left Chest & Cap Embroidery Digitizing', price: 10 },
       { title: 'Mid-Size & 3D Puff Embroidery Digitizing', price: 20 },
-      { title: 'Custom Embroidered Patches (Per Piece)', price: 3.5 }
+      { title: 'Full Jacket Back Embroidery Digitizing', price: 30 }
     ]
   });
   const faqSchema = buildFaqJsonLd(HOME_SEO_CONTENT.faqs);

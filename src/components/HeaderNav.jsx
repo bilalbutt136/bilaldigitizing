@@ -361,7 +361,7 @@ export const HeaderNav = () => {
               BDigitizing
             </div>
             <div className="desktop-only" style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: '2px' }}>
-              Embroidery &amp; Patches Studio
+              Embroidery Digitizing Studio
             </div>
           </div>
         </Link>
@@ -629,8 +629,8 @@ export const HeaderNav = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   style={{
                     minHeight: '38px', padding: '0.4rem 0.6rem',
-                    borderRadius: '9px', border: '1px solid #047857',
-                    background: '#047857', color: '#ffffff',
+                    borderRadius: '9px', border: '1px solid var(--color-primary)',
+                    background: 'var(--color-action-bg, var(--color-primary))', color: '#ffffff',
                     fontSize: '0.76rem', fontWeight: 900, whiteSpace: 'nowrap', cursor: 'pointer',
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                     textDecoration: 'none'
@@ -972,7 +972,7 @@ export const HeaderNav = () => {
                       e.currentTarget.style.transform = 'translateY(0)';
                       e.currentTarget.style.boxShadow = '0 3px 12px var(--color-primary-glow, rgba(249, 115, 22, 0.35))';
                     }}
-                    title="Place a New Embroidery Digitizing or Custom Patch Order"
+                    title="Place a New Embroidery Digitizing Order"
                   >
                     <PlusCircle size={15} style={{ strokeWidth: 2.5 }} />
                     <span>Order Now</span>
@@ -1355,7 +1355,7 @@ export const HeaderNav = () => {
                     BDigitizing
                   </div>
                   <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: '2px' }}>
-                    Embroidery &amp; Patches Studio
+                    Embroidery Digitizing Studio
                   </div>
                 </div>
               </Link>
