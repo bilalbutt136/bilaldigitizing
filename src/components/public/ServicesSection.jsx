@@ -150,8 +150,6 @@ export const ServicesSection = () => {
             <div
               className="grid-responsive-3"
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
                 gap: '1.5rem',
                 marginBottom: '2.75rem',
                 alignItems: 'stretch'
@@ -289,9 +287,8 @@ export const ServicesSection = () => {
               </div>
 
               <div
+                className="grid-responsive-3"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 285px), 1fr))',
                   gap: '1.5rem',
                   alignItems: 'stretch',
                   paddingTop: '0.5rem'
