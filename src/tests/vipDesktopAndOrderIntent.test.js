@@ -24,7 +24,7 @@ test('VIP banner and all public Get Started buttons use full order pages instead
   assert.match(homepage, /href="\/order\?source=vip_offer"/);
   assert.match(header, /href="\/order\?source=get_started"/);
   assert.match(services, /href="\/order\?service=embroidery&source=get_started"/);
-  assert.match(services, /href="\/order\?service=vector&source=get_started"/);
+  assert.match(services, /href="\/order\?service=patch&source=get_started"/);
   assert.match(finalCta, /href=\{startOrderHref\}/);
   assert.doesNotMatch(header.slice(header.indexOf('Guest desktop CTA'),header.indexOf('Mobile Right Action Area')), /openOrderWizard/);
 });

@@ -21,13 +21,13 @@ import {
   ChevronRight,
   Plus,
   Layers,
-  PenTool,
+  PenTool as _PenTool,
   Package,
   Clock,
   Zap,
   CheckCircle2,
   Check as _Check,
-  Sparkles,
+  Sparkles as _Sparkles,
   Send as _Send,
   Paperclip as _Paperclip,
   X,
@@ -892,17 +892,6 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
       tags: ['dst', 'pes', 'emb', 'exp', 'jef', 'wilcom', 'tajima', 'puff', 'hat', 'polo']
     },
     {
-      id: 'vector',
-      category: 'vector',
-      title: 'Vector Art Tracing',
-      subtitle: 'Logo Redraw, Screen Print Color Separation, Raster to Vector',
-      startingPrice: mobileStartingPrice('vector'),
-      eta: '6–12 Hours',
-      icon: PenTool,
-      color: 'var(--color-primary)',
-      tags: ['ai', 'eps', 'svg', 'pdf', 'cdr', 'screen print', 'vector', 'logo', 'redraw']
-    },
-    {
       id: 'patch',
       category: 'patches',
       title: 'Custom Physical Patches',
@@ -923,17 +912,6 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
       icon: Zap,
       color: '#d97706',
       tags: ['3d puff', 'foam', 'hats', 'caps', 'high density', 'satin']
-    },
-    {
-      id: 'vector',
-      category: 'vector',
-      title: 'Pantone Spot Color Separation',
-      subtitle: 'Print-ready vector layers for silk screen printing & direct-to-garment',
-      startingPrice: 'View Vector Packages',
-      eta: '6–12 Hours',
-      icon: Sparkles,
-      color: '#7c3aed',
-      tags: ['pantone', 'color separation', 'spot colors', 'halftones', 'cmyk']
     }
   ];
 
@@ -988,7 +966,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
             BDigitizing
           </div>
           <div style={{ fontSize: '0.8rem', color: isDark ? 'var(--color-text-muted, #94a3b8)' : '#64748b', fontWeight: 600, marginTop: '0.25rem' }}>
-            Embroidery Digitizing & Vector Art Studio
+            Embroidery Digitizing & Custom Patches Studio
           </div>
         </div>
         <div style={{ width: '28px', height: '28px', border: isDark ? '3px solid var(--color-border, #334155)' : '3px solid #e2e8f0', borderTopColor: '#059669', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginTop: '0.5rem' }} />
@@ -1782,7 +1760,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
                 Professional artwork, ready for production
               </h2>
               <p style={{ color: '#cbd5e1', fontSize: '0.79rem', lineHeight: 1.5, margin: '0 0 0.8rem' }}>
-                Browse embroidery digitizing, vector art and custom patches. See your options before placing an order.
+                Browse embroidery digitizing and custom manufactured patches. Compare tiers before ordering.
               </p>
               <button type="button" onClick={() => setMobileTab('categories')} style={{
                 background: '#ffffff', border: 'none', borderRadius: '10px',
@@ -1833,7 +1811,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
           >
             <Search size={18} style={{ color: '#047857' }} />
             <span style={{ fontSize: '0.88rem', color: isDark ? 'var(--color-text-muted, #94a3b8)' : '#64748b', fontWeight: 600 }}>
-              Search services (Embroidery, Vector, Patches...)
+              Search services (Embroidery, 3D Puff, Patches...)
             </span>
           </div>
 
@@ -2022,7 +2000,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
               >
                 <div style={{
                   height: '110px',
-                  background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+                  background: 'var(--color-action-bg)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -2036,41 +2014,6 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
                   </div>
                   <span style={{ fontSize: '0.8rem', color: isDark ? '#34d399' : '#047857', fontWeight: 900, display: 'block', marginTop: '0.3rem' }}>
                     {mobileStartingPrice('embroidery')}
-                  </span>
-                </div>
-              </div>
-
-              {/* Card 2: Vector Art Tracing */}
-              <div
-                onClick={() => handleOpenOrderConfigurator('vector')}
-                style={{
-                  minWidth: '155px',
-                  width: '155px',
-                  background: isDark ? 'var(--color-surface, #111827)' : '#ffffff',
-                  borderRadius: '16px',
-                  border: isDark ? '1.5px solid var(--color-border, #334155)' : '1.5px solid #cbd5e1',
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                  boxShadow: isDark ? '0 2px 10px rgba(0,0,0,0.2)' : '0 2px 10px rgba(0,0,0,0.03)',
-                  flexShrink: 0
-                }}
-              >
-                <div style={{
-                  height: '110px',
-                  background: 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#ffffff'
-                }}>
-                  <PenTool size={42} strokeWidth={2} />
-                </div>
-                <div style={{ padding: '0.75rem 0.85rem' }}>
-                  <div style={{ margin: 0, fontSize: '0.9rem', fontWeight: 900, color: isDark ? 'var(--color-text-primary, #ffffff)' : '#0f172a', lineHeight: 1.25 }}>
-                    Vector Art Tracing
-                  </div>
-                  <span style={{ fontSize: '0.8rem', color: isDark ? '#fb923c' : '#ea580c', fontWeight: 900, display: 'block', marginTop: '0.3rem' }}>
-                    {mobileStartingPrice('vector')}
                   </span>
                 </div>
               </div>
@@ -2092,7 +2035,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
               >
                 <div style={{
                   height: '110px',
-                  background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+                  background: 'linear-gradient(135deg, #151A22 0%, #734B12 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -2120,7 +2063,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
             type="button"
             onClick={() => handleOpenOrderConfigurator('embroidery')}
             style={{
-              background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+              background: 'var(--color-action-bg)',
               color: '#ffffff',
               border: 'none',
               borderRadius: '16px',
@@ -2224,7 +2167,6 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
             {[
               { id: 'all', label: 'All Services' },
               { id: 'embroidery', label: 'Embroidery' },
-              { id: 'vector', label: 'Vector Art' },
               { id: 'patches', label: 'Patches' }
             ].map(f => (
               <button
@@ -2257,7 +2199,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
                   No services matching "{searchQuery}"
                 </h4>
                 <p style={{ margin: '0.2rem 0 0', fontSize: '0.75rem', color: isDark ? 'var(--color-text-secondary, #94a3b8)' : '#64748b' }}>
-                  Try searching for "embroidery", "vector", "puff", or "patches".
+                  Try searching for "embroidery", "3d puff", "dst", or "patches".
                 </p>
               </div>
             ) : (
@@ -3587,7 +3529,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
                 <div>
                   <h4 style={{ margin: 0, fontSize: '0.86rem', fontWeight: 800, color: isDark ? '#ffffff' : '#0f172a' }}>Zero Checkout Delay</h4>
                   <p style={{ margin: '0.15rem 0 0', fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b', lineHeight: 1.35 }}>
-                    Dispatch rush embroidery and vector orders immediately without entering credit card details each time.
+                    Dispatch rush embroidery digitizing orders immediately without entering credit card details each time.
                   </p>
                 </div>
               </div>
@@ -3611,7 +3553,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
                 <div>
                   <h4 style={{ margin: 0, fontSize: '0.86rem', fontWeight: 800, color: isDark ? '#ffffff' : '#0f172a' }}>100% Protected Balance</h4>
                   <p style={{ margin: '0.15rem 0 0', fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b', lineHeight: 1.35 }}>
-                    Your wallet credits never expire. Use your balance anytime across embroidery digitizing, vector tracing, and custom patch orders.
+                    Your wallet credits never expire. Use your balance anytime across embroidery digitizing and custom patch orders.
                   </p>
                 </div>
               </div>
@@ -4262,7 +4204,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
               type="button"
               onClick={handleSavePreferences}
               style={{
-                background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+                background: 'var(--color-action-bg)',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '12px',
@@ -4446,7 +4388,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
                 type="submit"
                 disabled={isSavingProfile}
                 style={{
-                  background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+                  background: 'var(--color-action-bg)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '12px',
@@ -4759,7 +4701,7 @@ export const BDigitizingMobileApp = ({ initialTab = 'home' }) => {
                 type="submit"
                 disabled={isSubmittingFeedback}
                 style={{
-                  background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+                  background: 'var(--color-action-bg)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '12px',

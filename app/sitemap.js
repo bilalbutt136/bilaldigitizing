@@ -31,15 +31,18 @@ export default async function sitemap() {
     }
   } catch {}
 
-  const defaultBlogEntries = MASTER_DEFAULT_BLOGS.map((post) => ({
-    url: `${baseUrl}/blogs/${getBlogSlug(post)}`,
-    lastModified: post.publishedDate || now,
-    changeFrequency: 'monthly',
-    priority: 0.7
-  }));
+  const defaultBlogEntries = MASTER_DEFAULT_BLOGS
+    .filter((post) => getBlogSlug(post) !== 'vector-color-separation-screen-printing')
+    .map((post) => ({
+      url: `${baseUrl}/blogs/${getBlogSlug(post)}`,
+      lastModified: post.publishedDate || now,
+      changeFrequency: 'monthly',
+      priority: 0.7
+    }));
 
   const seenBlogUrls = new Set();
   const blogEntries = [...dbBlogEntries, ...defaultBlogEntries].filter((entry) => {
+    if (entry.url.includes('vector-color-separation-screen-printing')) return false;
     if (seenBlogUrls.has(entry.url)) return false;
     seenBlogUrls.add(entry.url);
     return true;
@@ -48,7 +51,6 @@ export default async function sitemap() {
   return [
     { url: baseUrl, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/services/embroidery-digitizing`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${baseUrl}/services/vector-tracing`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/custom-patches`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/pricing`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/order`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },

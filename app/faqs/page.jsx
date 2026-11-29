@@ -24,33 +24,11 @@ const MASTER_DEFAULT_FAQS = [
       },
       {
         q: 'What is the standard turnaround time for digitizing orders?',
-        a: 'Turnaround depends on design complexity and service tier. Most embroidery digitizing packages are estimated at 4–12 hours, while complex vector work may take up to 24 hours. Any rush availability is confirmed at order time.'
+        a: 'Turnaround depends on design complexity and service tier. Most embroidery digitizing packages are delivered within 4–12 hours, with express rush priority (2–4 hours) available for urgent runs.'
       },
       {
         q: 'Can you digitize tiny text and intricate small details for left chest logos?',
         a: 'Yes. For small lettering down to 4mm (0.15 inch), we utilize specialized single-run underlay, precise start/stop knots, and 60-weight thread optimization to ensure crisp, legible text without knotting, birdnesting, or fabric puckering.'
-      }
-    ]
-  },
-  {
-    category: 'Vector Art & Spot Color Separations',
-    icon: 'PenTool',
-    questions: [
-      {
-        q: 'What vector master file formats will I receive?',
-        a: 'You receive complete master vector files in Adobe Illustrator (.AI), Scalable Vector Graphics (.SVG), Encapsulated PostScript (.EPS), Print-Ready Vector (.PDF), CorelDRAW (.CDR upon request), and ultra-high-resolution transparent 300 DPI (.PNG) files.'
-      },
-      {
-        q: 'Can you convert blurry, low-resolution JPG or mobile phone photos into vector art?',
-        a: 'Absolutely. We do not use automated live-trace tools which generate thousands of messy jagged nodes. Our artists manually redraw every Bézier curve, reconstruct lost geometry, identify original typography, and deliver mathematically pure, infinitely scalable vector artwork.'
-      },
-      {
-        q: 'Do your vector conversions include Pantone (PMS) spot color separations?',
-        a: 'Yes. For screen printing, vinyl cut, and heat-press transfers, we match exact Pantone Solid Coated (PMS) spot colors, generate registration marks, white underbase plates, and trap boundaries so your press operators can burn screens without misregistration.'
-      },
-      {
-        q: 'Are your vector files compatible with laser cutters, CNC, and vinyl plotters?',
-        a: 'Yes. All vectors are exported with closed, clean cut-paths, zero overlapping duplicate nodes, and single-hairline cut strokes ready for Roland, Graphtec, GCC vinyl cutters, CO2 lasers, and CNC routing machines.'
       }
     ]
   },
@@ -104,7 +82,7 @@ const MASTER_DEFAULT_FAQS = [
     questions: [
       {
         q: 'What is your revision policy?',
-        a: 'We provide free unlimited minor revisions on all digitizing and vector conversion files! Whether you need slight density adjustments, machine format conversions, thread color tweaks, or size scaling (up to 15%), we revise the file within 2 to 4 hours at zero extra charge.'
+        a: 'We provide free unlimited minor revisions on all embroidery digitizing files! Whether you need slight density adjustments, machine format conversions, thread color tweaks, or size scaling (up to 15%), we revise the file within 2 to 4 hours at zero extra charge.'
       },
       {
         q: 'What if the digitized file does not sew out cleanly on my machine?',
@@ -235,7 +213,7 @@ export default function FAQsPage() {
             letterSpacing: '-0.025em',
             lineHeight: 1.15
           }}>
-            Frequently Asked <span style={{ color: 'var(--orange-500)' }}>Questions</span>
+            Frequently Asked <span style={{ color: 'var(--color-primary)' }}>Questions</span>
           </h1>
 
           <p style={{
@@ -245,7 +223,7 @@ export default function FAQsPage() {
             margin: '0 auto',
             lineHeight: 1.65
           }}>
-            Search our master production archive for clear, authoritative answers regarding commercial embroidery digitizing, vector separations, patch manufacturing, file formats, rush turnarounds, and billing policies.
+            Search our studio production archive for clear, authoritative answers regarding commercial embroidery digitizing, custom patch manufacturing, machine file formats, rush turnarounds, and billing policies.
           </p>
         </div>
 
@@ -261,7 +239,7 @@ export default function FAQsPage() {
             left: '1.25rem',
             top: '50%',
             transform: 'translateY(-50%)',
-            color: 'var(--orange-500)',
+            color: 'var(--color-primary)',
             display: 'flex',
             alignItems: 'center'
           }}>
@@ -325,8 +303,8 @@ export default function FAQsPage() {
                 style={{
                   padding: '0.55rem 1.15rem',
                   borderRadius: '999px',
-                  border: isSelected ? '1.5px solid var(--orange-500)' : '1px solid var(--border-color)',
-                  background: isSelected ? 'var(--orange-500)' : 'var(--bg-card)',
+                  border: isSelected ? '1.5px solid var(--color-primary)' : '1px solid var(--border-color)',
+                  background: isSelected ? 'var(--color-primary)' : 'var(--bg-card)',
                   color: isSelected ? '#ffffff' : 'var(--color-text-primary)',
                   fontWeight: isSelected ? 800 : 600,
                   fontSize: '0.875rem',
@@ -437,7 +415,7 @@ export default function FAQsPage() {
                             border: 'none',
                             cursor: 'pointer',
                             textAlign: 'left',
-                            color: isOpen ? 'var(--orange-500)' : 'var(--color-text-primary)',
+                            color: isOpen ? 'var(--color-primary)' : 'var(--color-text-primary)',
                             gap: '1rem'
                           }}
                         >
@@ -448,7 +426,7 @@ export default function FAQsPage() {
                             width: '32px',
                             height: '32px',
                             borderRadius: '8px',
-                            background: isOpen ? 'var(--orange-500)' : 'var(--color-subtle, var(--bg-subtle))',
+                            background: isOpen ? 'var(--color-primary)' : 'var(--color-subtle, var(--bg-subtle))',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',

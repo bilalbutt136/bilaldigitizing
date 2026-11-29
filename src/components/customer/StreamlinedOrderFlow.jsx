@@ -21,7 +21,7 @@ import {
   X,
   ArrowRight,
   ArrowLeft,
-  Palette,
+  Palette as _Palette,
   Award,
   Zap
 } from 'lucide-react';
@@ -102,11 +102,10 @@ export const StreamlinedOrderFlow = ({
     return true;
   });
 
-  // Service switcher: 'embroidery' | 'patch' | 'vector'
+  // Service switcher: 'embroidery' | 'patch'
   const [selectedService, setSelectedService] = useState(() => {
     const norm = String(initialService || '').toLowerCase();
     if (norm.includes('patch')) return 'patch';
-    if (norm.includes('vector')) return 'vector';
     return 'embroidery';
   });
 
@@ -114,13 +113,11 @@ export const StreamlinedOrderFlow = ({
   const getActiveTiers = (serviceKey) => getAvailableTiers(dynamicPricingTiers, serviceKey);
   const startingPrices = {
     embroidery: getServiceStartingPrice(dynamicPricingTiers, 'embroidery'),
-    vector: getServiceStartingPrice(dynamicPricingTiers, 'vector'),
     patch: getServiceStartingPrice(dynamicPricingTiers, 'patch')
   };
   const serviceChoices = [
-    { key: 'embroidery', name: 'Embroidery Digitizing', description: 'DST, PES, EMB stitch files for machines', price: startingPrices.embroidery, Icon: Zap, accent: isDark ? '#93c5fd' : '#1d4ed8', tint: isDark ? 'rgba(59,130,246,0.13)' : '#eaf1ff', cta: '#1d4ed8' },
-    { key: 'vector', name: 'Vector Art', description: 'AI, EPS, SVG redraws for print and cut', price: startingPrices.vector, Icon: Palette, accent: isDark ? '#c4b5fd' : '#6d28d9', tint: isDark ? 'rgba(167,139,250,0.13)' : '#f3edff', cta: '#6d28d9' },
-    { key: 'patch', name: 'Custom Patches', description: 'Embroidered and PVC patches · Min 50 pieces', price: startingPrices.patch, Icon: Award, accent: isDark ? '#7dd3fc' : '#0369a1', tint: isDark ? 'rgba(56,189,248,0.12)' : '#ecf8ff', cta: '#0369a1' }
+    { key: 'embroidery', name: 'Embroidery Digitizing', description: 'DST, PES, EMB, EXP machine-ready stitch files', price: startingPrices.embroidery, Icon: Zap, accent: 'var(--color-primary)', tint: 'var(--color-primary-light)', cta: 'var(--color-action-bg)' },
+    { key: 'patch', name: 'Custom Patches', description: 'Embroidered, woven and 3D PVC patches · Min 50 pcs', price: startingPrices.patch, Icon: Award, accent: 'var(--color-primary)', tint: 'var(--color-primary-light)', cta: 'var(--color-action-bg)' }
   ];
   const currentServiceTiers = getActiveTiers(selectedService);
 
@@ -705,8 +702,10 @@ export const StreamlinedOrderFlow = ({
         /* Compact service chooser; no unnecessary modal scrolling on desktop. */
         .bdigi-service-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 0.8rem;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.15rem;
+          max-width: 720px;
+          margin: 0 auto;
           align-items: stretch;
         }
         .bdigi-service-card {
@@ -728,7 +727,7 @@ export const StreamlinedOrderFlow = ({
         }
         .bdigi-service-card:hover {
           border-color: var(--service-accent);
-          box-shadow: 0 8px 20px rgba(30, 64, 175, 0.10);
+          box-shadow: var(--shadow-lg);
           transform: translateY(-2px);
         }
         .bdigi-service-card:focus-visible, .bdigi-switch-tab:focus-visible {
@@ -832,7 +831,7 @@ export const StreamlinedOrderFlow = ({
         }
         .bdigi-order-mode-switch { display: flex; padding: 4px; gap: 4px; border-radius: 14px; background: var(--color-subtle); border: 1px solid var(--color-border); }
         .bdigi-mode-option { padding: 0.56rem 1.1rem; background: transparent; border: 1px solid transparent; border-radius: 10px; font-size: 0.84rem; font-weight: 850; cursor: pointer; color: var(--color-text-secondary); }
-        .bdigi-mode-option.is-selected { color: #fff; background: linear-gradient(120deg, #2563eb, #4338ca); box-shadow: 0 4px 12px rgba(37,99,235,0.20); }
+        .bdigi-mode-option.is-selected { color: #fff; background: var(--color-action-bg); box-shadow: 0 4px 12px var(--color-primary-glow); }
         .bdigi-mode-option:focus-visible,.bdigi-monthly-card:focus-visible { outline: 3px solid var(--color-border-focus, #2563eb); outline-offset: 2px; }
         .bdigi-monthly-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
         .bdigi-monthly-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; padding: 1.25rem 0.6rem; border-radius: 15px; border: 1.5px solid var(--color-border); background: var(--color-surface); color: var(--color-text-primary); cursor: pointer; text-align: center; }
@@ -871,7 +870,7 @@ export const StreamlinedOrderFlow = ({
           color: var(--color-text-primary, #0f172a);
           letter-spacing: -0.01em;
         }
-        /* The embroidery package selector shares the familiar Vector Art dropdown. */
+        /* Compact size-eligible embroidery package selector. */
         .bdigi-embroidery-package-row .bdigi-select {
           color: var(--color-text-primary, #0f172a);
           font-weight: 800;
@@ -981,11 +980,11 @@ export const StreamlinedOrderFlow = ({
         .bdigi-summary-card {
           position: sticky;
           top: 1.5rem;
-          background: ${isDark ? '#101d32' : '#ffffff'};
-          border: 1.5px solid ${isDark ? '#45628d' : '#c4d5ee'};
+          background: var(--color-surface, #ffffff);
+          border: 1.5px solid var(--color-border, #cbd5e1);
           border-radius: 18px;
           padding: 1.4rem;
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+          box-shadow: var(--shadow-md);
           box-sizing: border-box;
         }
       `}</style>
@@ -1099,7 +1098,7 @@ export const StreamlinedOrderFlow = ({
               {/* 1. EMBROIDERY OPTIONS */}
               {selectedService === 'embroidery' && (
                 <div>
-                  {/* Same compact dropdown as Vector Art, restricted to size-eligible packages. */}
+                  {/* Compact dropdown restricted to size-eligible packages. */}
                   <div className="bdigi-form-row bdigi-embroidery-package-row">
                     <label className="bdigi-label" htmlFor="bdigi-embroidery-package">Package</label>
                     <div>
@@ -1496,148 +1495,7 @@ export const StreamlinedOrderFlow = ({
                 </div>
               )}
 
-              {/* 3. VECTOR ART OPTIONS */}
-              {selectedService === 'vector' && (
-                <div>
-                  {/* Package Tier Dropdown (Live from Admin Dynamic Pricing Tiers) */}
-                  <div className="bdigi-form-row">
-                    <label className="bdigi-label">Package</label>
-                    <div className="bdigi-select-wrapper">
-                      <select
-                        value={currentTier?.id || currentTier?.title || ''}
-                        onChange={(e) => setSelectedTierId(e.target.value)}
-                        className="bdigi-select"
-                      >
-                        {!currentTier && <option value="">Select a valid package</option>}
-                        {currentServiceTiers.map(tier => {
-                          const val = String(tier.id || tier.title);
-                          const displayPrice = Number(tier.price).toFixed(2);
-                          return (
-                            <option key={val} value={val}>
-                              {tier.title} — ${displayPrice}
-                            </option>
-                          );
-                        })}
-                      </select>
-                      <div className="bdigi-select-arrow">
-                        <ChevronDown size={17} />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Vector Formats */}
-                  <div className="bdigi-form-row">
-                    <label className="bdigi-label">File Format</label>
-                    <div className="bdigi-select-wrapper">
-                      <select
-                        value={vectorFormat}
-                        onChange={(e) => setVectorFormat(e.target.value)}
-                        className="bdigi-select"
-                      >
-                        <option value="all">All Formats (.AI, .EPS, .SVG, .PDF)</option>
-                        <option value="ai">Adobe Illustrator (.AI)</option>
-                        <option value="svg">Scalable Vector (.SVG)</option>
-                        <option value="pdf">Print PDF</option>
-                      </select>
-                      <div className="bdigi-select-arrow">
-                        <ChevronDown size={17} />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Vector Turnaround */}
-                  <div className="bdigi-form-row">
-                    <label className="bdigi-label">Turnaround</label>
-                    <div className="bdigi-select-wrapper">
-                      <select
-                        value={vectorTurnaround}
-                        onChange={(e) => setVectorTurnaround(e.target.value)}
-                        className="bdigi-select"
-                      >
-                        <option value="standard">Standard (6–12h) — Free</option>
-                        <option value="rush">Rush (2–4h) — +$10</option>
-                      </select>
-                      <div className="bdigi-select-arrow">
-                        <ChevronDown size={17} />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Vector Details */}
-                  <div className="bdigi-form-row" style={{ alignItems: 'flex-start' }}>
-                    <label className="bdigi-label" style={{ paddingTop: '0.45rem' }}>Notes</label>
-                    <textarea
-                      rows={2}
-                      value={additionalDetails}
-                      onChange={(e) => setAdditionalDetails(e.target.value)}
-                      placeholder="Colors, fonts, or vector notes..."
-                      className="bdigi-textarea"
-                    />
-                  </div>
-
-                  {/* NUMBER OF DESIGNS (Placed BEFORE upload) */}
-                  <div className="bdigi-form-row">
-                    <label className="bdigi-label">Number of Designs</label>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                      <div
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          border: '1.5px solid var(--color-border, #cbd5e1)',
-                          borderRadius: '10px',
-                          background: 'var(--color-surface, #ffffff)',
-                          overflow: 'hidden'
-                        }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setDesignQuantity(Math.max(1, designQuantity - 1))}
-                          disabled={designQuantity <= 1}
-                          style={{
-                            width: '38px',
-                            height: '38px',
-                            background: 'none',
-                            border: 'none',
-                            color: designQuantity <= 1 ? '#94a3b8' : 'var(--color-text-primary, #0f172a)',
-                            cursor: designQuantity <= 1 ? 'not-allowed' : 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            opacity: designQuantity <= 1 ? 0.45 : 1
-                          }}
-                          aria-label="Decrease designs"
-                        >
-                          <Minus size={14} />
-                        </button>
-                        <span style={{ width: '38px', textAlign: 'center', fontSize: '1rem', fontWeight: 900, color: 'var(--color-text-primary, #0f172a)' }}>
-                          {designQuantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setDesignQuantity(designQuantity + 1)}
-                          style={{
-                            width: '38px',
-                            height: '38px',
-                            background: 'none',
-                            border: 'none',
-                            color: 'var(--color-text-primary, #0f172a)',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                          }}
-                          aria-label="Increase designs"
-                        >
-                          <Plus size={14} />
-                        </button>
-                      </div>
-                      <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--color-text-muted, #64748b)' }}>
-                        ${hasValidLivePrice ? pricing.unitPrice.toFixed(2) : "—"} each design
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
+              {/* 3. CUSTOM PATCHES ONLY */}
 
               {/* UPLOAD ARTWORK FILES (Compact Drag & Drop Box) */}
               <div
@@ -1856,7 +1714,7 @@ export const StreamlinedOrderFlow = ({
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--color-text-secondary, #475569)' }}>
                     <span>Service:</span>
                     <strong style={{ color: 'var(--color-text-primary, #0f172a)' }}>
-                      {selectedService === 'embroidery' ? 'Embroidery Digitizing' : selectedService === 'patch' ? 'Custom Patches' : 'Vector Art'}
+                      {selectedService === 'patch' ? 'Custom Patches' : 'Embroidery Digitizing'}
                     </strong>
                   </div>
 

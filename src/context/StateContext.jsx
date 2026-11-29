@@ -160,7 +160,7 @@ export const StateProvider = ({ children, initialCatalog = null }) => {
 
   // Global Theme Mode State ('light' | 'dark') & Color Preset
   const [theme, setThemeState] = useState('light');
-  const [colorTheme, setColorThemeState] = useState(initialCatalog?.siteSettings?.themePreset || 'studio-orange');
+  const [colorTheme, setColorThemeState] = useState(initialCatalog?.siteSettings?.themePreset || 'graphite-gold');
   const [customBrandColors, setCustomBrandColorsState] = useState(null);
 
   const _applyThemeToDOM = (tMode = theme, cPreset = colorTheme, cBrand = customBrandColors) => {
@@ -190,14 +190,14 @@ export const StateProvider = ({ children, initialCatalog = null }) => {
     }
 
     setThemeState(savedMode);
-    setColorThemeState(isValidBrandPreset(initialCatalog?.siteSettings?.themePreset) ? initialCatalog.siteSettings.themePreset : 'studio-orange');
+    setColorThemeState(isValidBrandPreset(initialCatalog?.siteSettings?.themePreset) ? initialCatalog.siteSettings.themePreset : 'graphite-gold');
     setCustomBrandColorsState(null);
 
     if (typeof window !== 'undefined') {
-      localStorage.setItem('bdigi_color_theme', 'studio-orange');
+      localStorage.setItem('bdigi_color_theme', initialCatalog?.siteSettings?.themePreset || 'graphite-gold');
     }
 
-    applyThemePresetToDOM(initialCatalog?.siteSettings?.themePreset || 'studio-orange', savedMode, initialCatalog?.siteSettings?.customBrandColors || null, initialCatalog?.siteSettings?.themeFinish || 'gradient');
+    applyThemePresetToDOM(initialCatalog?.siteSettings?.themePreset || 'graphite-gold', savedMode, initialCatalog?.siteSettings?.customBrandColors || null, initialCatalog?.siteSettings?.themeFinish || 'gradient');
   }, []);
 
   const toggleTheme = () => {
@@ -356,16 +356,16 @@ export const StateProvider = ({ children, initialCatalog = null }) => {
   const [servicesList, setServicesList] = useState(initialCatalog?.servicesList || []);
   const [heroSlides, setHeroSlides] = useState(initialCatalog?.heroSlides || []);
   const [heroGlobalSettings, setHeroGlobalSettings] = useState(initialCatalog?.heroGlobalSettings || {
-    title: 'Premium Embroidery, Vector Art & Patches',
-    rotatingTexts: 'Commercial Embroidery, Scalable Vector Art, Custom Physical Patches'
+    title: 'Commercial Embroidery Digitizing & Custom Patches',
+    rotatingTexts: 'Commercial Embroidery Digitizing, Custom Physical Patches'
   });
   const [heroServiceText, setHeroServiceText] = useState(initialCatalog?.heroServiceText || {});
   const [siteSettings, setSiteSettings] = useState(() => {
     if (initialCatalog?.siteSettings) return initialCatalog.siteSettings;
     return {
       studioName: 'BDigitizing Studio',
-      studioTagline: 'Premier Commercial Embroidery Digitizing & Vector Art Lab',
-      metaTitle: 'BDigitizing | Premier Commercial Embroidery Digitizing & Vector Art Lab',
+      studioTagline: 'Commercial Embroidery Digitizing & Custom Patches Studio',
+      metaTitle: 'BDigitizing | Embroidery Digitizing & Custom Patches Studio',
       canonicalUrl: 'https://bdigitizing.com',
       supportEmail: 'support@bdigitizing.com',
       invoiceFooterNote: 'Thank you for your business with BDigitizing. For any technical sew-out questions, contact support 24/7.',
@@ -434,7 +434,7 @@ export const StateProvider = ({ children, initialCatalog = null }) => {
           discountType: 'percent',
           discountValue: 15,
           minOrder: 0,
-          description: '15% off all embroidery digitizing and vector conversion services',
+          description: '15% off embroidery digitizing and custom patch orders',
           isActive: false
         }
       ]
@@ -444,7 +444,7 @@ export const StateProvider = ({ children, initialCatalog = null }) => {
   // Admin updates propagate through site_config Realtime and cross-tab storage.
   useEffect(() => {
     const selected = isValidBrandPreset(siteSettings?.themePreset)
-      ? siteSettings.themePreset : 'studio-orange';
+      ? siteSettings.themePreset : 'graphite-gold';
     const finish = siteSettings?.themeFinish === 'solid' ? 'solid' : 'gradient';
     const brand = siteSettings?.customBrandColors || null;
     setColorThemeState(selected);

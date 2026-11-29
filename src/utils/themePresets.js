@@ -13,7 +13,7 @@ export const THEME_PRESETS = [
     name: 'Signature Sapphire',
     category: 'Creative Studio',
     description: 'Sapphire blue, violet highlights and midnight-navy surfaces for premium embroidery.',
-    bestFor: 'High-End Commercial Digitizing & Vector Studio',
+    bestFor: 'High-End Commercial Embroidery & Custom Patches Studio',
     palette: {
       primary: '#1d4ed8',
       secondary: '#5b21b6',
@@ -227,7 +227,7 @@ export function applyThemePresetToDOM(presetId = 'studio-orange', mode = 'light'
     root.style.setProperty('--hero-tabs-bg', tokenSet['--hero-tabs-bg'] || '#ffffff');
     root.style.setProperty('--hero-tabs-border', tokenSet['--hero-tabs-border'] || 'rgba(15, 23, 42, 0.12)');
     root.style.setProperty('--hero-tabs-text', '#0f172a');
-    root.style.setProperty('--hero-tabs-icon', tokenSet['--color-secondary'] || '#1e40af');
+    root.style.setProperty('--hero-tabs-icon', tokenSet['--color-primary'] || '#734B12');
   }
 
   // 5. Handle optional custom brand overrides (Admin Branding Manager)

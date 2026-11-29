@@ -15,7 +15,7 @@ import {
   UploadCloud,
   Eye as _Eye,
   Layers,
-  PenTool,
+  PenTool as _PenTool,
   Tag,
   ShieldCheck,
   FileCheck as _FileCheck
@@ -25,7 +25,6 @@ import { getOptimizedImageUrl } from '../../utils/imageOptimizer';
 const CATEGORIES = [
   { key: 'all', label: 'All Projects', icon: Sparkles },
   { key: 'embroidery', label: 'Embroidery Digitizing', icon: Layers },
-  { key: 'vector', label: 'Vector Art Conversion', icon: PenTool },
   { key: 'patches', label: 'Custom Patches', icon: Tag }
 ];
 
@@ -46,7 +45,7 @@ export const PortfolioPage = () => {
 
   // Normalize and parse items from database
   const combinedItems = (portfolioSamples || [])
-    .filter(s => s.is_active !== false)
+    .filter(s => s.is_active !== false && !String(s.category || '').toLowerCase().includes('vector'))
     .map((s, idx) => {
       const catLower = (s.category || '').toLowerCase();
       const mappedCategoryKey = catLower.includes('vector') ? 'vector' : catLower.includes('patch') ? 'patches' : 'embroidery';
@@ -106,7 +105,7 @@ export const PortfolioPage = () => {
           right: '-5%',
           width: '500px',
           height: '500px',
-          background: 'radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 65%)',
+          background: 'radial-gradient(circle, var(--color-primary-glow) 0%, transparent 65%)',
           pointerEvents: 'none'
         }} />
 

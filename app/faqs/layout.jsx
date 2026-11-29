@@ -4,19 +4,19 @@ import { buildBreadcrumbJsonLd } from '../../src/lib/seo/structuredData';
 
 export const metadata = {
   title: 'Embroidery Digitizing & Custom Patches FAQs',
-  description: 'Answers on DST, PES and EMB embroidery formats, 3D puff cap digitizing, turnaround times, vector Pantone separations, custom patch minimums, and revisions.',
+  description: 'Answers on DST, PES and EMB embroidery formats, 3D puff cap digitizing, turnaround times, custom patch minimums, backings, and free revisions.',
   alternates: {
     canonical: '/faqs'
   },
   openGraph: {
     title: 'Embroidery Digitizing & Custom Patches FAQs',
-    description: 'Answers on DST, PES and EMB embroidery formats, 3D puff cap digitizing, turnaround times, vector Pantone separations, custom patch minimums, and revisions.',
+    description: 'Answers on DST, PES and EMB embroidery formats, 3D puff cap digitizing, turnaround times, custom patch minimums, backings, and free revisions.',
     url: '/faqs'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Embroidery Digitizing & Custom Patches FAQs',
-    description: 'Answers on DST, PES and EMB embroidery formats, 3D puff cap digitizing, turnaround times, vector Pantone separations, custom patch minimums, and revisions.'
+    description: 'Answers on DST, PES and EMB embroidery formats, 3D puff cap digitizing, turnaround times, custom patch minimums, backings, and free revisions.'
   }
 };
 

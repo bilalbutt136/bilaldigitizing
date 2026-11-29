@@ -94,7 +94,7 @@ export default async function PrivacyPolicyPage() {
                   We use the collected information for various purposes, including:
                 </p>
                 <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem', listStyleType: 'disc' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>To process and fulfill your orders for digital digitizing/vector services and physical custom patches.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>To process and fulfill your orders for digital embroidery digitizing services and physical custom patches.</li>
                   <li style={{ marginBottom: '0.5rem' }}>To process transactions securely and prevent fraudulent activities.</li>
                   <li style={{ marginBottom: '0.5rem' }}>To communicate with you regarding your orders, account updates, and customer support inquiries.</li>
                   <li style={{ marginBottom: '0.5rem' }}>To improve our website functionality, service offerings, and user experience.</li>

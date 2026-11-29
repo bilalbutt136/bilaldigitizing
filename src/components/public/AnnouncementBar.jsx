@@ -7,11 +7,11 @@ import { useLivePromotion } from '../../hooks/useLivePromotion';
 import { useNavigate } from '../../utils/navigation';
 
 const THEMES = {
-  orange: { bg: 'linear-gradient(90deg, #2563eb 0%, #4f46e5 50%, #2563eb 100%)', text: '#ffffff', badgeBg: 'rgba(255,255,255,0.22)', btnBg: '#ffffff', btnColor: '#ea580c' },
-  navy: { bg: 'linear-gradient(90deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)', text: '#ffffff', badgeBg: 'rgba(249, 115, 22, 0.25)', btnBg: '#f97316', btnColor: '#ffffff' },
-  emerald: { bg: 'linear-gradient(90deg, #065f46 0%, #059669 50%, #065f46 100%)', text: '#ffffff', badgeBg: 'rgba(255,255,255,0.22)', btnBg: '#ffffff', btnColor: '#065f46' },
-  crimson: { bg: 'linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #991b1b 100%)', text: '#ffffff', badgeBg: 'rgba(255,255,255,0.22)', btnBg: '#ffffff', btnColor: '#991b1b' },
-  royal: { bg: 'linear-gradient(90deg, #312e81 0%, #4338ca 50%, #312e81 100%)', text: '#ffffff', badgeBg: 'rgba(255,255,255,0.22)', btnBg: '#ffffff', btnColor: '#312e81' }
+  orange: { bg: 'linear-gradient(90deg, #0d1118 0%, #261d0d 50%, #0d1118 100%)', text: '#ffffff', badgeBg: 'rgba(230, 196, 122, 0.18)', btnBg: '#E6C47A', btnColor: '#151A22' },
+  navy: { bg: 'linear-gradient(90deg, #111827 0%, #1f2937 50%, #111827 100%)', text: '#ffffff', badgeBg: 'rgba(230, 196, 122, 0.18)', btnBg: '#E6C47A', btnColor: '#111827' },
+  emerald: { bg: 'linear-gradient(90deg, #064e3b 0%, #047857 50%, #064e3b 100%)', text: '#ffffff', badgeBg: 'rgba(255,255,255,0.22)', btnBg: '#ffffff', btnColor: '#064e3b' },
+  crimson: { bg: 'linear-gradient(90deg, #7f1d1d 0%, #991b1b 50%, #7f1d1d 100%)', text: '#ffffff', badgeBg: 'rgba(255,255,255,0.22)', btnBg: '#ffffff', btnColor: '#7f1d1d' },
+  royal: { bg: 'linear-gradient(90deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%)', text: '#ffffff', badgeBg: 'rgba(255,255,255,0.22)', btnBg: '#ffffff', btnColor: '#1e1b4b' }
 };
 
 export const AnnouncementBar = () => {
@@ -31,13 +31,12 @@ export const AnnouncementBar = () => {
     : null;
   const rates = activePromo?.serviceDiscounts || {};
   const embRate = activePromo?.serviceStatus?.embroidery === false ? 0 : Number(rates.embroidery ?? activePromo?.discountPercent ?? 0);
-  const vecRate = activePromo?.serviceStatus?.vector === false ? 0 : Number(rates.vector ?? activePromo?.discountPercent ?? 0);
   const pchRate = activePromo?.serviceStatus?.patch === false ? 0 : Number(rates.patch ?? activePromo?.discountPercent ?? 0);
 
   // Automatic text always reflects the currently valid offer. Custom text is
   // saved separately by the administrator and never overwritten by a campaign.
   const autoText = activePromo
-    ? `🧵 ${embRate}% OFF Digitizing • 🎨 ${vecRate}% OFF Vector${pchRate > 0 ? ` • 🛡️ ${pchRate}% OFF Patches` : ''}`
+    ? `Studio Offer: ${embRate}% OFF Embroidery Digitizing${pchRate > 0 ? ` · ${pchRate}% OFF Custom Patches` : ''}`
     : '';
   const text = rawAnnouncement?.autoSync === true ? autoText : (rawAnnouncement?.text || '');
   const announcement = rawAnnouncement?.enabled === true && text.trim()

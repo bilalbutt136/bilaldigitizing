@@ -13,20 +13,13 @@ export const FinalCTA = () => {
   const dbSettings = homePageConfig?.settings || {};
 
   const currentService = activeHomeServiceTab === 'patches' || activeHomeServiceTab === 'patch' ? 'patch'
-    : activeHomeServiceTab === 'vector' ? 'vector'
       : activeHomeServiceTab === 'embroidery' ? 'embroidery' : null;
   const startOrderHref = currentService
     ? `/order?service=${currentService}&source=get_started`
     : '/order?source=get_started';
 
   const getDynamicContent = () => {
-    if (activeHomeServiceTab === 'vector') {
-      return {
-        title: dbSettings.cta_vector_title || 'Transform Your Designs Into Resolution-Independent Vector Art',
-        desc: dbSettings.cta_vector_desc || 'Precision node tracing and Pantone spot color separation. Get clean, scalable vector files ready for high-quality printing.',
-        btnText: dbSettings.cta_vector_btn || 'Start Vector Conversion'
-      };
-    } else if (activeHomeServiceTab === 'patch' || activeHomeServiceTab === 'patches') {
+    if (activeHomeServiceTab === 'patch' || activeHomeServiceTab === 'patches') {
       return {
         title: dbSettings.cta_patch_title || 'Transform Your Designs Into Premium Custom Patches',
         desc: dbSettings.cta_patch_desc || 'High-density embroidered, woven, and PVC patches delivered to your door. Get a free digital proof and fast worldwide shipping.',
@@ -35,7 +28,7 @@ export const FinalCTA = () => {
     } else if (activeHomeServiceTab === 'all' || !activeHomeServiceTab) {
       return {
         title: dbSettings.cta_all_title || 'Ready to Elevate Your Embroidery & Custom Patches?',
-        desc: dbSettings.cta_all_desc || 'Upload your artwork for fast digitizing, vector art conversions, or custom physical patches with zero thread breaks and free revisions.',
+        desc: dbSettings.cta_all_desc || 'Upload your logo for precision commercial embroidery digitizing or factory-direct custom patches with zero thread breaks and free revisions.',
         btnText: dbSettings.cta_all_btn || 'Upload Artwork & Start Order'
       };
     }
@@ -90,7 +83,7 @@ export const FinalCTA = () => {
         textAlign: 'center',
       }}>
         <div className="badge-pill-glow" style={{ marginBottom: '1.5rem' }}>
-          <Sparkles size={15} style={{ color: 'var(--orange-500)' }} />
+          <Sparkles size={15} style={{ color: 'var(--color-primary)' }} />
           <span>{ctaBadge}</span>
         </div>
 

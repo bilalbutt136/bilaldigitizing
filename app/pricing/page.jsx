@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Layers, PenTool, Tag, ArrowRight, CheckCircle, Sparkles, Clock, ShieldCheck, Zap } from 'lucide-react';
+import { Layers, PenTool as _PenTool, Tag, ArrowRight, CheckCircle, Sparkles, Clock, ShieldCheck, Zap } from 'lucide-react';
 import { useAppState } from '../../src/context/StateContext';
 import { getAvailableTiers } from '../../src/utils/livePricing';
 
@@ -66,68 +66,6 @@ const DEFAULT_ALL_PACKAGES = {
         'Jacket & Hoodie Fabric Calibration',
         'Color Stops & Machine Trim Optimization',
         '24/7 Priority Master Digitizer Support'
-      ]
-    }
-  ],
-  vector_art: [
-    {
-      display_order: 1,
-      service_type: 'vector_art',
-      badge_text: 'BASIC',
-      is_popular: false,
-      title: 'Simple Logo & Typography Redraw',
-      subtitle: 'Clean typographic logos, basic geometric shapes, and clean line work converted to vector.',
-      price: 15,
-      original_price: 25,
-      price_unit: '/ DESIGN',
-      turnaround_time: '6–12 Hours',
-      button_text: 'Order Simple Redraw',
-      features: [
-        'Clean Bézier Curves & Anchor Nodes',
-        'Sharp 100% Scalable Vector Paths',
-        'Master Suite: .AI, .EPS, .SVG, .PDF',
-        'Infinite Scale Without Pixelation',
-        '100% Manual Hand Trace Tracing'
-      ]
-    },
-    {
-      display_order: 2,
-      service_type: 'vector_art',
-      badge_text: 'BEST VALUE',
-      is_popular: true,
-      title: 'Medium Detail Artwork with Colors',
-      subtitle: 'Multi-color badges, crests, and detailed illustrations with Pantone spot color separation.',
-      price: 25,
-      original_price: 35,
-      price_unit: '/ DESIGN',
-      turnaround_time: '6–12 Hours',
-      button_text: 'Order Medium Vector',
-      features: [
-        'Pantone (PMS) Spot Color Matching',
-        'Separated Layers for Screen Printing',
-        'Vinyl Cutting Smooth Cut-Paths',
-        'Gradients, Blends & Textures Included',
-        'High-Res 300+ DPI PDF Master Included'
-      ]
-    },
-    {
-      display_order: 3,
-      service_type: 'vector_art',
-      badge_text: 'MASTER DETAIL',
-      is_popular: false,
-      title: 'Complex Intricate Mascot & Illustration',
-      subtitle: 'Highly intricate artwork, photographic traces, hand drawings, heraldic crests, and mascots.',
-      price: 45,
-      original_price: 65,
-      price_unit: '/ DESIGN',
-      turnaround_time: '12–24 Hours',
-      button_text: 'Order Complex Vector',
-      features: [
-        'Ultra-Intricate Fine Vector Details',
-        'Complete Multi-Layer Layer Organization',
-        'Print-Ready Color Separations Suite',
-        'All Master Source & Editable Formats',
-        'Unlimited Revisions Until Press-Ready'
       ]
     }
   ],
@@ -198,38 +136,24 @@ const DEFAULT_ALL_PACKAGES = {
 const PALETTES = [
   {
     color: 'var(--color-primary)',
-    bgLight: 'rgba(37, 99, 235, 0.12)',
-    border: '#fed7aa',
-    btnBg: 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)',
-    glowColor: 'rgba(37, 99, 235, 0.28)'
+    bgLight: 'var(--color-primary-light)',
+    border: 'var(--color-border)',
+    btnBg: 'var(--color-action-bg)',
+    glowColor: 'var(--color-primary-glow)'
   },
   {
-    color: '#2563eb',
-    bgLight: 'rgba(37, 99, 235, 0.12)',
-    border: '#bfdbfe',
-    btnBg: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-    glowColor: 'rgba(37, 99, 235, 0.28)'
+    color: 'var(--color-primary)',
+    bgLight: 'var(--color-primary-light)',
+    border: 'var(--color-primary)',
+    btnBg: 'var(--color-action-bg)',
+    glowColor: 'var(--color-primary-glow)'
   },
   {
-    color: '#059669',
-    bgLight: 'rgba(16, 185, 129, 0.12)',
-    border: '#a7f3d0',
-    btnBg: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-    glowColor: 'rgba(5, 150, 105, 0.28)'
-  },
-  {
-    color: '#7c3aed',
-    bgLight: 'rgba(124, 58, 237, 0.12)',
-    border: '#ddd6fe',
-    btnBg: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)',
-    glowColor: 'rgba(124, 58, 237, 0.28)'
-  },
-  {
-    color: '#d97706',
-    bgLight: 'rgba(217, 119, 6, 0.12)',
-    border: '#fde68a',
-    btnBg: 'linear-gradient(135deg, #d97706 0%, #b45309 100%)',
-    glowColor: 'rgba(217, 119, 6, 0.28)'
+    color: 'var(--color-secondary)',
+    bgLight: 'var(--color-primary-light)',
+    border: 'var(--color-border)',
+    btnBg: 'var(--color-action-bg)',
+    glowColor: 'var(--color-primary-glow)'
   }
 ];
 
@@ -239,12 +163,8 @@ const getPackageTierTheme = (packageNumber, serviceType = 'embroidery') => {
   let icon = Layers;
   let serviceLabel = 'EMBROIDERY DIGITIZING';
   let orderType = 'embroidery';
-  
-  if (norm.startsWith('vec')) {
-    icon = PenTool;
-    serviceLabel = 'VECTOR ART CONVERSION';
-    orderType = 'vector';
-  } else if (norm.startsWith('patch')) {
+
+  if (norm.startsWith('patch')) {
     icon = Tag;
     serviceLabel = 'CUSTOM MANUFACTURED PATCHES';
     orderType = 'patch';
@@ -287,15 +207,11 @@ export default function PricingPage() {
   // Show only verified, currently available packages from the live catalog.
   const getPackages = () => {
     if (activeTab === 'all') {
-      // Overview of the currently published package catalog.
-      const dbEmb = getAvailableTiers(dynamicPricingTiers, 'embroidery')[0];
-      const dbVec = getAvailableTiers(dynamicPricingTiers, 'vector_art')[0];
-      const dbPatch = getAvailableTiers(dynamicPricingTiers, 'patches')[0];
-
+      const embTiers = getAvailableTiers(dynamicPricingTiers, 'embroidery');
+      const patchTiers = getAvailableTiers(dynamicPricingTiers, 'patches');
       const coreDefs = [
-        { cat: 'embroidery', pkgNum: 1, def: DEFAULT_ALL_PACKAGES.embroidery[0], db: dbEmb },
-        { cat: 'vector_art', pkgNum: 2, def: DEFAULT_ALL_PACKAGES.vector_art[1], db: dbVec },
-        { cat: 'patches', pkgNum: 3, def: DEFAULT_ALL_PACKAGES.patches[2], db: dbPatch }
+        ...embTiers.map((db, idx) => ({ cat: 'embroidery', pkgNum: idx + 1, def: DEFAULT_ALL_PACKAGES.embroidery[idx] || DEFAULT_ALL_PACKAGES.embroidery[0], db })),
+        ...patchTiers.slice(0, 1).map((db, idx) => ({ cat: 'patches', pkgNum: idx + 1, def: DEFAULT_ALL_PACKAGES.patches[0], db }))
       ];
 
       return coreDefs.filter(({ db }) => Boolean(db)).map(({ cat, pkgNum, def, db }) => {
@@ -355,10 +271,9 @@ export default function PricingPage() {
   const displayedPackages = getPackages();
 
   const tabButtons = [
-    { key: 'all', label: 'All Core Services', icon: Sparkles },
-    { key: 'embroidery', label: `🧵 Embroidery Digitizing (${getCategoryCount('embroidery')} Packages)`, icon: Layers },
-    { key: 'patches', label: `🏷️ Custom Patches (${getCategoryCount('patches')} Packages)`, icon: Tag },
-    { key: 'vector_art', label: `✒️ Vector Redraw (${getCategoryCount('vector_art')} Packages)`, icon: PenTool }
+    { key: 'all', label: 'All Studio Packages', icon: Sparkles },
+    { key: 'embroidery', label: `Embroidery Digitizing (${getCategoryCount('embroidery')})`, icon: Layers },
+    { key: 'patches', label: `Custom Patches (${getCategoryCount('patches')})`, icon: Tag }
   ];
 
 
@@ -385,14 +300,14 @@ export default function PricingPage() {
             boxShadow: 'var(--shadow-sm)'
           }}>
             <Sparkles size={16} />
-            Three Master Studio Services · Simple Flat Rates
+            Two Master Studio Services · Simple Flat Rates
           </div>
 
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontFamily: 'var(--font-heading)', fontWeight: 900, color: 'var(--color-text-primary)', marginBottom: '1.25rem', lineHeight: 1.12, letterSpacing: '-0.025em' }}>
-            Choose Your <span style={{ color: 'var(--orange-500)' }}>Service & Package</span>
+            Choose Your <span style={{ color: 'var(--color-primary)' }}>Service & Package</span>
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'var(--color-text-muted)', maxWidth: '680px', margin: '0 auto', lineHeight: 1.65 }}>
-            Factory direct rates for our three master capabilities. 100% free unlimited edits, machine sew-out guarantees, and express delivery.
+            Transparent factory-direct rates for commercial embroidery digitizing and physical custom patches. Free minor revisions and clean sew-out guarantees included.
           </p>
 
           {/* Interactive Category Tabs */}
@@ -422,13 +337,13 @@ export default function PricingPage() {
                     padding: '0.55rem 1.25rem',
                     borderRadius: '9999px',
                     border: 'none',
-                    background: isActive ? 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)' : 'transparent',
+                    background: isActive ? 'var(--color-action-bg)' : 'transparent',
                     color: isActive ? '#ffffff' : 'var(--color-text-primary)',
                     fontWeight: isActive ? 800 : 700,
                     fontSize: '0.85rem',
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
-                    boxShadow: isActive ? '0 4px 14px rgba(37, 99, 235, 0.35)' : 'none'
+                    boxShadow: isActive ? '0 4px 14px var(--color-primary-glow)' : 'none'
                   }}
                 >
                   <span>{t.label}</span>
@@ -615,7 +530,7 @@ export default function PricingPage() {
           boxShadow: 'var(--shadow-sm)'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', padding: '0.65rem', borderRadius: '12px' }}>
+            <div style={{ background: 'var(--color-primary-light)', color: 'var(--color-primary)', padding: '0.65rem', borderRadius: '12px' }}>
               <ShieldCheck size={24} />
             </div>
             <div>
@@ -625,7 +540,7 @@ export default function PricingPage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ background: 'rgba(249, 115, 22, 0.15)', color: 'var(--orange-500)', padding: '0.65rem', borderRadius: '12px' }}>
+            <div style={{ background: 'var(--color-primary-light)', color: 'var(--color-primary)', padding: '0.65rem', borderRadius: '12px' }}>
               <Zap size={24} />
             </div>
             <div>
@@ -635,7 +550,7 @@ export default function PricingPage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#3b82f6', padding: '0.65rem', borderRadius: '12px' }}>
+            <div style={{ background: 'var(--color-primary-light)', color: 'var(--color-primary)', padding: '0.65rem', borderRadius: '12px' }}>
               <Clock size={24} />
             </div>
             <div>

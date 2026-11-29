@@ -8,7 +8,6 @@ test('all core public routes define canonical URLs and unique SEO metadata', () 
   const routesWithCanonical = [
     ['app/page.jsx', "canonical: '/'"],
     ['app/services/embroidery-digitizing/page.jsx', "canonical: '/services/embroidery-digitizing'"],
-    ['app/services/vector-tracing/page.jsx', "canonical: '/services/vector-tracing'"],
     ['app/custom-patches/page.jsx', "canonical: '/custom-patches'"],
     ['app/pricing/layout.jsx', "canonical: '/pricing'"],
     ['app/portfolio/page.jsx', "canonical: '/portfolio'"],
@@ -36,6 +35,8 @@ test('paid-search landing and auth pages stay noindex and out of sitemap.xml', (
   assert.match(loginLayout, /index:\s*false/);
   assert.match(signupLayout, /index:\s*false/);
   assert.equal(sitemap.includes('/embroidery-digitizing-studio'), false);
+  assert.equal(sitemap.includes('/services/vector-tracing'), false);
+  assert.equal(read('app/services/vector-tracing/page.jsx').includes("permanentRedirect('/services/embroidery-digitizing')"), true);
   assert.equal(sitemap.includes("'/login'") || sitemap.includes('/login`'), false);
   assert.equal(sitemap.includes("'/signup'") || sitemap.includes('/signup`'), false);
   assert.equal(sitemap.includes('/blogs/'), true);

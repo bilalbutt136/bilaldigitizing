@@ -160,7 +160,7 @@ export const EmbroideryDigitizingPage = ({ hideHero = false }) => {
           left: '-5%',
           width: '500px',
           height: '500px',
-          background: 'radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0
         }} />
@@ -170,7 +170,7 @@ export const EmbroideryDigitizingPage = ({ hideHero = false }) => {
           right: '-5%',
           width: '500px',
           height: '500px',
-          background: 'radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0
         }} />

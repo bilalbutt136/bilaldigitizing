@@ -8,7 +8,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: 'Terms and Conditions',
-  description: 'Terms and Conditions for embroidery digitizing, vector art conversion, and custom patch manufacturing services.',
+  description: 'Terms and Conditions for commercial embroidery digitizing and custom patch manufacturing services.',
   alternates: {
     canonical: '/terms'
   }
@@ -68,15 +68,15 @@ export default async function TermsAndConditionsPage() {
               <section style={{ marginBottom: '2.5rem' }}>
                 <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-text-primary)', marginBottom: '1rem' }}>1. Introduction</h2>
                 <p style={{ marginBottom: '1rem' }}>
-                  Welcome to BDigitizing ("we," "our," or "us"). By accessing our website, purchasing our digital services (embroidery digitizing, vector art conversion), or physical products (custom patches), you agree to comply with and be bound by the following terms and conditions. These terms are required for legal compliance and payment gateway processing.
+                  Welcome to BDigitizing ("we," "our," or "us"). By accessing our website, purchasing our digital services (commercial embroidery digitizing), or physical products (custom patches), you agree to comply with and be bound by the following terms and conditions. These terms are required for legal compliance and payment gateway processing.
                 </p>
               </section>
 
               <section id="shipping-policy" style={{ marginBottom: '2.5rem', scrollMarginTop: '110px' }}>
                 <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--navy-900)', marginBottom: '1rem' }}>2. Services & Delivery</h2>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginTop: '1.5rem', marginBottom: '0.5rem' }}>2.1 Digital Delivery (Digitizing & Vector Art)</h3>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginTop: '1.5rem', marginBottom: '0.5rem' }}>2.1 Digital Delivery (Embroidery Digitizing)</h3>
                 <p style={{ marginBottom: '1rem' }}>
-                  All embroidery digitizing and vector art conversion files are delivered digitally via our platform or email. No physical goods are shipped for these services. Turnaround depends on artwork complexity and the service tier selected at checkout; the estimate shown with the selected package or confirmed quote is the applicable delivery estimate. Delivery is considered complete once the digital file is uploaded to your account dashboard and marked as "Delivered."
+                  All embroidery digitizing machine files are delivered digitally via our platform or email. No physical goods are shipped for these services. Turnaround depends on artwork complexity and the service tier selected at checkout; the estimate shown with the selected package or confirmed quote is the applicable delivery estimate. Delivery is considered complete once the digital file is uploaded to your account dashboard and marked as "Delivered."
                 </p>
                 <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginTop: '1.5rem', marginBottom: '0.5rem' }}>2.2 Physical Delivery (Custom Patches)</h3>
                 <p style={{ marginBottom: '1rem' }}>

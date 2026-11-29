@@ -12,7 +12,6 @@ describe('Complete Interaction and Navigation Audit', () => {
       '/blogs',
       '/custom-patches',
       '/services/embroidery-digitizing',
-      '/services/vector-tracing',
       '/contact',
       '/order',
       '/terms',
@@ -32,7 +31,6 @@ describe('Complete Interaction and Navigation Audit', () => {
       const headerLinks = [
         '/',
         '/services/embroidery-digitizing',
-        '/services/vector-tracing',
         '/custom-patches',
         '/portfolio',
         '/pricing',
@@ -49,7 +47,6 @@ describe('Complete Interaction and Navigation Audit', () => {
       const mobileDrawerLinks = [
         '/',
         '/services/embroidery-digitizing',
-        '/services/vector-tracing',
         '/custom-patches',
         '/portfolio',
         '/pricing',
@@ -67,7 +64,6 @@ describe('Complete Interaction and Navigation Audit', () => {
       const footerLinks = [
         '/',
         '/services/embroidery-digitizing',
-        '/services/vector-tracing',
         '/custom-patches',
         '/pricing',
         '/portfolio',
@@ -143,8 +139,6 @@ describe('Complete Interaction and Navigation Audit', () => {
       };
 
       assert.equal(normalizeService('embroidery'), 'embroidery');
-      assert.equal(normalizeService('vector-art'), 'vector');
-      assert.equal(normalizeService('vector-tracing'), 'vector');
       assert.equal(normalizeService('patches'), 'patch');
       assert.equal(normalizeService('custom-patches'), 'patch');
       assert.equal(normalizeService(null), 'all');
@@ -155,7 +149,6 @@ describe('Complete Interaction and Navigation Audit', () => {
   describe('4. Portfolio Interaction and Filter State', () => {
     const SAMPLE_PORTFOLIO_ITEMS = [
       { id: 1, title: 'Falcon Left Chest', categoryKey: 'embroidery', categoryLabel: 'Embroidery Digitizing' },
-      { id: 2, title: 'Wolf Head Vector', categoryKey: 'vector', categoryLabel: 'Vector Art' },
       { id: 3, title: 'Tactical Morale Patch', categoryKey: 'patches', categoryLabel: 'Custom Patches' },
       { id: 4, title: 'Cap 3D Puff Logo', categoryKey: 'embroidery', categoryLabel: 'Embroidery Digitizing' }
     ];
@@ -166,9 +159,8 @@ describe('Complete Interaction and Navigation Audit', () => {
         return items.filter(i => i.categoryKey === filter);
       };
 
-      assert.equal(filterItems(SAMPLE_PORTFOLIO_ITEMS, 'all').length, 4);
+      assert.equal(filterItems(SAMPLE_PORTFOLIO_ITEMS, 'all').length, 3);
       assert.equal(filterItems(SAMPLE_PORTFOLIO_ITEMS, 'embroidery').length, 2);
-      assert.equal(filterItems(SAMPLE_PORTFOLIO_ITEMS, 'vector').length, 1);
       assert.equal(filterItems(SAMPLE_PORTFOLIO_ITEMS, 'patches').length, 1);
     });
 
@@ -178,8 +170,7 @@ describe('Complete Interaction and Navigation Audit', () => {
       };
 
       assert.equal(mapItemToService(SAMPLE_PORTFOLIO_ITEMS[0]), 'embroidery');
-      assert.equal(mapItemToService(SAMPLE_PORTFOLIO_ITEMS[1]), 'vector');
-      assert.equal(mapItemToService(SAMPLE_PORTFOLIO_ITEMS[2]), 'patch');
+      assert.equal(mapItemToService(SAMPLE_PORTFOLIO_ITEMS[1]), 'patch');
     });
   });
 

@@ -156,7 +156,7 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
     {
       step: '01',
       title: 'Submit Artwork & Custom Specs',
-      desc: 'Upload your vector logo or sketch. Select patch style (embroidered, woven, or 3D PVC), backing type, border style, and dimensions.'
+      desc: 'Upload your logo, graphic, or sketch. Select patch style (embroidered, woven, or 3D PVC), backing type, border style, and dimensions.'
     },
     {
       step: '02',
@@ -248,7 +248,7 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
           left: '-5%',
           width: '500px',
           height: '500px',
-          background: 'radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0
         }} />
@@ -258,7 +258,7 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
           right: '-5%',
           width: '500px',
           height: '500px',
-          background: 'radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0
         }} />

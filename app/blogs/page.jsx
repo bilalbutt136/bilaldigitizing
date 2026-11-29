@@ -19,7 +19,7 @@ export default function BlogsPage() {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: 'BDigitizing Studio Technical Insights',
-    description: 'Technical guides on 3D puff cap digitizing, DST vs EMB vs PES formats, stitch underlay engineering, Pantone vector separations, and custom patch backings.',
+    description: 'Technical guides on 3D puff cap digitizing, DST vs EMB vs PES formats, stitch underlay engineering, and custom patch materials and backings.',
     url: `${baseUrl}/blogs`,
     publisher: { '@id': `${baseUrl}/#organization` },
     blogPost: blogPosts.map((post) => ({
@@ -56,7 +56,7 @@ export default function BlogsPage() {
           Industry <span style={{ color: 'var(--color-primary)' }}>Insights</span>
         </h1>
         <p style={{ fontSize: '1.05rem', color: 'var(--hero-text-secondary, var(--color-text-secondary))', maxWidth: '650px', margin: '0 auto', lineHeight: 1.6 }}>
-          Expert guides, technical deep-dives, and creative inspiration covering everything from commercial embroidery digitizing to scalable vector art and custom patch manufacturing.
+          Expert guides, technical deep-dives, and production standards covering commercial embroidery digitizing and custom physical patch manufacturing.
         </p>
       </div>
 

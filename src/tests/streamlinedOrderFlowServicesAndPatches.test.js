@@ -6,7 +6,7 @@ import path from 'node:path';
 const read = relativePath =>
   fs.readFileSync(path.join(process.cwd(), relativePath), 'utf8');
 
-test('StreamlinedOrderFlow includes initial 3-service selection screen and transition', () => {
+test('StreamlinedOrderFlow includes focused 2-service selection screen (Embroidery & Patches)', () => {
   const source = read('src/components/customer/StreamlinedOrderFlow.jsx');
 
   // Verify state for service selection exists
@@ -14,10 +14,10 @@ test('StreamlinedOrderFlow includes initial 3-service selection screen and trans
   assert.equal(source.includes('setHasSelectedService'), true);
   assert.equal(source.includes('handleSelectService'), true);
 
-  // Verify the 3 core service cards exist in Step 1
+  // Verify the 2 core focused service cards exist and Vector Art niche is removed
   assert.equal(source.includes('Embroidery Digitizing'), true);
-  assert.equal(source.includes('Vector Art'), true);
   assert.equal(source.includes('Custom Patches'), true);
+  assert.equal(source.includes("name: 'Vector Art'"), false);
 
   // Verify Change Service button exists in Step 2 to return to service selection
   assert.equal(source.includes('Change Service'), true);

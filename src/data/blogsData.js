@@ -30,36 +30,6 @@ The #1 failure in 3D puff digitizing is exposed foam sticking out of open satin 
 Because 3D foam exerts massive outward lateral pressure, standard pull compensation will cause columns to appear skinny and uneven. Apply +0.35mm to +0.50mm pull compensation outward. Always program digitizing sequences starting from the cap bottom-center outward toward the ears to prevent the front buckram seam from puckering or pushing off-register.`
   },
   {
-    id: 'vector-color-separation-screen-printing',
-    slug: 'vector-color-separation-screen-printing',
-    title: 'Precision Vector Color Separation for Screen Printing & DTF: The Master Standard',
-    excerpt: 'Why manual Bezier node redraws, Pantone Solid Coated (PMS) spot color matching, and 0.5pt–1.0pt underbase trapping prevent press misregistration.',
-    category: 'Vector Art',
-    author: 'Master Bilal (Studio Art Director)',
-    date: 'August 2026',
-    publishedDate: '2026-08-18T00:00:00Z',
-    readTime: '6 min read',
-    relatedServiceHref: '/services/vector-tracing',
-    relatedServiceLabel: 'Explore Vector Art Conversion Services',
-    keywords: ['vector color separation', 'raster to vector conversion', 'Pantone PMS spot colors', 'screen printing underbase'],
-    imageGradient: 'linear-gradient(135deg, #2563eb 0%, #312e81 100%)',
-    content: `Screen printers and apparel decorators lose thousands of dollars each month due to messy auto-traced vectors that contain jagged bezier curves, overlapping transparent pixels, and incorrect color channels. True production-ready vector conversion requires master hand-drawn node engineering and clean spot color separations.
-
-### 1. The Myth of "Auto-Trace"
-Automated vectorizers generate thousands of unnecessary anchor points, micro-gaps, and jagged edges that cause vinyl cutters to stutter and laser cutters to burn hot spots. Professional vector artists manually construct every curve using smooth Bézier tangent handles with the absolute minimum number of nodes for razor-sharp press output.
-
-### 2. Pantone (PMS) Solid Coated Matching
-Never deliver RGB or generic CMYK files for commercial textile printing. We convert all artwork to exact Pantone Solid Coated (PMS) spot colors, enabling your press operators to mix plastisol and water-based inks with 100% color fidelity to client brand guidelines.
-
-### 3. White Underbase & Choking
-When printing on dark garments (black, navy, heather gray), an underbase white plate is essential:
-- **Underbase Plate:** 100% solid white silhouette under all colored inks.
-- **Choke (Trapping):** We choke the white underbase inward by 0.5pt–1.0pt so the top colored inks completely cover the base with zero white outline peeking around the edges during high-speed press runs.
-
-### 4. Master Deliverable Suite
-Every vector order includes the complete production package: Adobe Illustrator (.AI), Scalable Vector (.SVG), Encapsulated PostScript (.EPS), Print-Ready Vector (.PDF), and ultra-high-resolution 300 DPI transparent (.PNG).`
-  },
-  {
     id: 'custom-patch-types-and-backings-guide',
     slug: 'custom-patch-types-and-backings-guide',
     title: 'Embroidered vs Woven vs PVC Rubber vs Leather Patches: Durability & Backing Comparison',

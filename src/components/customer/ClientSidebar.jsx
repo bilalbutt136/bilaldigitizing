@@ -4,7 +4,7 @@ import React from 'react';
 import {
   LayoutDashboard,
   Layers,
-  PenTool,
+  PenTool as _PenTool,
   Package,
   User,
   Settings,
@@ -23,7 +23,7 @@ export const ClientSidebar = ({
   activeUser,
   walletBalance = 0,
   digitizingCount = 0,
-  vectorCount = 0,
+  vectorCount: _vectorCount = 0,
   patchCount = 0,
   unreadOrdersCount = 0,
   unreadNotifCount = 0,
@@ -89,12 +89,6 @@ export const ClientSidebar = ({
           label: 'Embroidery Digitizing',
           icon: Layers,
           badge: digitizingCount
-        },
-        {
-          id: 'vector',
-          label: 'Vector Art Conversion',
-          icon: PenTool,
-          badge: vectorCount
         },
         {
           id: 'patches',

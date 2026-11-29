@@ -11,33 +11,33 @@ import { PORTFOLIO_SEO_CONTENT } from '../../src/lib/seo/seoGuides';
 export const revalidate = 300;
 
 export const metadata = {
-  title: 'Embroidery Sew-Out & Vector Art Portfolio | Real Samples',
-  description: 'Browse verified embroidery digitizing sew-outs, 3D puff cap samples, crisp vector conversions, and custom manufactured patches from BDigitizing Studio.',
+  title: 'Embroidery Sew-Out & Custom Patch Portfolio | Real Samples',
+  description: 'Browse verified embroidery digitizing sew-outs, 3D puff cap samples, and custom manufactured embroidered, woven, and PVC patches from BDigitizing Studio.',
   alternates: {
     canonical: '/portfolio'
   },
   openGraph: {
-    title: 'Embroidery Sew-Out & Vector Art Portfolio | Real Samples',
-    description: 'Browse verified embroidery digitizing sew-outs, 3D puff cap samples, crisp vector conversions, and custom manufactured patches from BDigitizing Studio.',
+    title: 'Embroidery Sew-Out & Custom Patch Portfolio | Real Samples',
+    description: 'Browse verified embroidery digitizing sew-outs, 3D puff cap samples, and custom manufactured embroidered, woven, and PVC patches from BDigitizing Studio.',
     url: '/portfolio'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Embroidery Sew-Out & Vector Art Portfolio | Real Samples',
-    description: 'Browse verified embroidery digitizing sew-outs, 3D puff cap samples, crisp vector conversions, and custom manufactured patches from BDigitizing Studio.'
+    title: 'Embroidery Sew-Out & Custom Patch Portfolio | Real Samples',
+    description: 'Browse verified embroidery digitizing sew-outs, 3D puff cap samples, and custom manufactured embroidered, woven, and PVC patches from BDigitizing Studio.'
   }
 };
 
 export default async function PortfolioRoute() {
   const catalog = await fetchPublicCatalogServer();
-  const portfolioItems = (catalog?.portfolioSamples || []).filter(item => item?.is_active !== false);
+  const portfolioItems = (catalog?.portfolioSamples || []).filter(item => item?.is_active !== false && !String(item?.category || '').toLowerCase().includes('vector'));
 
   const breadcrumbSchema = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Portfolio', path: '/portfolio' }
   ]);
   const collectionSchema = buildCollectionPageJsonLd({
-    name: 'BDigitizing Production Sew-Out & Vector Portfolio',
+    name: 'BDigitizing Production Sew-Out & Custom Patch Portfolio',
     description: metadata.description,
     path: '/portfolio',
     items: portfolioItems

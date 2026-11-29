@@ -111,7 +111,7 @@ export const OrderWizardModal = () => {
 
         <StreamlinedOrderFlow
           initialService={
-            orderWizardInitialData?.type === 'all'
+            orderWizardInitialData?.type === 'all' || String(orderWizardInitialData?.type || '').toLowerCase().includes('vector')
               ? null
               : (orderWizardInitialData?.type || orderWizardInitialData?.category || null)
           }

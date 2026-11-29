@@ -8,21 +8,21 @@ export const revalidate = 300;
 
 export const metadata = {
   title: {
-    absolute: 'Embroidery Digitizing, Vector Art & Custom Patches | BDigitizing'
+    absolute: 'Embroidery Digitizing & Custom Patches | BDigitizing'
   },
-  description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB files, vector art conversion, and custom patches.',
+  description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files and custom manufactured patches.',
   alternates: {
     canonical: '/'
   },
   openGraph: {
-    title: 'Embroidery Digitizing, Vector Art & Custom Patches | BDigitizing',
-    description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB files, vector art conversion, and custom patches.',
+    title: 'Embroidery Digitizing & Custom Patches | BDigitizing',
+    description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files and custom manufactured patches.',
     url: '/'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Embroidery Digitizing, Vector Art & Custom Patches | BDigitizing',
-    description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB files, vector art conversion, and custom patches.'
+    title: 'Embroidery Digitizing & Custom Patches | BDigitizing',
+    description: 'Commercial embroidery digitizing starting at $10 with 4–12h delivery. Production-ready DST, PES & EMB stitch files and custom manufactured patches.'
   }
 };
 
@@ -36,14 +36,14 @@ export default async function HomePage(props) {
   const tiers = catalog?.dynamicPricingTiers || [];
 
   const serviceSchema = buildServiceJsonLd({
-    name: 'Commercial Embroidery Digitizing, Vector Art & Custom Patches',
+    name: 'Commercial Embroidery Digitizing & Custom Patches',
     description: metadata.description,
     path: '/',
     serviceType: 'Embroidery Digitizing Service',
     tiers,
     fallbackOffers: [
       { title: 'Left Chest & Cap Embroidery Digitizing', price: 10 },
-      { title: 'Manual Vector Art Conversion', price: 15 },
+      { title: 'Mid-Size & 3D Puff Embroidery Digitizing', price: 20 },
       { title: 'Custom Embroidered Patches (Per Piece)', price: 3.5 }
     ]
   });

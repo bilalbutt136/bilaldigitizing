@@ -1,7 +1,7 @@
 export const HOME_SEO_CONTENT = {
   badge: 'Commercial Production Standards',
-  title: 'Embroidery Digitizing, Vector Redraw & Custom Patches Under One Roof',
-  subtitle: 'Built for embroidery shops, screen printers, promotional distributors, and uniform brands that need clean machine files and reliable turnaround.',
+  title: 'Embroidery Digitizing & Custom Patches Engineered Under One Roof',
+  subtitle: 'Built for embroidery shops, promotional decorators, and apparel brands that demand snag-free machine files and factory-direct custom patches.',
   cards: [
     {
       title: 'Commercial Embroidery Digitizing',
@@ -11,22 +11,15 @@ export const HOME_SEO_CONTENT = {
       linkLabel: 'View Embroidery Digitizing Service'
     },
     {
-      title: 'Manual Vector Art Conversion',
-      eyebrow: 'FROM $15 · AI, EPS, SVG & PDF',
-      description: 'Hand-drawn Bezier curve redraws from blurry JPGs, screenshots, or sketches with exact Pantone (PMS) spot color separations for screen printing, DTF, and vinyl cutting.',
-      href: '/services/vector-tracing',
-      linkLabel: 'View Vector Tracing Service'
-    },
-    {
       title: 'Custom Manufactured Patches',
-      eyebrow: '50+ PCS · 12H FREE DIGITAL PROOF',
-      description: 'Factory-direct embroidered, high-density woven, waterproof 3D PVC rubber, and leather patches with military Velcro, heat-seal iron-on, or sew-on backings.',
+      eyebrow: 'FROM $3.50/PC · 12H FREE DIGITAL PROOF',
+      description: 'Factory-direct embroidered, high-density woven, waterproof 3D PVC rubber, and laser leather patches with military Velcro, heat-seal iron-on, or sew-on backings.',
       href: '/custom-patches',
       linkLabel: 'Explore Custom Patches'
     }
   ],
-  specsHeading: 'Supported Embroidery Machine & Print File Formats',
-  specsIntro: 'Every digitizing and vector order includes clean production files matched to your commercial equipment and fabric.',
+  specsHeading: 'Supported Embroidery Machine Formats & Patch Specs',
+  specsIntro: 'Every digitizing and custom patch order is calibrated to your commercial equipment, garment substrate, and deadline.',
   specs: [
     {
       label: 'Commercial Multi-Head Formats',
@@ -37,8 +30,8 @@ export const HOME_SEO_CONTENT = {
       detail: 'Brother & Baby Lock (.PES, .PEC), Janome (.JEF, .SEW), Husqvarna & Pfaff (.VP3, .VIP, .HUS), Singer (.XXX)'
     },
     {
-      label: 'Vector & Print Separation Suite',
-      detail: 'Adobe Illustrator (.AI), Vector (.EPS), Scalable (.SVG), 300 DPI Print (.PDF), CorelDRAW (.CDR) & transparent PNG'
+      label: 'Custom Patch Materials & Backings',
+      detail: 'Embroidered Twill, Woven, 3D PVC Rubber & Leather with Velcro Hook & Loop, Iron-On, Peel-and-Stick or Sew-On'
     },
     {
       label: 'Production Worksheet Included',
@@ -48,15 +41,15 @@ export const HOME_SEO_CONTENT = {
   faqs: [
     {
       q: 'How much does commercial embroidery digitizing cost at BDigitizing?',
-      a: 'Flat-rate embroidery digitizing starts at $10 for left chest and cap logos up to 4" x 4", $20 for mid-size jacket and sleeve designs up to 7" x 7", and $35 for full jacket back and 3D puff foam designs up to 12" x 12".'
+      a: 'Flat-rate embroidery digitizing starts at $10 for left chest and cap logos up to 4" x 4", $20 for mid-size jacket and sleeve designs up to 7" x 7", and $30–$35 for full jacket back and 3D puff foam designs up to 12" x 12".'
     },
     {
-      q: 'How fast is turnaround for embroidery digitizing and vector art?',
-      a: 'Most embroidery digitizing and vector art conversion orders are delivered within 4 to 12 hours, with rush priority options available for tight shop production deadlines.'
+      q: 'How fast is turnaround for embroidery digitizing?',
+      a: 'Most embroidery digitizing orders are delivered within 4 to 12 hours, with rush priority options (2–4 hours) available for tight shop production deadlines.'
     },
     {
-      q: 'Do you use auto-digitizing or auto-trace software?',
-      a: 'No. Every embroidery file is manually plotted stitch-by-stitch with fabric-specific underlay and push-pull compensation, and every vector file is hand-traced with smooth Bezier nodes.'
+      q: 'Do you use auto-digitizing software?',
+      a: 'No. Every embroidery file is manually plotted stitch-by-stitch with fabric-specific underlay and push-pull compensation to eliminate thread breaks and puckering.'
     },
     {
       q: 'What machine formats are included with every embroidery order?',
@@ -67,7 +60,7 @@ export const HOME_SEO_CONTENT = {
       a: 'Custom embroidered, woven, PVC, and leather patches start at a 50-piece minimum order, including a free digital proof within 12 hours and worldwide air delivery.'
     },
     {
-      q: 'Are minor stitch or vector revisions included for free?',
+      q: 'Are minor stitch revisions included for free?',
       a: 'Yes. Free unlimited minor revisions, format conversions, and density or thread color tweaks are included so your files sew out cleanly on production machines.'
     }
   ],
@@ -132,7 +125,7 @@ export const EMBROIDERY_SEO_CONTENT = {
     { label: 'See Transparent Pricing Packages', href: '/pricing' },
     { label: 'Read: DST vs EMB vs PES Explained', href: '/blogs/commercial-embroidery-file-formats-dst-emb-pes' },
     { label: 'Read: Eliminating Thread Breaks at 1,000+ SPM', href: '/blogs/eliminating-thread-breaks-digitizing-underlay' },
-    { label: 'Need Vector Art Conversion Too?', href: '/services/vector-tracing' }
+    { label: 'Explore Custom Patches', href: '/custom-patches' }
   ]
 };
 
@@ -250,22 +243,15 @@ export const PATCHES_SEO_CONTENT = {
 
 export const PRICING_SEO_CONTENT = {
   badge: 'All-In-One Studio Rate Card',
-  title: 'Transparent Flat-Rate Pricing Across All Three Studio Capabilities',
-  subtitle: 'No stitch-count guesswork on standard tiers. Review starting rates across Embroidery Digitizing, Vector Art Conversion, and Custom Patches before placing your order.',
+  title: 'Transparent Flat-Rate Pricing Across Both Studio Capabilities',
+  subtitle: 'No stitch-count guesswork on standard tiers. Review transparent starting rates across Embroidery Digitizing and Custom Patches before placing your order.',
   cards: [
     {
       title: 'Embroidery Digitizing ($10 – $35)',
       eyebrow: 'DST, PES, EMB, EXP + PDF RUN SHEET',
-      description: 'Left chest & cap logos ($10), mid-size sleeve/jacket designs ($20), and full back or 3D puff foam ($35) with free minor revisions.',
+      description: 'Left chest & cap logos ($10), mid-size sleeve/jacket designs ($20), and full back or 3D puff foam ($30–$35) with free minor revisions.',
       href: '/services/embroidery-digitizing',
       linkLabel: 'Explore Embroidery Packages'
-    },
-    {
-      title: 'Vector Art Conversion ($15 – $45)',
-      eyebrow: 'AI, EPS, SVG, PDF + PANTONE PMS',
-      description: 'Simple typography redraws ($15), medium multi-color artwork with spot separations ($25), and intricate mascot illustrations ($45).',
-      href: '/services/vector-tracing',
-      linkLabel: 'Explore Vector Packages'
     },
     {
       title: 'Custom Patches ($3.50 – $5.50 / pc)',
@@ -278,10 +264,10 @@ export const PRICING_SEO_CONTENT = {
   specsHeading: 'What Is Included in Every Studio Order',
   specsIntro: 'Every tier includes manual production craftsmanship and post-delivery support.',
   specs: [
-    { label: 'No Auto-Trace Shortcuts', detail: '100% hand-digitized stitch pathing and manual Bézier vector illustration' },
+    { label: 'No Auto-Trace Shortcuts', detail: '100% hand-digitized stitch pathing calibrated to fabric tension' },
     { label: 'Free Minor Revisions', detail: 'Complimentary stitch density, color sequence, and format tweaks on all digital files' },
     { label: 'Studio Wallet Ready', detail: 'Optional pre-funded account wallet for 1-click daily checkout by apparel shops' },
-    { label: 'Need Custom Bulk Quote?', detail: 'Contact our 24/7 engineering desk for volume contract pricing or custom multi-logo packs' }
+    { label: 'Need Custom Bulk Quote?', detail: 'Contact our 24/7 engineering desk for volume contract pricing or multi-logo packs' }
   ],
   faqs: [
     {
@@ -302,8 +288,8 @@ export const PRICING_SEO_CONTENT = {
 
 export const PORTFOLIO_SEO_CONTENT = {
   badge: 'Verified Production Samples',
-  title: 'From Raw Artwork to Clean Commercial Stitch-Outs & Vectors',
-  subtitle: 'Inspect how manual pathing, calibrated underlay, and clean Bézier geometry translate into crisp real-world apparel decoration.',
+  title: 'From Raw Artwork to Clean Commercial Sew-Outs & Custom Patches',
+  subtitle: 'Inspect how manual pathing, calibrated underlay, and precision stitch density translate into crisp real-world apparel decoration.',
   cards: [
     {
       title: 'Embroidery Sew-Out Samples',
@@ -311,13 +297,6 @@ export const PORTFOLIO_SEO_CONTENT = {
       description: 'Real stitched samples showing tight satin columns, clean lettering edges, and zero exposed foam on structured headwear and garments.',
       href: '/services/embroidery-digitizing',
       linkLabel: 'Order Embroidery Digitizing'
-    },
-    {
-      title: 'Vector Redraw Transformations',
-      eyebrow: 'RASTER TO PRESS-READY VECTOR',
-      description: 'Side-by-side cleanups converting compressed bitmap logos into infinitely scalable AI, EPS, SVG, and spot-separated print art.',
-      href: '/services/vector-tracing',
-      linkLabel: 'Order Vector Conversion'
     },
     {
       title: 'Physical Manufactured Patches',
@@ -328,12 +307,12 @@ export const PORTFOLIO_SEO_CONTENT = {
     }
   ],
   specsHeading: 'Quality Benchmarks Visible in Every Sample',
-  specsIntro: 'How to evaluate commercial digitizing quality before running production garments.',
+  specsIntro: 'How to evaluate commercial digitizing and patch quality before running production garments.',
   specs: [
     { label: 'Zero Gap Registration', detail: 'Outlines align tightly with fill edges thanks to fabric-specific push-pull compensation' },
     { label: 'Clean Trim & Jump Control', detail: 'Continuous path sequencing eliminates birdnesting and messy loose thread tails' },
     { label: 'Sharp Small Lettering', detail: 'Single-run underlay and satin width control keep small text readable down to 4mm' },
-    { label: 'Press-Ready Vector Geometry', detail: 'Smooth minimum-node Bézier paths cut cleanly on vinyl plotters and print razor sharp' }
+    { label: 'Factory Patch Craft', detail: 'Heavy 1/8" merrowed borders and clean laser-cut silhouettes built for durability' }
   ],
   faqs: [],
   relatedLinks: [

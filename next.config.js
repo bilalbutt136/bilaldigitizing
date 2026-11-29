@@ -94,10 +94,6 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: '/vector-art',
-        destination: '/services/vector-tracing',
-      },
-      {
         source: '/patches',
         destination: '/custom-patches',
       },
@@ -214,8 +210,18 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/services/vector-tracing',
+        destination: '/services/embroidery-digitizing',
+        permanent: true,
+      },
+      {
+        source: '/vector-art',
+        destination: '/services/embroidery-digitizing',
+        permanent: true,
+      },
+      {
         source: '/vector-art-conversion',
-        destination: '/services/vector-tracing',
+        destination: '/services/embroidery-digitizing',
         permanent: true,
       },
       {

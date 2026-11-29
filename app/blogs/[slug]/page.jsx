@@ -1,7 +1,7 @@
 /* oxlint-disable react/only-export-components -- Next.js App Router pages export metadata helpers alongside the component */
 import React from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ChevronRight, Clock, Tag, User } from 'lucide-react';
 import { MASTER_DEFAULT_BLOGS, getBlogSlug } from '../../../src/data/blogsData';
 import { createAdminClient } from '../../../src/lib/supabase/admin';
@@ -12,6 +12,9 @@ export const revalidate = 3600;
 
 async function findBlogBySlug(slug) {
   const cleanSlug = String(slug || '').toLowerCase().trim();
+  if (cleanSlug === 'vector-color-separation-screen-printing') {
+    permanentRedirect('/blogs');
+  }
   const localMatch = MASTER_DEFAULT_BLOGS.find((post) => getBlogSlug(post) === cleanSlug);
 
   try {

@@ -8,14 +8,14 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Upload Artwork & Order Digitizing, Vector or Patches',
-  description: 'Upload your logo or artwork to order commercial embroidery digitizing, manual vector redraws, or custom patches with instant pricing and fast delivery.',
+  title: 'Upload Artwork & Order Embroidery Digitizing or Custom Patches',
+  description: 'Upload your logo or artwork to order commercial embroidery digitizing or custom manufactured patches with transparent instant pricing and fast turnaround.',
   alternates: {
     canonical: '/order'
   },
   openGraph: {
-    title: 'Upload Artwork & Order Digitizing, Vector or Patches',
-    description: 'Upload your logo or artwork to order commercial embroidery digitizing, manual vector redraws, or custom patches with instant pricing and fast delivery.',
+    title: 'Upload Artwork & Order Embroidery Digitizing or Custom Patches',
+    description: 'Upload your logo or artwork to order commercial embroidery digitizing or custom manufactured patches with transparent instant pricing and fast turnaround.',
     url: '/order'
   }
 };
@@ -24,7 +24,7 @@ export default async function OrderPage({ searchParams }) {
   const params = await searchParams;
   const rawService = params?.service || params?.type || null;
   const service = rawService
-    ? (rawService === 'vector-art' ? 'vector' : (rawService === 'patches' ? 'patch' : rawService))
+    ? (rawService.includes('patch') ? 'patch' : 'embroidery')
     : null;
 
   return (
@@ -46,7 +46,7 @@ export default async function OrderPage({ searchParams }) {
             margin: '0 0 0.35rem',
             color: 'var(--color-text-primary, #0f172a)'
           }}>
-            Embroidery, Vector Art & <span style={{ color: 'var(--color-primary)' }}>Custom Patches</span>
+            Embroidery Digitizing & <span style={{ color: 'var(--color-primary)' }}>Custom Patches</span>
           </h1>
 
           <p style={{
@@ -56,7 +56,7 @@ export default async function OrderPage({ searchParams }) {
             margin: '0 auto 0.75rem',
             lineHeight: 1.45
           }}>
-            Choose a service and package, upload artwork, and review the exact quote before checkout. Production times vary by package.
+            Choose a service and package tier, upload artwork, and review your transparent quote before checkout.
           </p>
 
           <div style={{
@@ -73,13 +73,13 @@ export default async function OrderPage({ searchParams }) {
               <Zap size={13} style={{ color: 'var(--color-primary)' }} /> Package-Based Turnaround
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-              <CheckCircle2 size={13} style={{ color: '#059669' }} /> 100% Hand Pathing
+              <CheckCircle2 size={13} style={{ color: 'var(--color-primary)' }} /> 100% Manual Pathing
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-              <ShieldCheck size={13} style={{ color: '#0284c7' }} /> Free Revisions
+              <ShieldCheck size={13} style={{ color: 'var(--color-primary)' }} /> Free Revisions
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-              <FileCheck size={13} style={{ color: '#7c3aed' }} /> Tajima .DST, Wilcom .EMB, Brother .PES
+              <FileCheck size={13} style={{ color: 'var(--color-primary)' }} /> Tajima .DST, Wilcom .EMB, Brother .PES
             </span>
           </div>
         </div>

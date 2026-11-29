@@ -1925,8 +1925,8 @@ body, .site-shell { min-height: 100svh; }
     padding: 0.45rem 0.7rem 0.45rem 0.85rem;
     gap: 0.85rem;
     color: #fff;
-    background: linear-gradient(115deg, #111b30 0%, #192943 70%, #153c41 100%);
-    border: 1px solid rgba(214,181,107,0.37);
+    background: linear-gradient(115deg, #0d1118 0%, #1a202c 62%, #3a2a10 100%);
+    border: 1px solid rgba(230,196,122,0.40);
     border-radius: 12px;
     box-shadow: 0 4px 14px rgba(15,23,42,0.09);
     overflow: hidden;

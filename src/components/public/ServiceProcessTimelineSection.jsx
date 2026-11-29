@@ -145,7 +145,7 @@ const DEFAULT_SERVICE_DATA = {
       {
         step: '01',
         title: 'Submit Artwork & Custom Specs',
-        desc: 'Upload your vector logo or sketch. Select patch style (embroidered, woven, or 3D PVC), backing type, border style, and dimensions.'
+        desc: 'Upload your logo, graphic, or sketch. Select patch style (embroidered, woven, or 3D PVC), backing type, border style, and dimensions.'
       },
       {
         step: '02',

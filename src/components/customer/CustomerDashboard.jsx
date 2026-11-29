@@ -20,7 +20,7 @@ import {
   User,
   Sun,
   Moon,
-  PenTool,
+  PenTool as _PenTool,
   X,
   Zap,
   PackageCheck,
@@ -44,7 +44,6 @@ import { MobileSimpleOrderModal } from './MobileSimpleOrderModal';
 import { ClientNotificationsView } from './ClientNotificationsView';
 import { CustomerInvoiceModal } from '../common/CustomerInvoiceModal';
 import { EmbroideryDigitizingPage } from '../public/EmbroideryDigitizingPage';
-import { VectorArtPage } from '../public/VectorArtPage';
 import { CustomPatchesSection } from '../public/CustomPatchesSection';
 import {
   fetchNotificationsFromSupabase,
@@ -2336,11 +2335,6 @@ export const CustomerDashboard = () => {
               <EmbroideryDigitizingPage />
             )}
 
-            {/* TAB 2: VECTOR ART CONVERSION PUBLIC LANDING VIEW */}
-            {activeTab === 'vector' && (
-              <VectorArtPage />
-            )}
-
             {/* TAB 3: CUSTOM PATCHES & MANUFACTURED GOODS PUBLIC LANDING VIEW */}
             {activeTab === 'patches' && (
               <CustomPatchesSection />
@@ -2366,7 +2360,7 @@ export const CustomerDashboard = () => {
                     ${Number(walletBalance || 0).toFixed(2)}
                   </div>
                   <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.25rem', lineHeight: 1.45 }}>
-                    Use wallet credit for faster checkout on digitizing, vector and patch orders.
+                    Use wallet credit for faster 1-click checkout on embroidery digitizing and custom patch orders.
                   </div>
                   <button
                     type="button"
@@ -2642,7 +2636,7 @@ export const CustomerDashboard = () => {
                                 🎉 {deliveredOrdersList.length} Order{deliveredOrdersList.length > 1 ? 's' : ''} Ready for Download!
                               </div>
                               <div style={{ fontSize: '0.74rem', color: isDark ? '#cbd5e1' : '#166534' }}>
-                                Production machine files (DST, PES, EMB, Vector) are ready.
+                                Production machine files (DST, PES, EMB, EXP) are ready.
                               </div>
                             </div>
                           </div>
@@ -3403,74 +3397,6 @@ export const CustomerDashboard = () => {
                     </span>
                     <span style={{ fontSize: '0.72rem', fontWeight: 800, background: 'var(--bg-subtle, #f1f5f9)', color: 'var(--color-text-primary, #0f172a)', padding: '0.15rem 0.55rem', borderRadius: '5px' }}>
                       {getServiceStartingPrice(dynamicPricingTiers, 'embroidery') === null ? 'Pricing unavailable' : 'From ' + formatUSD(getServiceStartingPrice(dynamicPricingTiers, 'embroidery'))}
-                    </span>
-                  </div>
-                </div>
-              </button>
-
-              {/* Choice 2: Vector Art Conversion */}
-              <button
-                type="button"
-                onClick={() => {
-                  setIsServiceSelectorOpen(false);
-                  if (openOrderWizard) openOrderWizard({ type: 'vector' });
-                  else setIsOrderWizardOpen(true);
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '1rem',
-                  padding: '1.15rem 1.25rem',
-                  background: 'var(--color-surface, #ffffff)',
-                  border: '1.5px solid var(--border-color, #e2e8f0)',
-                  borderRadius: '16px',
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  transition: 'all 0.18s ease',
-                  boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#0284c7';
-                  e.currentTarget.style.background = 'rgba(2, 132, 199, 0.04)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border-color, #e2e8f0)';
-                  e.currentTarget.style.background = 'var(--color-surface, #ffffff)';
-                  e.currentTarget.style.transform = 'none';
-                }}
-              >
-                <div style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '14px',
-                  background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
-                  color: '#ffffff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 4px 12px rgba(2, 132, 199, 0.25)',
-                  flexShrink: 0
-                }}>
-                  <PenTool size={24} />
-                </div>
-
-                <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--color-text-primary, #0f172a)' }}>
-                      Vector Art Conversion
-                    </div>
-                    <ChevronRight size={18} style={{ color: '#0284c7' }} />
-                  </div>
-                  <div style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary, #64748b)', marginTop: '0.2rem', lineHeight: 1.35 }}>
-                    Hand-traced AI, EPS, SVG vector redraw & Pantone spot color separation
-                  </div>
-                  <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.45rem' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, background: '#e0f2fe', color: '#0369a1', padding: '0.15rem 0.55rem', borderRadius: '5px', border: '1px solid rgba(2, 132, 199, 0.2)' }}>
-                      Screen Print Ready
-                    </span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, background: 'var(--bg-subtle, #f1f5f9)', color: 'var(--color-text-primary, #0f172a)', padding: '0.15rem 0.55rem', borderRadius: '5px' }}>
-                      Starts $15.00
                     </span>
                   </div>
                 </div>

@@ -13,9 +13,9 @@ export default async function manifest() {
   const appIcon = versionAssetUrl(branding.app_icon_url || '/icon-512x512.png', branding.updated_at);
 
   return {
-    name: 'BDigitizing – Embroidery & Vector Studio',
+    name: 'BDigitizing – Embroidery Digitizing & Custom Patches Studio',
     short_name: 'BDigitizing',
-    description: 'Professional Machine Embroidery Digitizing, Vector Art & Custom Patches with 4-8 Hour Express Turnaround.',
+    description: 'Commercial Machine Embroidery Digitizing & Custom Manufactured Patches with 4-12 Hour Turnaround.',
     start_url: '/?app=true',
     id: '/?app=true',
     scope: '/',
@@ -43,7 +43,7 @@ export default async function manifest() {
       {
         name: 'New Order',
         short_name: 'New Order',
-        description: 'Place a new digitizing or vector order',
+        description: 'Place a new embroidery digitizing or custom patch order',
         url: '/?app=true&tab=home',
         icons: [{ src: appIcon, sizes: '512x512', type: 'image/png' }]
       },

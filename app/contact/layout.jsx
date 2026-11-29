@@ -4,19 +4,19 @@ import { buildBreadcrumbJsonLd, getSiteBaseUrl } from '../../src/lib/seo/structu
 
 export const metadata = {
   title: 'Contact Us | 24/7 Digitizing & Patch Support',
-  description: 'Contact BDigitizing Studio 24/7 for custom embroidery digitizing quotes, vector redraw estimates, custom patch manufacturing specs, and rush support.',
+  description: 'Contact BDigitizing Studio 24/7 for custom embroidery digitizing quotes, custom patch manufacturing specs, stitch troubleshooting, and rush support.',
   alternates: {
     canonical: '/contact'
   },
   openGraph: {
     title: 'Contact Us | 24/7 Digitizing & Patch Support',
-    description: 'Contact BDigitizing Studio 24/7 for custom embroidery digitizing quotes, vector redraw estimates, custom patch manufacturing specs, and rush support.',
+    description: 'Contact BDigitizing Studio 24/7 for custom embroidery digitizing quotes, custom patch manufacturing specs, stitch troubleshooting, and rush support.',
     url: '/contact'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Contact Us | 24/7 Digitizing & Patch Support',
-    description: 'Contact BDigitizing Studio 24/7 for custom embroidery digitizing quotes, vector redraw estimates, custom patch manufacturing specs, and rush support.'
+    description: 'Contact BDigitizing Studio 24/7 for custom embroidery digitizing quotes, custom patch manufacturing specs, stitch troubleshooting, and rush support.'
   }
 };
 

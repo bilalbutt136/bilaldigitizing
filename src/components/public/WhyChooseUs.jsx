@@ -132,12 +132,10 @@ export const WhyChooseUs = () => {
   }
 
   const workflowTitle = currentKey === 'all' ? 'How It Works: Our Process' :
-    currentKey === 'vector-art' ? 'How It Works: Vector Art Conversion' :
     currentKey === 'patches' ? 'How It Works: Custom Patches Production' :
     'How It Works: Embroidery Digitizing';
 
   const workflowSubtext = currentKey === 'all' ? 'From artwork upload to production-ready files in 4 easy steps.' :
-    currentKey === 'vector-art' ? 'From low-resolution image to press-ready vector in 4 easy steps.' :
     currentKey === 'patches' ? 'From your logo to custom manufactured emblems delivered to your door.' :
     'From your logo to machine-ready stitch files in 4 easy steps.';
 
@@ -146,13 +144,6 @@ export const WhyChooseUs = () => {
     { step_number: '02', icon: 'Layers', title: 'Master Processing', description: 'Our studio experts manually digitize your design.' },
     { step_number: '03', icon: 'FileCheck', title: 'Free Proof Review', description: 'Check your high-res digital proof before final sew-out.' },
     { step_number: '04', icon: 'Download', title: 'Download & Stitch', description: 'Instant machine files (.DST, .PES) or tracked patch delivery.' }
-  ];
-
-  const defaultVectorSteps = [
-    { step_number: '01', icon: 'Upload', title: 'Send Artwork', description: 'Upload your low-res JPG, PNG, screenshot, or sketch.' },
-    { step_number: '02', icon: 'PenTool', title: 'Hand Vector Redraw', description: 'Redrawn node-by-node in Illustrator with zero auto-trace.' },
-    { step_number: '03', icon: 'Palette', title: 'Color Separation', description: 'Calibrated Pantone (PMS) spot colors ready for press.' },
-    { step_number: '04', icon: 'Download', title: 'Instant Download', description: 'Get editable .AI, .EPS, .SVG and print-ready PDF files.' }
   ];
 
   const defaultPatchSteps = [
@@ -169,8 +160,7 @@ export const WhyChooseUs = () => {
     { step_number: '04', icon: 'Download', title: 'Download & Sew', description: 'Instant machine files (.DST, .PES, .EMB) in 4–12 hours.' }
   ];
 
-  const activeDefaultSteps = currentKey === 'vector-art' ? defaultVectorSteps :
-    currentKey === 'patches' ? defaultPatchSteps :
+  const activeDefaultSteps = currentKey === 'patches' ? defaultPatchSteps :
     currentKey === 'embroidery' ? defaultEmbroiderySteps :
     defaultAllSteps;
 
@@ -204,8 +194,8 @@ export const WhyChooseUs = () => {
         }
         .vip-trust-card:hover {
           transform: translateY(-5px);
-          border-color: rgba(249, 115, 22, 0.35);
-          box-shadow: 0 16px 36px -8px rgba(249, 115, 22, 0.14), var(--shadow-md);
+          border-color: var(--color-primary);
+          box-shadow: 0 16px 36px -8px var(--color-primary-glow), var(--shadow-md);
         }
         .vip-trust-card .card-top-shimmer,
         .vip-step-card .card-top-shimmer {
@@ -241,8 +231,8 @@ export const WhyChooseUs = () => {
         }
         .vip-step-card:hover {
           transform: translateY(-5px);
-          border-color: rgba(249, 115, 22, 0.35);
-          box-shadow: 0 16px 36px -8px rgba(249, 115, 22, 0.14), var(--shadow-md);
+          border-color: var(--color-primary);
+          box-shadow: 0 16px 36px -8px var(--color-primary-glow), var(--shadow-md);
         }
         @media (max-width: 1024px) {
           .vip-trust-grid {
@@ -271,7 +261,7 @@ export const WhyChooseUs = () => {
         {/* Trust Grid Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3.5rem' }}>
           <div className="badge-pill-glow" style={{ marginBottom: '1rem' }}>
-            <Award size={15} style={{ color: 'var(--orange-500)' }} />
+            <Award size={15} style={{ color: 'var(--color-primary)' }} />
             <span>Industry Proven Precision</span>
           </div>
 
@@ -298,7 +288,7 @@ export const WhyChooseUs = () => {
                   height: '52px',
                   borderRadius: '14px',
                   background: 'var(--color-primary-light, rgba(249, 115, 22, 0.1))',
-                  border: '1px solid rgba(249, 115, 22, 0.22)',
+                  border: '1px solid var(--color-border)',
                   color: 'var(--color-primary)',
                   display: 'flex',
                   alignItems: 'center',
@@ -313,8 +303,8 @@ export const WhyChooseUs = () => {
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
                   color: 'var(--color-primary)',
-                  background: 'rgba(249, 115, 22, 0.08)',
-                  border: '1px solid rgba(249, 115, 22, 0.2)',
+                  background: 'var(--color-primary-light)',
+                  border: '1px solid var(--color-border)',
                   padding: '0.25rem 0.65rem',
                   borderRadius: '9999px'
                 }}>
@@ -334,7 +324,7 @@ export const WhyChooseUs = () => {
         {/* Workflow Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3.5rem' }}>
           <div className="badge-pill-glow" style={{ marginBottom: '1rem' }}>
-            <ShieldCheck size={16} style={{ color: 'var(--orange-500)' }} />
+            <ShieldCheck size={16} style={{ color: 'var(--color-primary)' }} />
             <span>Seamless Step-by-Step Process</span>
           </div>
 
@@ -361,11 +351,11 @@ export const WhyChooseUs = () => {
                   <span style={{
                     fontSize: '0.75rem',
                     fontWeight: 900,
-                    background: 'linear-gradient(135deg, #ff6b00 0%, #2563eb 100%)',
+                    background: 'var(--color-action-bg)',
                     color: '#ffffff',
                     padding: '0.35rem 0.85rem',
                     borderRadius: '9999px',
-                    boxShadow: '0 4px 14px rgba(37, 99, 235, 0.32)',
+                    boxShadow: '0 4px 14px var(--color-primary-glow)',
                     letterSpacing: '0.05em'
                   }}>
                     STEP {item.step_number || `0${idx + 1}`}
@@ -376,7 +366,7 @@ export const WhyChooseUs = () => {
                     height: '44px',
                     borderRadius: '12px',
                     background: 'var(--color-primary-light, rgba(249, 115, 22, 0.1))',
-                    border: '1px solid rgba(249, 115, 22, 0.2)',
+                    border: '1px solid var(--color-border)',
                     color: 'var(--color-primary)',
                     display: 'flex',
                     alignItems: 'center',

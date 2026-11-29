@@ -17,7 +17,7 @@ import {
   Bell,
   MessageSquare,
   PenTool,
-  Image as ImageIcon,
+  Image as _ImageIcon,
   Award,
   HelpCircle,
   ArrowRight,
@@ -382,7 +382,7 @@ export const HeaderNav = () => {
                 textDecoration: 'none',
                 background: 'none',
                 border: 'none',
-                color: currentPath === '/' ? 'var(--orange-500)' : 'var(--text-main)',
+                color: currentPath === '/' ? 'var(--color-primary)' : 'var(--text-main)',
                 fontWeight: currentPath === '/' ? 800 : 600,
                 fontSize: '0.925rem',
                 cursor: 'pointer',
@@ -410,7 +410,7 @@ export const HeaderNav = () => {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: (currentPath.includes('/services') || currentPath === '/custom-patches') ? 'var(--orange-500)' : 'var(--text-main)',
+                  color: (currentPath.includes('/services') || currentPath === '/custom-patches') ? 'var(--color-primary)' : 'var(--text-main)',
                   fontWeight: (currentPath.includes('/services') || currentPath === '/custom-patches') ? 800 : 600,
                   fontSize: '0.925rem',
                   cursor: 'pointer',
@@ -472,8 +472,8 @@ export const HeaderNav = () => {
                         boxSizing: 'border-box'
                       }}
                       onMouseOver={(e) => {
-                        e.currentTarget.style.background = 'rgba(249, 115, 22, 0.12)';
-                        e.currentTarget.style.color = 'var(--orange-500)';
+                        e.currentTarget.style.background = 'var(--color-primary-light)';
+                        e.currentTarget.style.color = 'var(--color-primary)';
                       }}
                       onMouseOut={(e) => {
                         e.currentTarget.style.background = 'transparent';
@@ -508,8 +508,8 @@ export const HeaderNav = () => {
                         boxSizing: 'border-box'
                       }}
                       onMouseOver={(e) => {
-                        e.currentTarget.style.background = 'rgba(249, 115, 22, 0.12)';
-                        e.currentTarget.style.color = 'var(--orange-500)';
+                        e.currentTarget.style.background = 'var(--color-primary-light)';
+                        e.currentTarget.style.color = 'var(--color-primary)';
                       }}
                       onMouseOut={(e) => {
                         e.currentTarget.style.background = 'transparent';
@@ -519,43 +519,6 @@ export const HeaderNav = () => {
                       <Award size={16} /> Custom Patches
                     </Link>
 
-                    {/* Option 3: Vector Art */}
-                    <Link
-                      href="/services/vector-tracing"
-                      onClick={() => {
-                        setIsServicesOpen(false);
-                      }}
-                      style={{
-                        textDecoration: 'none',
-                        width: '100%',
-                        textAlign: 'left',
-                        padding: '0.55rem 0.85rem',
-                        background: 'transparent',
-                        border: 'none',
-                        borderRadius: '8px',
-                        cursor: 'pointer',
-                        color: 'var(--text-main)',
-                        fontSize: '0.875rem',
-                        fontWeight: 700,
-                        transition: 'all 0.18s ease',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        boxSizing: 'border-box'
-                      }}
-                      onMouseOver={(e) => {
-                        e.currentTarget.style.background = 'rgba(249, 115, 22, 0.12)';
-                        e.currentTarget.style.color = 'var(--orange-500)';
-                      }}
-                      onMouseOut={(e) => {
-                        e.currentTarget.style.background = 'transparent';
-                        e.currentTarget.style.color = 'var(--text-main)';
-                      }}
-                    >
-                      <ImageIcon size={16} /> Vector Art (Add-on)
-                    </Link>
-
-                    
                   </div>
                 </div>
               )}
@@ -568,7 +531,7 @@ export const HeaderNav = () => {
                 textDecoration: 'none',
                 background: 'none',
                 border: 'none',
-                color: currentPath === '/portfolio' ? 'var(--orange-500)' : 'var(--text-main)',
+                color: currentPath === '/portfolio' ? 'var(--color-primary)' : 'var(--text-main)',
                 fontWeight: currentPath === '/portfolio' ? 800 : 600,
                 fontSize: '0.925rem',
                 cursor: 'pointer',
@@ -586,7 +549,7 @@ export const HeaderNav = () => {
                 textDecoration: 'none',
                 background: 'none',
                 border: 'none',
-                color: currentPath === '/pricing' ? 'var(--orange-500)' : 'var(--text-main)',
+                color: currentPath === '/pricing' ? 'var(--color-primary)' : 'var(--text-main)',
                 fontWeight: currentPath === '/pricing' ? 800 : 600,
                 fontSize: '0.925rem',
                 cursor: 'pointer',
@@ -604,7 +567,7 @@ export const HeaderNav = () => {
                 textDecoration: 'none',
                 background: 'none',
                 border: 'none',
-                color: currentPath === '/faqs' ? 'var(--orange-500)' : 'var(--text-main)',
+                color: currentPath === '/faqs' ? 'var(--color-primary)' : 'var(--text-main)',
                 fontWeight: currentPath === '/faqs' ? 800 : 600,
                 fontSize: '0.925rem',
                 cursor: 'pointer',
@@ -739,8 +702,8 @@ export const HeaderNav = () => {
                 style={{
                   position: 'relative',
                   background: isNotificationDropdownOpen ? 'rgba(255, 122, 0, 0.12)' : 'transparent',
-                  border: isNotificationDropdownOpen ? '1.5px solid var(--orange-500)' : '1px solid var(--border-color)',
-                  color: isNotificationDropdownOpen ? 'var(--orange-500)' : 'var(--text-main)',
+                  border: isNotificationDropdownOpen ? '1.5px solid var(--color-primary)' : '1px solid var(--border-color)',
+                  color: isNotificationDropdownOpen ? 'var(--color-primary)' : 'var(--text-main)',
                   width: '38px',
                   height: '38px',
                   minWidth: '38px',
@@ -924,8 +887,8 @@ export const HeaderNav = () => {
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               style={{
                 background: isMobileMenuOpen ? 'rgba(255, 122, 0, 0.12)' : 'transparent',
-                border: isMobileMenuOpen ? '1.5px solid var(--orange-500)' : '1px solid var(--border-color)',
-                color: isMobileMenuOpen ? 'var(--orange-500)' : 'var(--text-main)',
+                border: isMobileMenuOpen ? '1.5px solid var(--color-primary)' : '1px solid var(--border-color)',
+                color: isMobileMenuOpen ? 'var(--color-primary)' : 'var(--text-main)',
                 width: '38px',
                 height: '38px',
                 minWidth: '38px',
@@ -988,7 +951,7 @@ export const HeaderNav = () => {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.45rem',
-                      background: 'linear-gradient(135deg, var(--color-primary, #ff7a00) 0%, var(--orange-600, #2563eb) 100%)',
+                      background: 'var(--color-action-bg)',
                       color: '#ffffff',
                       border: 'none',
                       padding: '0.45rem 1rem',
@@ -1009,7 +972,7 @@ export const HeaderNav = () => {
                       e.currentTarget.style.transform = 'translateY(0)';
                       e.currentTarget.style.boxShadow = '0 3px 12px var(--color-primary-glow, rgba(249, 115, 22, 0.35))';
                     }}
-                    title="Place a New Custom Digitizing or Vector Order"
+                    title="Place a New Embroidery Digitizing or Custom Patch Order"
                   >
                     <PlusCircle size={15} style={{ strokeWidth: 2.5 }} />
                     <span>Order Now</span>
@@ -1024,8 +987,8 @@ export const HeaderNav = () => {
                       alignItems: 'center',
                       gap: '0.35rem',
                       fontWeight: 800,
-                      borderColor: 'var(--orange-500)',
-                      color: 'var(--orange-500)',
+                      borderColor: 'var(--color-primary)',
+                      color: 'var(--color-primary)',
                       background: 'var(--bg-card)',
                       borderRadius: '8px',
                       padding: '0.35rem 0.85rem'
@@ -1042,7 +1005,7 @@ export const HeaderNav = () => {
                       }
                     }}
                   >
-                    <User size={14} style={{ color: 'var(--orange-500)' }} /> {isAdmin ? 'Admin Portal' : 'Dashboard'}
+                    <User size={14} style={{ color: 'var(--color-primary)' }} /> {isAdmin ? 'Admin Portal' : 'Dashboard'}
                   </button>
                 )}
 
@@ -1729,7 +1692,7 @@ export const HeaderNav = () => {
                       paddingLeft: '1.25rem',
                       marginTop: '0.2rem',
                       marginBottom: '0.2rem',
-                      borderLeft: isDark ? '2px solid rgba(249, 115, 22, 0.3)' : '2px solid #fed7aa',
+                      borderLeft: isDark ? '2px solid var(--color-border)' : '2px solid var(--color-border)',
                       marginLeft: '1.1rem'
                     }}>
                       <Link
@@ -1757,30 +1720,6 @@ export const HeaderNav = () => {
                       </Link>
 
                       <Link
-                        href="/services/vector-tracing"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        style={{
-                          textDecoration: 'none',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.55rem',
-                          padding: '0.55rem 0.65rem',
-                          borderRadius: '6px',
-                          background: 'transparent',
-                          border: 'none',
-                          color: isDark ? '#cbd5e1' : '#334155',
-                          fontSize: '0.84rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          boxSizing: 'border-box'
-                        }}
-                      >
-                        <ImageIcon size={15} style={{ color: '#3b82f6' }} />
-                        <span>Vector Art (Add-on)</span>
-                      </Link>
-
-                      <Link
                         href="/custom-patches"
                         onClick={() => setIsMobileMenuOpen(false)}
                         style={{
@@ -1800,7 +1739,7 @@ export const HeaderNav = () => {
                           boxSizing: 'border-box'
                         }}
                       >
-                        <Award size={15} style={{ color: '#10b981' }} />
+                        <Award size={15} style={{ color: 'var(--color-primary)' }} />
                         <span>Custom Patches</span>
                       </Link>
                     </div>
@@ -1861,7 +1800,7 @@ export const HeaderNav = () => {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                    <DollarSign size={18} style={{ color: '#10b981' }} />
+                    <DollarSign size={18} style={{ color: 'var(--color-primary)' }} />
                     <span>Pricing & Rates</span>
                   </div>
                   <ChevronRight size={15} style={{ color: isDark ? '#64748b' : '#94a3b8' }} />
@@ -1891,7 +1830,7 @@ export const HeaderNav = () => {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                    <HelpCircle size={18} style={{ color: '#3b82f6' }} />
+                    <HelpCircle size={18} style={{ color: 'var(--color-primary)' }} />
                     <span>FAQs & Formats</span>
                   </div>
                   <ChevronRight size={15} style={{ color: isDark ? '#64748b' : '#94a3b8' }} />

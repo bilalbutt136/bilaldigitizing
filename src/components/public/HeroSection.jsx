@@ -41,25 +41,25 @@ const ICON_MAP = {
 const DEFAULT_SERVICE_DATA = {
   all: {
     badge: 'Commercial Embroidery Digitizing & Custom Patches',
-    title: 'Professional Embroidery Digitizing & Custom Patches Studio',
-    highlight: 'Production-Ready DST, PES & EMB Files in 4–12 Hours · Free Revisions · Custom Physical Patches',
-    description: 'Precision manual digitizing built for decorators, apparel shops, and uniform suppliers with zero thread breaks. Custom manufactured physical patches with military-grade backings and doorstep worldwide delivery.',
+    title: 'Precision Embroidery & Custom Patches',
+    highlight: '4–12 Hour Delivery · Zero Thread Breaks · Free Revisions',
+    description: '100% hand-mapped Wilcom stitch files built for Tajima, Brother & Barudan commercial machines — paired with factory-direct custom patches shipped worldwide.',
     features: [
-      'Embroidery Digitizing: Starts $10 · Manual Hand Pathing · Cap & Left Chest Optimization',
-      'Custom Physical Patches: From $1.50/pc · 50-Piece Minimum · Free 12-Hour Digital Proof',
-      'Quality Guarantee: Zero Thread Breaks · Free Unlimited Revisions · 4–12h Fast Turnaround'
+      'Embroidery Digitizing · From $10 · Left chest, 3D puff caps & full jacket backs',
+      'Custom Physical Patches · From $3.50/pc (50+ Min) · Embroidered, Woven & 3D PVC',
+      'Clean Sew-Out Guarantee · Calculated pull compensation & free minor revisions'
     ],
     stats: [
       { value: '4–12h', label: 'Delivery Turnaround', icon: 'Clock' },
       { value: '100%', label: 'Manual Pathing', icon: 'Zap' },
-      { value: 'All Formats', label: 'DST, PES, EMB & EXP', icon: 'Layers' },
+      { value: 'DST/PES/EMB', label: 'All Formats', icon: 'Layers' },
       { value: 'Free', label: 'Minor Revisions', icon: 'ShieldCheck' }
     ],
     primary_cta: 'Upload Artwork & Order Now',
     primary_btn_action: '/order',
-    secondary_cta: 'View Packages & Pricing',
-    secondary_btn_action: '/pricing',
-    previewTitle: 'Live Studio Production Showcase',
+    secondary_cta: 'Compare Packages & Rates',
+    secondary_btn_action: '#services',
+    previewTitle: 'Verified Sew-Out & Patch Portfolio',
     slideshow_interval: 5
   },
   embroidery: {
@@ -83,29 +83,6 @@ const DEFAULT_SERVICE_DATA = {
     secondary_cta: 'View Embroidery Packages',
     secondary_btn_action: '/services/embroidery-digitizing',
     previewTitle: 'Embroidery Digitizing & Sew-Out Showcase',
-    slideshow_interval: 5
-  },
-  'vector-art': {
-    badge: 'Resolution-Independent Vector Tracing',
-    title: 'Raster to Scalable Vector Art Conversion',
-    highlight: 'Hand-Drawn Bézier Curves. Pantone Color Separation. Press Ready.',
-    description: 'Convert blurry low-res JPGs, PNGs, and sketches into razor-sharp vector graphics with clean anchor nodes, exact Pantone (PMS) matching, and separated layers for screen printing and vinyl cutting.',
-    features: [
-      '100% Hand-Crafted Smooth Node Paths (Zero Overlapping Lines)',
-      'Pantone Solid Coated Spot Color Separation Included',
-      'Master Source Suite: .AI, .EPS, .SVG & High-Res 300+ DPI PDF'
-    ],
-    stats: [
-      { value: 'Pantone', label: 'Spot Separation', icon: 'Star' },
-      { value: 'Sharp', label: 'Cut Paths', icon: 'Zap' },
-      { value: '6–12 Hr', label: 'Delivery', icon: 'Clock' },
-      { value: 'Master Suite', label: 'AI, EPS, SVG & PDF', icon: 'ShieldCheck' }
-    ],
-    primary_cta: 'Order Vector Art Conversion',
-    primary_btn_action: '/order',
-    secondary_cta: 'View Vector Packages',
-    secondary_btn_action: '/services/vector-tracing',
-    previewTitle: 'Scalable Vector Redraw Showcase',
     slideshow_interval: 5
   },
   patches: {
@@ -186,13 +163,14 @@ export const HeroSection = () => {
     // 1. Filter live database portfolio items by active tab category
     const categoryMatches = (portfolioSource || []).filter(item => {
       if (item.is_active === false) return false;
+      if (String(item.category || '').toLowerCase().includes('vector')) return false;
       const img = item.digitized_image || item.digitizedImage || item.afterImg || item.after_img || item.image || item.original_image;
       if (!img) return false;
 
       const cat = (item.category || '').toLowerCase();
+      if (cat.includes('vector')) return false;
       if (activeTab === 'all') return true;
       if (activeTab === 'embroidery') return cat.includes('embroid') || cat === 'general';
-      if (activeTab === 'vector-art') return cat.includes('vector');
       if (activeTab === 'patches') return cat.includes('patch');
       return true;
     });
@@ -379,7 +357,7 @@ export const HeroSection = () => {
       if (el) el.scrollIntoView({ behavior: 'smooth' });
       else navigate(actionStr);
     } else if (actionStr.includes('orderWizard') || actionStr === '/order') {
-      const sType = activeTab === 'patches' ? 'patch' : (activeTab === 'vector-art' ? 'vector' : (activeTab === 'embroidery' ? 'embroidery' : 'all'));
+      const sType = activeTab === 'patches' ? 'patch' : (activeTab === 'embroidery' ? 'embroidery' : 'all');
       if (openOrderWizard) openOrderWizard({ type: sType });
       else protectedNavigate('customer', true, { type: sType });
     } else {
@@ -388,7 +366,7 @@ export const HeroSection = () => {
   };
 
   const handlePrimaryAction = () => {
-    const serviceType = activeTab === 'patches' ? 'patch' : (activeTab === 'vector-art' ? 'vector' : (activeTab === 'embroidery' ? 'embroidery' : 'all'));
+    const serviceType = activeTab === 'patches' ? 'patch' : (activeTab === 'embroidery' ? 'embroidery' : 'all');
     if (primaryBtnAction && primaryBtnAction.startsWith('/') && primaryBtnAction !== '/order' && !primaryBtnAction.includes('orderWizard') && !primaryBtnAction.includes('pricing')) {
       navigate(primaryBtnAction);
       return;
@@ -410,8 +388,6 @@ export const HeroSection = () => {
         el.scrollIntoView({ behavior: 'smooth' });
       } else if (activeTab === 'embroidery') {
         navigate('/services/embroidery-digitizing');
-      } else if (activeTab === 'vector-art') {
-        navigate('/services/vector-tracing');
       } else if (activeTab === 'patches') {
         navigate('/custom-patches');
       } else {
@@ -442,7 +418,7 @@ export const HeroSection = () => {
         left: '-5%',
         width: '600px',
         height: '600px',
-        background: 'radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 60%)',
+        background: 'radial-gradient(circle, var(--color-primary-glow) 0%, transparent 62%)',
         pointerEvents: 'none',
         zIndex: 0
       }} />
@@ -452,7 +428,7 @@ export const HeroSection = () => {
         right: '-5%',
         width: '550px',
         height: '550px',
-        background: 'radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 60%)',
+        background: 'radial-gradient(circle, var(--color-primary-light) 0%, transparent 64%)',
         pointerEvents: 'none',
         zIndex: 0
       }} />
@@ -693,28 +669,6 @@ export const HeroSection = () => {
             })}
           </div>
 
-          {/* Subtle Vector Art Secondary Pill */}
-          <div className="vip-hero-duplicate-vector-promo" style={{ marginTop: '0.45rem', textAlign: 'center', fontSize: '0.78rem', color: 'var(--hero-tabs-text, var(--color-text-muted))' }}>
-            <span>Need logo redraw or vector conversion? </span>
-            <button
-              type="button"
-              onClick={() => {
-                if (openOrderWizard) openOrderWizard({ type: 'vector' });
-                else navigate('/services/vector-tracing');
-              }}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--color-primary)',
-                fontWeight: 800,
-                cursor: 'pointer',
-                textDecoration: 'underline',
-                padding: 0
-              }}
-            >
-              Vector Redraw from $15 Flat →
-            </button>
-          </div>
         </div>
 
         {/* 2-Column Hero Dynamic Presentation (Balanced 50/50 Grid - Aligned to Center) */}
@@ -802,10 +756,9 @@ export const HeroSection = () => {
                 const parts = String(featText || '').split(/\s*[·•]\s*/).filter(Boolean);
                 const heading = parts[0] || '';
                 const summary = parts.slice(1).join(' · ');
-                const service = /vector|redraw/i.test(heading) ? 'vector'
-                  : /patch/i.test(heading) ? 'patch'
+                const service = /patch/i.test(heading) ? 'patch'
                   : /embroider|digitiz/i.test(heading) ? 'embroidery' : null;
-                const Icon = service === 'vector' ? PenTool : service === 'patch' ? Tag
+                const Icon = service === 'patch' ? Tag
                   : service === 'embroidery' ? Layers : ShieldCheck;
                 const Row = service ? 'button' : 'div';
                 return (
@@ -969,9 +922,9 @@ export const HeroSection = () => {
                     <span style={{
                       fontSize: '0.72rem',
                       fontWeight: 800,
-                      background: 'rgba(249, 115, 22, 0.12)',
-                      color: 'var(--orange-600, #ea580c)',
-                      border: '1px solid rgba(249, 115, 22, 0.25)',
+                      background: 'var(--color-primary-light)',
+                      color: 'var(--color-primary)',
+                      border: '1px solid var(--color-border)',
                       padding: '0.2rem 0.6rem',
                       borderRadius: '9999px',
                       display: 'inline-flex',
@@ -1112,7 +1065,7 @@ export const HeroSection = () => {
                         boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
                         transition: 'all 0.2s ease'
                       }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--orange-500)'; e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)'; }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-primary)'; e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(15, 23, 42, 0.75)'; e.currentTarget.style.transform = 'translateY(-50%) scale(1)'; }}
                       title="Previous Showcase Image"
                       aria-label="Previous portfolio sample"
@@ -1143,7 +1096,7 @@ export const HeroSection = () => {
                         boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
                         transition: 'all 0.2s ease'
                       }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--orange-500)'; e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)'; }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-primary)'; e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(15, 23, 42, 0.75)'; e.currentTarget.style.transform = 'translateY(-50%) scale(1)'; }}
                       title="Next Showcase Image"
                       aria-label="Next portfolio sample"

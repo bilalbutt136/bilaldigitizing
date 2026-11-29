@@ -13,7 +13,7 @@ export const TestimonialsFAQ = () => {
 
   const dbSettings = homePageConfig?.settings || {};
   const testTitle = dbSettings.testimonials_title || 'Trusted by Commercial Embroiderers & Apparel Brands';
-  const testSub = dbSettings.testimonials_sub || 'From complex 3D puff embroidery to meticulous vector conversions and premium physical patches, our clients rely on us for production-ready quality.';
+  const testSub = dbSettings.testimonials_sub || 'From complex 3D puff cap digitizing to factory-direct custom patches, commercial apparel shops trust our precision on every run.';
 
   const mappedTestimonials = (appState.testimonials || []).map(t => ({
     name: t.client_name || t.name || 'Verified Client',
@@ -26,7 +26,7 @@ export const TestimonialsFAQ = () => {
   }));
 
   // Filter testimonials based on category or show all active
-  const activeTestimonials = mappedTestimonials.filter(t => t.isActive);
+  const activeTestimonials = mappedTestimonials.filter(t => t.isActive && !String(t.service || '').toLowerCase().includes('vector'));
   const filteredTestimonials = activeTestimonials.filter(t => {
     if (activeTab === 'all') return true;
     return matchCategory(t.service, activeTab);
@@ -41,7 +41,7 @@ export const TestimonialsFAQ = () => {
         <div>
           <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3.5rem' }}>
             <div className="badge-pill-glow" style={{ marginBottom: '1rem' }}>
-              <Quote size={15} style={{ color: 'var(--orange-500)' }} />
+              <Quote size={15} style={{ color: 'var(--color-primary)' }} />
               <span>Verified Customer Feedback</span>
             </div>
             <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', color: 'var(--navy-950)', marginBottom: '1rem', fontWeight: 900, letterSpacing: '-0.02em', lineHeight: 1.2 }}>

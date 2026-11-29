@@ -133,7 +133,7 @@ export const Footer = () => {
   const currentYear = mounted ? new Date().getFullYear() : 2026;
 
   return (
-    <footer style={{ background: '#090d16', color: '#94a3b8', paddingTop: '4.5rem', paddingBottom: '2.5rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+    <footer style={{ background: '#0B0D11', color: '#9ca3af', paddingTop: '4.5rem', paddingBottom: '2.5rem', borderTop: '1px solid rgba(230,196,122,0.16)' }}>
       <div className="container" style={{ padding: '0 1.5rem', maxWidth: '1280px', margin: '0 auto' }}>
 
         {/* Main Columns Grid */}
@@ -176,7 +176,7 @@ export const Footer = () => {
               </span>
             </div>
             <p style={{ fontSize: '0.875rem', lineHeight: 1.7, marginBottom: '1.25rem', color: '#cbd5e1' }}>
-              Premier commercial embroidery digitizing studio and precision vector conversion lab backed by <strong>11+ years of master craftsmanship</strong>.
+              Premier commercial embroidery digitizing studio and factory-direct custom patches atelier backed by <strong>11+ years of master craftsmanship</strong>.
             </p>
             <div style={{
               display: 'inline-flex',
@@ -185,20 +185,20 @@ export const Footer = () => {
               color: '#ffffff',
               fontSize: '0.8rem',
               fontWeight: 700,
-              background: 'rgba(255,255,255,0.06)',
+              background: 'rgba(230,196,122,0.08)',
               padding: '0.5rem 0.9rem',
               borderRadius: '999px',
-              border: '1px solid rgba(255,255,255,0.12)',
+              border: '1px solid rgba(230,196,122,0.28)',
               marginBottom: socialLinks.length > 0 ? '1.25rem' : '0'
             }}>
-              <ShieldCheck size={16} style={{ color: 'var(--orange-400)' }} />
+              <ShieldCheck size={16} style={{ color: '#E6C47A' }} />
               11+ Years Master Craftsmanship • 100% Quality Guarantee
             </div>
 
             {/* Dynamic Social Media Links (Only Renders Active Links With Clean Layout Adjustment) */}
             {socialLinks.length > 0 && (
               <div style={{ marginTop: '1.25rem' }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#94a3b8', marginBottom: '0.65rem' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#9ca3af', marginBottom: '0.65rem' }}>
                   Connect & Follow Studio
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
@@ -253,37 +253,37 @@ export const Footer = () => {
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem' }}>
               <li>
-                <Link href="/services/embroidery-digitizing" prefetch={false} style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/services/embroidery-digitizing" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Embroidery Digitizing
                 </Link>
               </li>
               <li>
-                <Link href="/services/vector-tracing" prefetch={false} style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
-                  Vector Art Conversion
-                </Link>
-              </li>
-              <li>
-                <Link href="/custom-patches" prefetch={false} style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/custom-patches" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Custom Physical Patches
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" prefetch={false} style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/pricing" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Live Pricing & Packages
                 </Link>
               </li>
               <li>
-                <Link href="/portfolio" prefetch={false} style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/order" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
+                  Start an Order
+                </Link>
+              </li>
+              <li>
+                <Link href="/portfolio" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Sew-Out Portfolio
                 </Link>
               </li>
@@ -297,24 +297,24 @@ export const Footer = () => {
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem' }}>
               <li>
-                <Link href="/faqs" prefetch={false} style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', fontWeight: 600, display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/faqs" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', fontWeight: 600, display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Ask the Community / FAQs
                 </Link>
               </li>
               <li>
-                <Link href="/blogs" prefetch={false} style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', fontWeight: 600, display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/blogs" prefetch={false} style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', fontWeight: 600, display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Industry Insights & Blogs
                 </Link>
               </li>
               <li>
                 {email ? (
-                  <a href={`mailto:${email}`} style={{ color: 'var(--orange-400)', textDecoration: 'none', fontWeight: 800, transition: 'color 0.2s', fontSize: 'inherit', textAlign: 'left' }}
+                  <a href={`mailto:${email}`} style={{ color: '#E6C47A', textDecoration: 'none', fontWeight: 800, transition: 'color 0.2s', fontSize: 'inherit', textAlign: 'left' }}
                      onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'}
-                     onMouseLeave={(e) => e.currentTarget.style.color = 'var(--orange-400)'}>
+                     onMouseLeave={(e) => e.currentTarget.style.color = '#E6C47A'}>
                     24/7 Email Helpdesk
                   </a>
                 ) : null}
@@ -329,30 +329,30 @@ export const Footer = () => {
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem' }}>
               <li>
-                <Link href="/terms" style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/terms" style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Terms and Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/privacy" style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms#refund-policy" style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/terms#refund-policy" style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Refund & Cancellation Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms#shipping-policy" style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
-                   onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                   onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
+                <Link href="/terms#shipping-policy" style={{ color: '#9ca3af', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit', textAlign: 'left', display: 'inline-block' }}
+                   onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                   onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}>
                   Delivery & Shipping Terms
                 </Link>
               </li>
@@ -367,9 +367,9 @@ export const Footer = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem', fontSize: '0.875rem' }}>
               {email && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', color: '#cbd5e1' }}>
-                  <Mail size={16} style={{ color: 'var(--orange-500)', flexShrink: 0 }} />
+                  <Mail size={16} style={{ color: '#E6C47A', flexShrink: 0 }} />
                   <a href={`mailto:${email}`} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s', wordBreak: 'break-all' }}
-                     onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
+                     onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                      onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>
                     {email}
                   </a>
@@ -377,9 +377,9 @@ export const Footer = () => {
               )}
               {phone && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', color: '#cbd5e1' }}>
-                  <Phone size={16} style={{ color: 'var(--orange-500)', flexShrink: 0 }} />
+                  <Phone size={16} style={{ color: '#E6C47A', flexShrink: 0 }} />
                   <a href={`tel:${phone.replace(/[^0-9+]/g, '')}`} style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.2s' }}
-                     onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
+                     onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                      onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>
                     {phone}
                   </a>
@@ -402,12 +402,12 @@ export const Footer = () => {
               )}
               {address && (
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', color: '#cbd5e1' }}>
-                  <MapPin size={16} style={{ color: 'var(--orange-500)', flexShrink: 0, marginTop: '2px' }} />
+                  <MapPin size={16} style={{ color: '#E6C47A', flexShrink: 0, marginTop: '2px' }} />
                   <span style={{ lineHeight: 1.4 }}>{address}</span>
                 </div>
               )}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', color: '#cbd5e1' }}>
-                <Clock size={16} style={{ color: 'var(--orange-500)', flexShrink: 0 }} />
+                <Clock size={16} style={{ color: '#E6C47A', flexShrink: 0 }} />
                 <span>{businessHours || '24/7 Global Production Support'}</span>
               </div>
 
@@ -455,7 +455,7 @@ export const Footer = () => {
               <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#ffffff' }}>
                 Bank-Grade 256-Bit SSL Encrypted Checkout
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+              <div style={{ fontSize: '0.75rem', color: '#9ca3af' }}>
                 PCI-DSS Compliant • Secure Merchant Gateway Processing
               </div>
             </div>
@@ -493,7 +493,7 @@ export const Footer = () => {
           fontSize: '0.85rem',
           flexWrap: 'wrap',
           gap: '1rem',
-          color: '#64748b'
+          color: '#9ca3af'
         }}>
           <div>
             © {currentYear} BDigitizing. All rights reserved. 11+ Years Master Studio.
@@ -501,22 +501,22 @@ export const Footer = () => {
 
           <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
             <Link href="/privacy" prefetch={false} style={{ textDecoration: 'none', color: 'inherit', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit' }}
-               onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
+               onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>
               Privacy Policy
             </Link>
             <Link href="/terms" prefetch={false} style={{ textDecoration: 'none', color: 'inherit', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit' }}
-               onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
+               onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>
               Terms & Conditions
             </Link>
             <Link href="/faqs" prefetch={false} style={{ textDecoration: 'none', color: 'inherit', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit' }}
-               onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
+               onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>
               FAQs
             </Link>
             <Link href="/blogs" prefetch={false} style={{ textDecoration: 'none', color: 'inherit', transition: 'color 0.2s', cursor: 'pointer', fontSize: 'inherit' }}
-               onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
+               onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                onMouseLeave={(e) => e.currentTarget.style.color = 'inherit'}>
               Blogs
             </Link>
@@ -525,9 +525,9 @@ export const Footer = () => {
             {(!safeIsAuthenticated || safeAuthUser?.role !== 'admin') && (
               <button
                 onClick={() => setCurrentView('customer')}
-                style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '0.85rem', padding: 0, textDecoration: 'underline', transition: 'color 0.2s' }}
-                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                onMouseLeave={(e) => e.currentTarget.style.color = '#64748b'}
+                style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', fontSize: '0.85rem', padding: 0, textDecoration: 'underline', transition: 'color 0.2s' }}
+                onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}
               >
                 My Account
               </button>
@@ -535,9 +535,9 @@ export const Footer = () => {
             {safeIsAuthenticated && safeAuthUser?.role === 'admin' && (
               <button
                 onClick={() => setCurrentView('admin')}
-                style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '0.85rem', padding: 0, textDecoration: 'underline', transition: 'color 0.2s' }}
-                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--orange-500)'}
-                onMouseLeave={(e) => e.currentTarget.style.color = '#64748b'}
+                style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', fontSize: '0.85rem', padding: 0, textDecoration: 'underline', transition: 'color 0.2s' }}
+                onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
+                onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}
               >
                 Admin Portal
               </button>

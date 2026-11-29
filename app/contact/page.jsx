@@ -94,8 +94,8 @@ export default function ContactPage() {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.4rem 1rem',
-            background: 'rgba(37, 99, 235, 0.1)',
-            border: '1px solid rgba(37, 99, 235, 0.25)',
+            background: 'var(--color-primary-light)',
+            border: '1px solid var(--color-border)',
             borderRadius: '999px',
             color: 'var(--color-primary)',
             fontSize: '0.85rem',
@@ -107,8 +107,8 @@ export default function ContactPage() {
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.25rem)', fontWeight: 900, letterSpacing: '-0.02em', marginBottom: '1rem', lineHeight: 1.15 }}>
             Let&apos;s Build Something <span style={{ color: 'var(--color-primary)' }}>Remarkable</span>
           </h1>
-          <p style={{ color: 'var(--color-text-muted, #94a3b8)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto', lineHeight: 1.6 }}>
-            Have a question about embroidery stitch density, complex vector conversion, or custom patch specifications? Our senior digitizers and customer support engineers are ready to assist you.
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto', lineHeight: 1.6 }}>
+            Have a question about embroidery stitch density, 3D puff digitizing, or custom patch manufacturing specs? Our senior digitizers and customer support engineers are ready to assist you.
           </p>
         </div>
 
@@ -368,7 +368,6 @@ export default function ContactPage() {
                       }}
                     >
                       <option value="Embroidery Digitizing">Embroidery Digitizing</option>
-                      <option value="Vector Art Tracing">Vector Art Tracing</option>
                       <option value="Custom Patches">Custom Physical Patches</option>
                       <option value="General Support">General Support / Billing</option>
                     </select>

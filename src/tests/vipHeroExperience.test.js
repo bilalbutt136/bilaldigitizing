@@ -58,7 +58,7 @@ test('mobile and tablet keep accessible content without viewport clipping', () =
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /focus-visible/);
   assert.match(hero, /vip-hero-duplicate-tabs/);
-  assert.match(hero, /vip-hero-duplicate-vector-promo/);
+  assert.doesNotMatch(hero, /vip-hero-duplicate-vector-promo/);
 });
 
 test('showcase has one clean image stage without artificial grey side gutters', () => {

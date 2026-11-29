@@ -6,7 +6,7 @@ import { createAdminClient } from '../../../src/lib/supabase/admin';
 import { withApiObservability, logServerCaughtError } from '../../../src/lib/observability/apiObservability';
 
 export const dynamic = 'force-dynamic';
-const SERVICE_TYPES = new Set(['Embroidery Digitizing', 'Vector Art Tracing', 'Custom Patches', 'General Support']);
+const SERVICE_TYPES = new Set(['Embroidery Digitizing', 'Custom Patches', 'General Support']);
 
 const safeText = (value, max) => String(value || '').trim().slice(0, max);
 const contactConversationId = (email) =>

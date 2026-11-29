@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const source = fs.readFileSync('src/components/customer/StreamlinedOrderFlow.jsx','utf8');
 
-test('Embroidery and Vector both use one native select visual style', () => {
+test('Embroidery package selector uses clean native select visual style', () => {
   assert.match(source,/id="bdigi-embroidery-package"/);
   assert.match(source,/htmlFor="bdigi-embroidery-package"/);
   assert.match(source,/className="bdigi-select"/);

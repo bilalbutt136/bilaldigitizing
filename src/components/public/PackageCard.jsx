@@ -9,38 +9,24 @@ import { getPackageSizeInfo } from '../../utils/packageSizeUtils';
 const PALETTES = [
   {
     color: 'var(--color-primary)',
-    bgLight: 'rgba(37, 99, 235, 0.1)',
-    border: '#fed7aa',
-    btnGradient: 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)',
-    glow: 'rgba(37, 99, 235, 0.22)'
+    bgLight: 'var(--color-primary-light)',
+    border: 'var(--color-border)',
+    btnGradient: 'var(--color-action-bg)',
+    glow: 'var(--color-primary-glow)'
   },
   {
-    color: '#2563eb',
-    bgLight: 'rgba(37, 99, 235, 0.1)',
-    border: '#bfdbfe',
-    btnGradient: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-    glow: 'rgba(37, 99, 235, 0.22)'
+    color: 'var(--color-primary)',
+    bgLight: 'var(--color-primary-light)',
+    border: 'var(--color-primary)',
+    btnGradient: 'var(--color-action-bg)',
+    glow: 'var(--color-primary-glow)'
   },
   {
-    color: '#059669',
-    bgLight: 'rgba(16, 185, 129, 0.1)',
-    border: '#a7f3d0',
-    btnGradient: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-    glow: 'rgba(5, 150, 105, 0.22)'
-  },
-  {
-    color: '#7c3aed',
-    bgLight: 'rgba(124, 58, 237, 0.1)',
-    border: '#ddd6fe',
-    btnGradient: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)',
-    glow: 'rgba(124, 58, 237, 0.22)'
-  },
-  {
-    color: '#d97706',
-    bgLight: 'rgba(217, 119, 6, 0.1)',
-    border: '#fde68a',
-    btnGradient: 'linear-gradient(135deg, #d97706 0%, #b45309 100%)',
-    glow: 'rgba(217, 119, 6, 0.22)'
+    color: 'var(--color-secondary)',
+    bgLight: 'var(--color-primary-light)',
+    border: 'var(--color-border)',
+    btnGradient: 'var(--color-action-bg)',
+    glow: 'var(--color-primary-glow)'
   }
 ];
 
@@ -53,7 +39,7 @@ const getTierTheme = (idx = 0, serviceType = '') => {
 
   if (sType.includes('vec')) {
     defaultIcon = PenTool;
-    serviceLabel = 'VECTOR ART CONVERSION';
+    serviceLabel = 'EMBROIDERY DIGITIZING';
   } else if (sType.includes('patch')) {
     defaultIcon = Tag;
     serviceLabel = 'CUSTOM MANUFACTURED PATCHES';
@@ -236,7 +222,7 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.35rem' }}>
           {(cat.features || []).map((feat, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
-              <div style={{ background: 'rgba(16, 185, 129, 0.16)', color: '#10b981', padding: '0.15rem', borderRadius: '50%', marginTop: '2px', flexShrink: 0, display: 'flex' }}>
+              <div style={{ background: 'var(--color-primary-light)', color: 'var(--color-primary)', padding: '0.15rem', borderRadius: '50%', marginTop: '2px', flexShrink: 0, display: 'flex' }}>
                 <CheckCircle size={13} />
               </div>
               <span style={{ fontSize: '0.825rem', color: 'var(--color-text-primary)', fontWeight: 600, lineHeight: 1.35 }}>

@@ -23,7 +23,7 @@ async function GET_impl() {
       ? { primary:safeColor(custom.primary), secondary:safeColor(custom.secondary), accent:safeColor(custom.accent) }
       : null;
     return NextResponse.json({
-      themePreset: isValidBrandPreset(value?.themePreset) ? value.themePreset : 'studio-orange',
+      themePreset: isValidBrandPreset(value?.themePreset) ? value.themePreset : 'graphite-gold',
       themeFinish: value?.themeFinish === 'solid' ? 'solid' : 'gradient',
       customBrandColors: colors && Object.values(colors).some(Boolean) ? colors : null
     }, { headers: { 'Cache-Control': 'no-store, private, max-age=0' } });
