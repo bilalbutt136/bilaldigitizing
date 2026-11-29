@@ -225,6 +225,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blogs/vector-color-separation-screen-printing',
+        destination: '/blogs',
+        permanent: true,
+      },
+      {
         source: '/jacket-back-digitizing',
         destination: '/services/embroidery-digitizing',
         permanent: true,

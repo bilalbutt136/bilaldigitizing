@@ -36,7 +36,7 @@ export function buildOrganizationAndWebsiteGraph({ branding = {}, siteSettings =
       url: logoUrl
     },
     image: ogImageUrl,
-    description: 'Commercial machine embroidery digitizing, manual vector art conversion, and custom patch manufacturing backed by 11+ years of studio experience.',
+    description: 'Commercial machine embroidery digitizing and factory-direct custom patch manufacturing backed by 11+ years of studio experience.',
     email,
     telephone: phone,
     priceRange: '$$',
