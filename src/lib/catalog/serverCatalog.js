@@ -82,15 +82,28 @@ async function loadPublicCatalogRows() {
       ...(testimonials || [])
     ];
 
+    const activePricingTiers = (pricing_tiers || []).filter(
+      row => row?.is_active !== false && !String(row?.service_type || row?.service || '').toLowerCase().includes('vector')
+    );
+    const activeStoreProducts = (store_products || []).filter(
+      row => row?.is_active !== false && row?.status !== 'inactive' && !String(row?.category || row?.id || '').toLowerCase().includes('vector')
+    );
+    const activePortfolio = (portfolio || []).filter(
+      row => row?.is_active !== false && !String(row?.category || '').toLowerCase().includes('vector')
+    );
+    const activeHeroSlides = (hero_slides || []).filter(
+      row => row?.is_active !== false && !String(row?.service_key || row?.id || '').toLowerCase().includes('vector')
+    );
+
     const catalog = normalizePublicCatalog({
       services,
       pricing_cards,
       patch_cards,
-      store_products,
-      pricing_tiers,
-      portfolio,
+      store_products: activeStoreProducts,
+      pricing_tiers: activePricingTiers,
+      portfolio: activePortfolio,
       sew_outs,
-      hero_slides,
+      hero_slides: activeHeroSlides,
       digitizers,
       site_config,
       site_branding: siteBranding || null,
@@ -106,7 +119,7 @@ async function loadPublicCatalogRows() {
         trustFeatures: trustFeatures || [],
         workflowSteps: workflowSteps || [],
         pricingStaticCards: pricingStaticCards || [],
-        pricingTiers: pricing_tiers || []
+        pricingTiers: activePricingTiers
       }
     };
   } catch (error) {
@@ -117,7 +130,7 @@ async function loadPublicCatalogRows() {
 
 export const fetchPublicCatalogServer = unstable_cache(
   loadPublicCatalogRows,
-  ['bdigitizing-public-catalog-v6'],
+  ['bdigitizing-public-catalog-v7'],
   {
     revalidate: 300,
     tags: ['catalog', 'homepage', 'portfolio', 'site-branding']

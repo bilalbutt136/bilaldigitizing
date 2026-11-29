@@ -18,20 +18,24 @@ export const getPackageSizeInfo = (pkg, service = 'embroidery', index = 0) => {
   const titleText = String(pkg?.title || '').toLowerCase();
   const bodyText = `${pkg?.title || ''} ${pkg?.subtitle || ''} ${(pkg?.features || []).join(' ')}`.toLowerCase();
 
-  // Check explicit size or tier tokens using word boundaries so words like
-  // "production" or "proof" never falsely match "pro".
+  // Prioritize explicit tier/size tokens in titleText so body phrases like
+  // "Standard Backing Options" on a Sample tier never misclassify it as Medium.
+  const titleIsLarge = /\b(12"|12\s*x\s*12|5"|5\s*x\s*5|full back|3d puff|premium|pro|wholesale|large)\b/i.test(titleText);
+  const titleIsMedium = !titleIsLarge && /\b(7"|7\s*x\s*7|standard|medium|mid-size|mid size)\b/i.test(titleText);
+  const titleIsSmall = !titleIsLarge && !titleIsMedium && /\b(4"|4\s*x\s*4|3"|3\s*x\s*3|basic|starter|sample|small|entry|cap|left chest)\b/i.test(titleText);
+
   const isLarge =
-    /\b(12"|12\s*x\s*12|full back|3d puff|premium|wholesale|500\+)\b/i.test(bodyText) ||
-    /\b(pro)\b/i.test(titleText);
+    titleIsLarge ||
+    (!titleIsMedium && !titleIsSmall && /\b(12"|12\s*x\s*12|full back|3d puff|500\+)\b/i.test(bodyText));
 
   const isMedium =
     !isLarge &&
-    (/\b(7"|7\s*x\s*7|jacket|sleeve|mid-size|mid size|standard|popular)\b/i.test(bodyText));
+    (titleIsMedium || (!titleIsSmall && /\b(7"|7\s*x\s*7|jacket|sleeve|mid-size|mid size)\b/i.test(bodyText)));
 
   const isSmall =
     !isLarge &&
     !isMedium &&
-    (/\b(4"|4\s*x\s*4|cap|left chest|small|basic|sample)\b/i.test(bodyText));
+    (titleIsSmall || /\b(4"|4\s*x\s*4|3"|3\s*x\s*3|cap|left chest|small|basic|sample)\b/i.test(bodyText));
 
   if (isLarge || (!isSmall && !isMedium && index >= 2)) {
     return {

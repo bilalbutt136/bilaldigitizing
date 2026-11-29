@@ -1003,8 +1003,8 @@ export default function CustomerSupportChat({
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 0.85rem',
-              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.15)',
-              border: '1px solid #fed7aa'
+              boxShadow: '0 4px 14px var(--color-primary-glow)',
+              border: '1px solid var(--color-border)'
             }}>
               {chatType === 'support' ? <Headphones size={26} /> : <MessageSquare size={26} />}
             </div>
@@ -1014,14 +1014,14 @@ export default function CustomerSupportChat({
             <p style={{ fontSize: '0.82rem', margin: '0 0 1.25rem', maxWidth: '380px', marginInline: 'auto', color: 'var(--color-text-muted, #64748b)', lineHeight: 1.5 }}>
               {chatType === 'support'
                 ? 'Need assistance with an existing order, stitch simulation, format conversion, or urgent revision? Our team is standing by 24/7.'
-                : 'Directly discuss stitch designs, vector conversions, patches, and custom turnaround times with our expert digitizers.'}
+                : 'Directly discuss stitch designs, cap puff digitizing, custom patches, and turnaround times with our expert digitizers.'}
             </p>
 
             {/* QUICK PROMPT CHIPS */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center', maxWidth: '420px', margin: '0 auto' }}>
               {[
                 chatType === 'support' ? 'Need help with an existing order' : 'Need quote for embroidery file',
-                chatType === 'support' ? 'How do I request a revision?' : 'Vector art conversion turnaround time',
+                chatType === 'support' ? 'How do I request a revision?' : 'Custom patches sizing & backing options',
                 chatType === 'support' ? 'File format questions (.DST, .PES)' : 'Do you offer 4-8 hour rush delivery?'
               ].map((chip, idx) => (
                 <button

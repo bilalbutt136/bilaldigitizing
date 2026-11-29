@@ -157,7 +157,7 @@ export const PortfolioPage = () => {
               letterSpacing: '-0.02em',
               fontFamily: 'var(--font-heading)'
             }}>
-              Real Production Sew-Outs & Vector Art Gallery
+              Real Production Sew-Outs & Patch Gallery
             </h1>
 
             <p style={{
@@ -166,7 +166,7 @@ export const PortfolioPage = () => {
               lineHeight: 1.6,
               margin: 0
             }}>
-              Explore verified commercial embroidery stitch-outs, crisp scalable vector conversions, and physical custom patches created for apparel brands and embroidery shops worldwide.
+              Explore verified commercial embroidery stitch-outs, crisp small-text cap digitizing, and physical custom patches created for apparel brands and embroidery shops worldwide.
             </p>
           </div>
         </div>
@@ -209,9 +209,9 @@ export const PortfolioPage = () => {
                       borderRadius: '9999px',
                       border: 'none',
                       background: isSelected
-                        ? 'linear-gradient(135deg, var(--orange-500) 0%, var(--orange-600) 100%)'
+                        ? 'var(--color-action-bg, var(--color-primary))'
                         : 'transparent',
-                      color: isSelected ? '#ffffff' : 'var(--color-text-primary)',
+                      color: isSelected ? 'var(--color-action-text, #ffffff)' : 'var(--color-text-primary)',
                       fontWeight: isSelected ? 800 : 700,
                       fontSize: '0.875rem',
                       cursor: 'pointer',
@@ -269,10 +269,9 @@ export const PortfolioPage = () => {
               gap: '1.5rem'
             }}>
               {filteredItems.map((item) => {
-                const isVector = item.categoryKey === 'vector';
                 const isPatch = item.categoryKey === 'patches';
-                const _badgeBg = isVector ? 'rgba(6, 182, 212, 0.12)' : isPatch ? 'rgba(168, 85, 247, 0.12)' : 'rgba(249, 115, 22, 0.12)';
-                const _badgeColor = isVector ? '#0891b2' : isPatch ? '#9333ea' : '#ea580c';
+                const _badgeBg = 'var(--color-primary-light)';
+                const _badgeColor = 'var(--color-primary)';
 
                 return (
                   <div
