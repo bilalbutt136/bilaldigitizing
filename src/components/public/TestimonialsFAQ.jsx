@@ -31,7 +31,9 @@ export const TestimonialsFAQ = () => {
     if (activeTab === 'all') return !String(t.service || '').toLowerCase().includes('patch');
     return matchCategory(t.service, activeTab);
   });
-  const displayTestimonials = filteredTestimonials.length > 0 ? filteredTestimonials : activeTestimonials;
+  const displayTestimonials = filteredTestimonials.length > 0
+    ? filteredTestimonials
+    : activeTestimonials.filter(t => !String(t.service || '').toLowerCase().includes('patch'));
 
   return (
     <section id="testimonials" style={{ padding: '5.5rem 0', background: 'transparent', position: 'relative' }}>

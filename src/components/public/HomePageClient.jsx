@@ -20,7 +20,7 @@ export default function HomePageClient({ initialAppMode = false, initialAppTab =
     currentView, setCurrentView, activeHomeServiceTab, setActiveHomeServiceTab, mobileMode,
     isAuthInitialized, isAuthenticated, authUser, siteSettings, theme
   } = useAppState();
-  const activeTab = normalizeCategory(activeHomeServiceTab || 'all');
+  const _activeTab = normalizeCategory(activeHomeServiceTab || 'all');
   // Render mobile app if explicitly launched via ?app=true, PWA standalone, or mobileMode === 'app'. Standard mobile web visitors see website first.
   const shouldRenderApp = Boolean(initialAppMode || mobileMode === 'app');
 
@@ -84,15 +84,11 @@ export default function HomePageClient({ initialAppMode = false, initialAppTab =
       )}
       <HeroSection />
       <ServicesSection />
-      {activeTab === 'all' && (
-        <>
-          <TrustStatsBar />
-          <WhyChooseUs />
-          <TestimonialsFAQ />
-          <SeoGuideSection {...HOME_SEO_CONTENT} sectionId="home-seo-guide" />
-          <FinalCTA />
-        </>
-      )}
+      <TrustStatsBar />
+      <WhyChooseUs />
+      <TestimonialsFAQ />
+      <SeoGuideSection {...HOME_SEO_CONTENT} sectionId="home-seo-guide" />
+      <FinalCTA />
     </div>
   );
 }

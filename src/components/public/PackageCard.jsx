@@ -98,6 +98,14 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
   return (
     <div
       onClick={() => onSelect && onSelect(cat)}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.boxShadow = isPopular ? `0 16px 36px ${tierTheme.glow}` : 'var(--shadow-lg)';
+        e.currentTarget.style.transform = 'translateY(-6px)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.boxShadow = isPopular ? `0 12px 30px ${tierTheme.glow}` : 'var(--shadow-sm)';
+        e.currentTarget.style.transform = isPopular ? 'translateY(-4px)' : 'none';
+      }}
       style={{
         background: 'var(--color-surface, #ffffff)',
         border: isPopular ? `2px solid ${tierTheme.color}` : '1.5px solid var(--color-border)',
@@ -189,7 +197,7 @@ export const PackageCard = ({ cat = {}, idx = 0, onSelect, forceCategory = '' })
         <div style={{
           marginBottom: '1.15rem',
           padding: '0.85rem 1rem',
-          background: 'var(--color-subtle, var(--bg-subtle))',
+          background: 'var(--color-surface-elevated, var(--bg-surface))',
           borderRadius: '12px',
           border: '1px solid var(--color-border)',
           display: 'flex',

@@ -110,16 +110,16 @@
   min-height: 58px !important; padding: .9rem 1.3rem !important;
   display: inline-flex !important; align-items: center; justify-content: center; gap: .8rem;
   color: #fff !important; font-size: .99rem !important; font-weight: 850 !important;
-  line-height: 1.25; text-align: center; border: 1px solid rgba(205,222,255,.18) !important;
+  line-height: 1.25; text-align: center; border: 1px solid rgba(255,255,255,.18) !important;
   border-radius: 16px !important;
   background: var(--color-action-bg, linear-gradient(116deg,#2563eb,#4338ca)) !important;
-  box-shadow: 0 12px 27px rgba(39,74,208,.26), 0 0 0 3px rgba(94,96,252,.05), inset 0 1px 0 rgba(255,255,255,.2) !important;
+  box-shadow: 0 12px 27px var(--color-primary-glow, rgba(39,74,208,.26)), 0 0 0 3px rgba(255,255,255,.05), inset 0 1px 0 rgba(255,255,255,.2) !important;
   transition: transform .2s, box-shadow .2s, filter .2s !important;
   cursor: pointer;
 }
 .vip-hero .vip-hero-primary:hover {
   transform: translateY(-2px); filter: brightness(1.06);
-  box-shadow: 0 17px 34px rgba(39,74,208,.33), 0 0 0 4px rgba(94,96,252,.09) !important;
+  box-shadow: 0 17px 34px var(--color-primary-glow, rgba(39,74,208,.33)), 0 0 0 4px rgba(255,255,255,.09) !important;
 }
 .vip-hero .vip-hero-primary-icon {
   display: flex; align-items: center; justify-content: center;
@@ -128,18 +128,18 @@
 }
 .vip-hero .vip-hero-secondary {
   min-height: 58px !important; padding: .91rem 1.38rem !important;
-  border: 1.5px solid rgba(74,102,195,.22) !important;
+  border: 1.5px solid var(--color-border, rgba(74,102,195,.22)) !important;
   border-radius: 16px !important; color: var(--color-primary) !important;
   background: var(--color-surface) !important; font-weight: 820 !important;
-  box-shadow: 0 7px 20px rgba(41,64,122,.07) !important;
+  box-shadow: var(--shadow-sm, 0 7px 20px rgba(41,64,122,.07)) !important;
   transition: transform .2s, box-shadow .2s, border-color .2s !important;
 }
 .vip-hero .vip-hero-secondary:hover {
-  transform: translateY(-2px); border-color: rgba(40,75,223,.48) !important;
-  box-shadow: 0 10px 24px rgba(41,64,122,.13) !important;
+  transform: translateY(-2px); border-color: var(--color-border-hover, rgba(40,75,223,.48)) !important;
+  box-shadow: var(--shadow-md, 0 10px 24px rgba(41,64,122,.13)) !important;
 }
 .vip-hero button:focus-visible, .vip-hero a:focus-visible {
-  outline: 3px solid #567bff !important; outline-offset: 3px;
+  outline: 3px solid var(--color-border-focus, #567bff) !important; outline-offset: 3px;
 }
 .vip-hero .hero-trust-badges-row { gap: .5rem 1rem !important; align-items: center; }
 .vip-hero .vip-hero-stat {
@@ -183,7 +183,7 @@
 [data-theme="dark"] .vip-hero .hero-features-box, body.dark-mode .vip-hero .hero-features-box {
   background: var(--color-surface) !important; border-color: var(--color-border) !important;
 }
-[data-theme="dark"] .vip-hero .vip-hero-feature, body.dark-mode .vip-hero .vip-hero-feature { border-color: rgba(142,168,233,.16); }
+[data-theme="dark"] .vip-hero .vip-hero-feature, body.dark-mode .vip-hero .vip-hero-feature { border-color: var(--color-border, rgba(142,168,233,.16)); }
 [data-theme="dark"] .vip-hero .vip-hero-feature-icon, body.dark-mode .vip-hero .vip-hero-feature-icon { background: var(--color-primary-light); color: var(--color-primary); }
 [data-theme="dark"] .vip-hero .vip-hero-feature:nth-child(2) .vip-hero-feature-icon { background: var(--color-accent-light); color: var(--color-secondary); }
 [data-theme="dark"] .vip-hero .vip-hero-feature:nth-child(3) .vip-hero-feature-icon { background: var(--color-primary-light); color: var(--color-accent); }
@@ -624,10 +624,10 @@
    Preserve the complete image instead of cropping original files. */
 .vip-hero .hero-showcase-card {
   background: #ffffff !important;
-  border: 1px solid rgba(107, 129, 181, .16) !important;
+  border: 1px solid var(--color-border, rgba(107, 129, 181, .16)) !important;
   border-radius: 20px !important;
   padding: clamp(.57rem, .77vw, .82rem) !important;
-  box-shadow: 0 15px 40px rgba(25, 49, 103, .13) !important;
+  box-shadow: var(--shadow-xl, 0 15px 40px rgba(25, 49, 103, .13)) !important;
 }
 .vip-hero .hero-showcase-image-box {
   background: #ffffff !important;
@@ -650,7 +650,7 @@
 [data-theme="dark"] .vip-hero .hero-showcase-card,
 body.dark-mode .vip-hero .hero-showcase-card {
   background: var(--color-surface) !important;
-  border-color: rgba(144, 166, 226, .18) !important;
+  border-color: var(--color-border, rgba(144, 166, 226, .18)) !important;
   box-shadow: 0 15px 40px rgba(0, 0, 0, .28) !important;
 }
 /* Light neutral paper lets artwork colors remain accurate in both themes. */
