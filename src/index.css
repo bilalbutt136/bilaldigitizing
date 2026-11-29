@@ -162,14 +162,14 @@
    HIGH-END GRADIENT TYPOGRAPHY & STYLISH TOKENS
    ========================================================================== */
 .text-gradient-orange {
-  background: linear-gradient(110deg, #1d4ed8 5%, #4f46e5 56%, #7c3aed 100%) !important;
+  background: var(--brand-title-fill, linear-gradient(110deg, #1d4ed8 5%, #4f46e5 56%, #7c3aed 100%)) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   display: inline-block;
 }
 
 .text-gradient-indigo {
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #2563eb 100%) !important;
+  background: var(--brand-title-fill, linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #2563eb 100%)) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   display: inline-block;
@@ -198,18 +198,18 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  background: linear-gradient(135deg, rgba(255, 107, 0, 0.09) 0%, rgba(249, 115, 22, 0.15) 100%);
-  border: 1px solid rgba(234, 88, 12, 0.30);
-  color: #c2410c;
-  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.12);
+  background: var(--color-primary-light, #f2efea);
+  border: 1px solid var(--color-border, #e2d9cd);
+  color: var(--color-primary, #734b12);
+  box-shadow: var(--shadow-sm);
   backdrop-filter: blur(8px);
 }
 
 [data-theme="dark"] .badge-pill-glow, body.dark-mode .badge-pill-glow {
-  background: rgba(249, 115, 22, 0.16) !important;
-  border-color: rgba(249, 115, 22, 0.40) !important;
-  color: #fb923c !important;
-  box-shadow: 0 0 14px rgba(249, 115, 22, 0.22) !important;
+  background: var(--color-primary-light) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-primary) !important;
+  box-shadow: var(--shadow-sm) !important;
 }
 
 /* Glassmorphism System */

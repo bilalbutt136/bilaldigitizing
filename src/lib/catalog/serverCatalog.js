@@ -117,7 +117,7 @@ async function loadPublicCatalogRows() {
 
 export const fetchPublicCatalogServer = unstable_cache(
   loadPublicCatalogRows,
-  ['bdigitizing-public-catalog-v5'],
+  ['bdigitizing-public-catalog-v6'],
   {
     revalidate: 300,
     tags: ['catalog', 'homepage', 'portfolio', 'site-branding']

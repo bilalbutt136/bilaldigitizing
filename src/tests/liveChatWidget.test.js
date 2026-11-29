@@ -15,7 +15,7 @@ describe('Live Chat Floating Widget & Realtime Support System', () => {
     assert.match(file, /className="live-chat-launcher"/);
     assert.match(file, /width:\s*56px/);
     assert.match(file, /height:\s*56px/);
-    assert.match(file, /background:\s*linear-gradient\(135deg,\s*#1d4ed8/);
+    assert.match(file, /background:\s*var\(--color-action-bg/);
     assert.doesNotMatch(file, /live-chat-online-dot/);
     assert.match(file, /aria-label="Open support chat"/);
     assert.match(file, /<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/);

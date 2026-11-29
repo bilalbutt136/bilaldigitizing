@@ -594,17 +594,17 @@ export const LiveChatWidget = () => {
           border: 1px solid rgba(255, 255, 255, 0.2);
           border-radius: 50%;
           padding: 0;
-          background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+          background: var(--color-action-bg, linear-gradient(135deg, #734B12 0%, #151A22 100%));
           color: #ffffff;
           cursor: pointer;
-          box-shadow: 0 10px 24px -2px rgba(29, 78, 216, 0.38), 0 3px 8px -1px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          box-shadow: 0 10px 24px -2px var(--color-primary-glow), 0 3px 8px -1px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
           transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
           -webkit-tap-highlight-color: transparent;
         }
         .live-chat-launcher:hover {
-          background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+          background: var(--color-action-bg, linear-gradient(135deg, #151A22 0%, #734B12 100%));
           transform: translateY(-2px) scale(1.03);
-          box-shadow: 0 14px 28px -2px rgba(29, 78, 216, 0.48), 0 4px 10px -1px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+          box-shadow: 0 14px 28px -2px var(--color-primary-glow), 0 4px 10px -1px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
         .live-chat-launcher:active { transform: scale(.96); }
         .live-chat-launcher:focus-visible,
@@ -612,7 +612,7 @@ export const LiveChatWidget = () => {
         .live-chat-guest-chip:focus-visible,
         .live-chat-send:focus-visible,
         .live-chat-whatsapp:focus-visible {
-          outline: 3px solid rgba(37, 99, 235, 0.45);
+          outline: 3px solid var(--color-primary-glow);
           outline-offset: 3px;
         }
         .live-chat-unread-badge {
@@ -661,7 +661,7 @@ export const LiveChatWidget = () => {
           height: 38px;
           border-radius: 13px;
           background: #eff6ff;
-          color: #1d4ed8;
+          color: var(--color-primary);
         }
         .live-chat-guest-avatar::after {
           content: '';
@@ -693,7 +693,7 @@ export const LiveChatWidget = () => {
           border: 0;
           padding: 7px 5px;
           background: transparent;
-          color: #1d4ed8;
+          color: var(--color-primary);
           font-size: 12px;
           font-weight: 650;
           cursor: pointer;
@@ -738,7 +738,7 @@ export const LiveChatWidget = () => {
           max-width: 90%;
           padding: 10px 13px;
           border-radius: 14px 14px 4px 14px;
-          background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+          background: var(--color-action-bg, linear-gradient(135deg, #734B12 0%, #151A22 100%));
           color: #fff;
           font-size: 13px;
           line-height: 1.5;
@@ -788,14 +788,14 @@ export const LiveChatWidget = () => {
           border: 1px solid #dbe4f4;
           border-radius: 999px;
           background: #ffffff;
-          color: #1d4ed8;
+          color: var(--color-primary);
           font-size: 11px;
           font-weight: 600;
           cursor: pointer;
           transition: all .15s ease;
         }
         .live-chat-guest-chip:hover {
-          border-color: #2563eb;
+          border-color: var(--color-primary);
           color: #1e40af;
           background: #eff6ff;
           transform: translateY(-1px);
@@ -824,7 +824,7 @@ export const LiveChatWidget = () => {
         }
         .live-chat-guest-field::placeholder { color: #94a3b8; }
         .live-chat-guest-field:focus {
-          border-color: #2563eb;
+          border-color: var(--color-primary);
           background: #ffffff;
           box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
         }
@@ -854,14 +854,14 @@ export const LiveChatWidget = () => {
           height: 44px;
           border: 0;
           border-radius: 10px;
-          background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+          background: var(--color-action-bg, linear-gradient(135deg, #734B12 0%, #151A22 100%));
           color: #ffffff;
           cursor: pointer;
           transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease;
           box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
         }
         .live-chat-send:hover:not(:disabled) {
-          background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+          background: var(--color-action-bg, linear-gradient(135deg, #151A22 0%, #734B12 100%));
           transform: translateY(-1px);
           box-shadow: 0 6px 16px rgba(29, 78, 216, 0.32);
         }
@@ -950,7 +950,7 @@ export const LiveChatWidget = () => {
                       width: '36px',
                       height: '36px',
                       borderRadius: '10px',
-                      background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
+                      background: 'var(--color-action-bg, linear-gradient(135deg, #734B12 0%, #151A22 100%))',
                       color: '#ffffff',
                       display: 'flex',
                       alignItems: 'center',
@@ -1005,7 +1005,7 @@ export const LiveChatWidget = () => {
                       width: '44px',
                       height: '44px',
                       borderRadius: '14px',
-                      background: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)',
+                      background: 'var(--color-primary-light)',
                       color: '#2563eb',
                       display: 'flex',
                       alignItems: 'center',
@@ -1014,7 +1014,7 @@ export const LiveChatWidget = () => {
                       boxShadow: '0 4px 12px rgba(37, 99, 235, 0.12)',
                       border: '1px solid #fed7aa'
                     }}>
-                      <Headphones size={22} color="#2563eb" />
+                      <Headphones size={22} color="var(--color-primary)" />
                     </div>
 
                     <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.25rem 0' }}>
@@ -1062,7 +1062,7 @@ export const LiveChatWidget = () => {
                         type="button"
                         onClick={() => handleConnectLiveAgent()}
                         style={{
-                          background: isAgentConnected ? '#dcfce7' : 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
+                          background: isAgentConnected ? '#dcfce7' : 'var(--color-action-bg, linear-gradient(135deg, #734B12 0%, #151A22 100%))',
                           color: isAgentConnected ? '#15803d' : '#ffffff',
                           border: isAgentConnected ? '1px solid #86efac' : 'none',
                           borderRadius: '18px',
@@ -1108,11 +1108,11 @@ export const LiveChatWidget = () => {
                         key={msg.id || idx}
                         className="live-chat-received-message"
                         style={{
-                          borderLeft: '3px solid #2563eb',
+                          borderLeft: '3px solid var(--color-primary)',
                           background: '#ffffff'
                         }}
                       >
-                        <strong style={{ color: '#1d4ed8', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <strong style={{ color: 'var(--color-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e' }} />
                           BDigitizing Support [Agent]
                         </strong>
@@ -1138,7 +1138,7 @@ export const LiveChatWidget = () => {
                             onClick={() => handleConnectLiveAgent(msg.text)}
                             style={{
                               background: '#eff6ff',
-                              color: '#1d4ed8',
+                              color: 'var(--color-primary)',
                               border: '1px solid #bfdbfe',
                               borderRadius: '14px',
                               padding: '0.35rem 0.75rem',
@@ -1242,7 +1242,7 @@ export const LiveChatWidget = () => {
                         borderRadius: '50%',
                         border: 'none',
                         background: guestMessage.trim()
-                          ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)'
+                          ? 'var(--color-action-bg, linear-gradient(135deg, #734B12 0%, #151A22 100%))'
                           : '#cbd5e1',
                         color: '#ffffff',
                         display: 'flex',
