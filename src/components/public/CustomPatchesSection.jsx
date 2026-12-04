@@ -288,8 +288,29 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
           </h1>
 
           <p style={{ color: 'var(--hero-text-secondary, var(--color-text-secondary))', fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-            {dbSettings.patch_hero_sub || 'Turn your brand logos, insignia, and artwork into high-durability physical patches. Hand-crafted precision with factory-direct pricing starting from '}
-            {dbSettings.patch_hero_price && <strong style={{ color: 'var(--color-primary, var(--orange-500))' }}>{dbSettings.patch_hero_price}</strong>}
+            {(() => {
+              const heroSub = String(dbSettings.patch_hero_sub || '').trim();
+              const heroPrice = String(dbSettings.patch_hero_price || '').trim();
+              const priceNode = heroPrice
+                ? <strong style={{ color: 'var(--color-primary, var(--orange-500))' }}>{heroPrice}</strong>
+                : null;
+
+              if (heroSub) {
+                if (priceNode) return <>{heroSub}{' '}{priceNode}</>;
+                if (/starting\s+from$/i.test(heroSub)) return `${heroSub} $1.45/piece (50-piece minimum).`;
+                return heroSub;
+              }
+
+              if (priceNode) {
+                return (
+                  <>
+                    Turn your brand logos, insignia, and artwork into high-durability physical patches. Hand-crafted precision with factory-direct pricing starting from {priceNode}
+                  </>
+                );
+              }
+
+              return 'Turn your brand logos, insignia, and artwork into high-durability physical patches. Hand-crafted precision with factory-direct pricing starting from $1.45/piece (50-piece minimum).';
+            })()}
           </p>
 
           {/* Quick Value Badges */}

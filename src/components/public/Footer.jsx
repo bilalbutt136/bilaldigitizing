@@ -516,14 +516,15 @@ export const Footer = () => {
 
             {/* Admin/Portal Links */}
             {(!safeIsAuthenticated || safeAuthUser?.role !== 'admin') && (
-              <button
-                onClick={() => setCurrentView('customer')}
+              <Link
+                href="/client-portal"
+                prefetch={false}
                 style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', fontSize: '0.85rem', padding: 0, textDecoration: 'underline', transition: 'color 0.2s' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = '#E6C47A'}
                 onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}
               >
                 My Account
-              </button>
+              </Link>
             )}
             {safeIsAuthenticated && safeAuthUser?.role === 'admin' && (
               <button
