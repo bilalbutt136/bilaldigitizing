@@ -22,6 +22,6 @@ test('direct order form and service routing remain unchanged', () => {
   const page = readFileSync('app/order/page.jsx', 'utf8');
   assert.match(page, /export default async function OrderPage/);
   assert.match(page, /params\?\.service \|\| params\?\.type \|\| null/);
-  assert.match(page, /<StreamlinedOrderFlow initialService=\{service\} \/>/);
+  assert.match(page, /<StreamlinedOrderFlow[^>]*initialService=\{service\}[^>]*initialTier=\{tier\}[^>]*initialPackage=\{packageId\}/);
   assert.match(page, /Choose a service and package/);
 });

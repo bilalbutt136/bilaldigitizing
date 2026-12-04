@@ -3,7 +3,9 @@
 import React, { useState } from 'react';
 import { Layers, PenTool as _PenTool, Tag, ArrowRight, CheckCircle, Sparkles, Clock, ShieldCheck, Zap } from 'lucide-react';
 import { useAppState } from '../../src/context/StateContext';
-import { getAvailableTiers } from '../../src/utils/livePricing';
+import { getAvailableTiers, buildPackageOrderUrl, isDescendingPatchSchedule } from '../../src/utils/livePricing';
+import { getPackageSizeInfo } from '../../src/utils/packageSizeUtils';
+import { useNavigate } from '../../src/utils/navigation';
 
 const DEFAULT_ALL_PACKAGES = {
   embroidery: [
@@ -73,60 +75,69 @@ const DEFAULT_ALL_PACKAGES = {
     {
       display_order: 1,
       service_type: 'patches',
-      badge_text: 'SAMPLE RUN',
+      badge_text: 'STARTER RUN',
       is_popular: false,
-      title: 'Sample Batch (50–100 Pcs)',
-      subtitle: 'Low-minimum run perfect for small brands, clubs, prototypes, and event samples.',
+      title: 'Starter Batch (50–99 Pcs)',
+      subtitle: 'Standard embroidered, woven or 3D PVC patches up to 3.5" × 3.5" with free digital proof.',
+      sizeLimit: 'Up to 3.5" × 3.5"',
+      sizeLabel: 'Starter (Up to 3.5")',
+      maxSizeInches: 3.5,
       price: 3.50,
-      original_price: 5.00,
+      original_price: 4.00,
       price_unit: '/ PIECE',
-      turnaround_time: '3–5 Days',
-      button_text: 'Order Sample Run',
+      turnaround_time: '10–14 Business Days',
+      button_text: 'Order Starter Batch ($3.50)',
       features: [
-        '50 Pieces Minimum Order',
+        '50–99 Pieces · Up to 3.5" × 3.5"',
         '12-Hour Free Digital Production Proof',
         'Velcro Hook & Loop or Iron-On Backings',
         'Custom Embroidered, Woven or 3D PVC',
-        '100% Quality Inspected Before Shipping'
+        'Oversized 5"+ patches priced with size surcharge'
       ]
     },
     {
       display_order: 2,
       service_type: 'patches',
-      badge_text: 'POPULAR',
+      badge_text: 'MOST POPULAR',
       is_popular: true,
-      title: 'Production Batch (100–500 Pcs)',
-      subtitle: 'Standard volume for company uniforms, tactical gear, martial arts, and apparel brands.',
-      price: 4.50,
-      original_price: 6.00,
+      title: 'Standard Batch (100–249 Pcs)',
+      subtitle: 'Volume savings for uniforms, hats, clubs & apparel brands up to 4" × 4".',
+      sizeLimit: 'Up to 4" × 4"',
+      sizeLabel: 'Standard (Up to 4")',
+      maxSizeInches: 4.0,
+      price: 2.40,
+      original_price: 3.00,
       price_unit: '/ PIECE',
-      turnaround_time: '4–7 Days',
-      button_text: 'Order Production Run',
+      turnaround_time: '10–14 Business Days',
+      button_text: 'Order Standard Batch ($2.40)',
       features: [
+        '100–249 Pieces · Up to 4" × 4"',
         'Merrowed Border or Laser-Cut Edge',
         'Up to 9 Thread Colors Included Free',
-        'Free Military-Grade Backing Choice',
-        'Free Doorstep Worldwide Express Shipping',
-        'Free Digital Proof with Unlimited Edits'
+        'Free Digital Proof with Unlimited Edits',
+        'Free Worldwide Express Air Shipping'
       ]
     },
     {
       display_order: 3,
       service_type: 'patches',
-      badge_text: 'WHOLESALE',
+      badge_text: 'WHOLESALE BULK',
       is_popular: false,
-      title: 'Wholesale Bulk Batch (500+ Pcs)',
-      subtitle: 'Factory-direct wholesale pricing with volume discounts and priority factory line.',
-      price: 5.50,
-      original_price: 7.50,
+      title: 'Wholesale Bulk (250+ Pcs)',
+      subtitle: 'Lowest factory-direct wholesale per-unit rate for 250+ patches up to 4" × 4".',
+      sizeLimit: 'Up to 4" × 4"',
+      sizeLabel: 'Wholesale (Up to 4")',
+      maxSizeInches: 4.0,
+      price: 1.45,
+      original_price: 2.00,
       price_unit: '/ PIECE',
-      turnaround_time: '7–10 Days',
-      button_text: 'Order Wholesale Bulk',
+      turnaround_time: '10–14 Business Days',
+      button_text: 'Order Wholesale Bulk ($1.45)',
       features: [
-        'Factory Direct Wholesale Rate ($5.50/pc)',
+        '250+ Pieces · Up to 4" × 4"',
+        'Factory Direct Wholesale Rate ($1.45/pc)',
         'Priority Dedicated Manufacturing Line',
         'Custom Retail Backer Cards Available',
-        'Express Air Doorstep Global Delivery',
         'Dedicated Production QA Manager'
       ]
     }
@@ -183,20 +194,17 @@ const getPackageTierTheme = (packageNumber, serviceType = 'embroidery') => {
 };
 
 export default function PricingPage() {
-  const { openOrderWizard, dynamicPricingTiers = [] } = useAppState();
+  const { dynamicPricingTiers = [] } = useAppState();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'embroidery' | 'vector_art' | 'patches'
 
-  const handleOrder = (serviceType, title, price, packageId) => {
-    if (openOrderWizard) {
-      openOrderWizard({
-        package_id: packageId || null,
-        tierKey: 'standard',
-        type: serviceType,
-        category: serviceType,
-        title,
-        rate: typeof price === 'number' ? `$${price.toFixed(2)}` : (String(price).startsWith('$') ? String(price) : `$${price}`)
-      });
-    }
+  const handleOrder = (serviceType, title, price, packageId, tierKey = 'standard') => {
+    navigate(buildPackageOrderUrl({
+      service: serviceType,
+      tier: tierKey || 'standard',
+      packageId: packageId || null,
+      source: 'pricing_page'
+    }));
   };
 
   const getCategoryCount = (categoryKey) => {
@@ -210,17 +218,20 @@ export default function PricingPage() {
       const embTiers = getAvailableTiers(dynamicPricingTiers, 'embroidery');
       const patchTiers = getAvailableTiers(dynamicPricingTiers, 'patches');
       const coreDefs = [
-        ...embTiers.map((db, idx) => ({ cat: 'embroidery', pkgNum: idx + 1, def: DEFAULT_ALL_PACKAGES.embroidery[idx] || DEFAULT_ALL_PACKAGES.embroidery[0], db })),
-        ...patchTiers.slice(0, 1).map((db, idx) => ({ cat: 'patches', pkgNum: idx + 1, def: DEFAULT_ALL_PACKAGES.patches[0], db }))
+        ...embTiers.map((db, idx) => ({ cat: 'embroidery', pkgNum: idx + 1, tierKey: idx === 0 ? 'basic' : idx === 1 ? 'standard' : 'premium', def: DEFAULT_ALL_PACKAGES.embroidery[idx] || DEFAULT_ALL_PACKAGES.embroidery[0], db })),
+        ...patchTiers.slice(0, 1).map((db) => ({ cat: 'patches', pkgNum: 1, tierKey: 'basic', def: DEFAULT_ALL_PACKAGES.patches[0], db }))
       ];
 
-      return coreDefs.filter(({ db }) => Boolean(db)).map(({ cat, pkgNum, def, db }) => {
+      return coreDefs.filter(({ db }) => Boolean(db)).map(({ cat, pkgNum, tierKey, def, db }) => {
         const theme = getPackageTierTheme(pkgNum, cat);
         const data = db || def;
+        const sizeInfo = getPackageSizeInfo(data, cat, pkgNum - 1);
         return {
           id: data.id || `core-${cat}`,
+          tierKey,
           serviceType: theme.orderType,
           categoryLabel: theme.serviceLabel,
+          sizeInfo,
           badgeText: data.badge_text || def.badge_text,
           isPopular: data.is_popular !== undefined ? data.is_popular : def.is_popular,
           title: data.title || def.title,
@@ -240,17 +251,24 @@ export default function PricingPage() {
 
     // Specific category selected: render ALL dynamic packages in DB or defaults
     const dbTiers = getAvailableTiers(dynamicPricingTiers, activeTab);
+    const usePatchDefaultsForInvertedDb = activeTab === 'patches' && dbTiers.length > 0 && !isDescendingPatchSchedule(dbTiers);
 
-    const sourcePackages = dbTiers;
+    const sourcePackages = dbTiers.length > 0 ? dbTiers : (DEFAULT_ALL_PACKAGES[activeTab] || []);
 
-    return sourcePackages.map((data, idx) => {
+    return sourcePackages.map((raw, idx) => {
       const pkgNum = idx + 1;
+      const tierKey = idx === 0 ? 'basic' : idx === 1 ? 'standard' : 'premium';
       const theme = getPackageTierTheme(pkgNum, activeTab);
+      const def = (DEFAULT_ALL_PACKAGES[activeTab] || [])[Math.min(idx, (DEFAULT_ALL_PACKAGES[activeTab] || []).length - 1)];
+      const data = usePatchDefaultsForInvertedDb && def ? { ...def, id: raw.id || def.id } : raw;
+      const sizeInfo = getPackageSizeInfo(data, activeTab, idx);
 
       return {
-        id: data.id || `${activeTab}-tier-${pkgNum}`,
+        id: raw.id || `${activeTab}-tier-${pkgNum}`,
+        tierKey,
         serviceType: theme.orderType,
         categoryLabel: `${theme.serviceLabel} · PACKAGE #${pkgNum}`,
+        sizeInfo,
         badgeText: data.badge_text,
         isPopular: Boolean(data.is_popular),
         title: data.title,
@@ -423,6 +441,22 @@ export default function PricingPage() {
                       <h3 style={{ fontSize: '1.125rem', fontFamily: 'var(--font-heading)', fontWeight: 900, margin: '0.1rem 0 0', color: 'var(--color-text-primary)', lineHeight: 1.25, minHeight: '2.8rem', display: 'flex', alignItems: 'center' }}>
                         {pkg.title}
                       </h3>
+                      {pkg.sizeInfo && (
+                        <div style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          background: pkg.theme.bgLight,
+                          color: pkg.theme.color,
+                          padding: '0.2rem 0.6rem',
+                          borderRadius: '7px',
+                          fontSize: '0.73rem',
+                          fontWeight: 800,
+                          marginTop: '0.35rem'
+                        }}>
+                          <span>Max Size: {pkg.sizeInfo.limit}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -478,7 +512,7 @@ export default function PricingPage() {
                 {/* Bottom Order CTA */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                   <button 
-                    onClick={() => handleOrder(pkg.serviceType, pkg.title, pkg.price, pkg.id)}
+                    onClick={() => handleOrder(pkg.serviceType, pkg.title, pkg.price, pkg.id, pkg.tierKey)}
                     style={{ 
                       width: '100%', 
                       justifyContent: 'center', 

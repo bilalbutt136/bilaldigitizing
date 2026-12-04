@@ -24,8 +24,12 @@ export default async function OrderPage({ searchParams }) {
   const params = await searchParams;
   const rawService = params?.service || params?.type || null;
   const service = rawService
-    ? (rawService.includes('patch') ? 'patch' : 'embroidery')
+    ? (String(rawService).toLowerCase().includes('patch') ? 'patch' : 'embroidery')
     : null;
+  const rawTier = params?.tier || params?.tierKey || null;
+  const tier = rawTier ? String(rawTier).toLowerCase().trim() : null;
+  const rawPackage = params?.package || params?.packageId || params?.package_id || null;
+  const packageId = rawPackage ? String(rawPackage).trim() : null;
 
   return (
     <div style={{
@@ -85,7 +89,7 @@ export default async function OrderPage({ searchParams }) {
         </div>
 
         {/* EMBEDDED STREAMLINED ORDER FLOW */}
-        <StreamlinedOrderFlow initialService={service} />
+        <StreamlinedOrderFlow initialService={service} initialTier={tier} initialPackage={packageId} />
 
       </div>
     </div>

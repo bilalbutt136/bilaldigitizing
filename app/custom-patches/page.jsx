@@ -11,19 +11,19 @@ export const revalidate = 300;
 
 export const metadata = {
   title: 'Custom Embroidered, Woven & 3D PVC Patches',
-  description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces. Free 12-hour digital proof, Velcro or iron-on backing, and worldwide air delivery.',
+  description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces starting at $1.45/pc wholesale ($3.50 starter). Free 12-hour digital proof worldwide.',
   alternates: {
     canonical: '/custom-patches'
   },
   openGraph: {
     title: 'Custom Embroidered, Woven & 3D PVC Patches',
-    description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces. Free 12-hour digital proof, Velcro or iron-on backing, and worldwide air delivery.',
+    description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces starting at $1.45/pc wholesale ($3.50 starter). Free 12-hour digital proof worldwide.',
     url: '/custom-patches'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Custom Embroidered, Woven & 3D PVC Patches',
-    description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces. Free 12-hour digital proof, Velcro or iron-on backing, and worldwide air delivery.'
+    description: 'Custom embroidered, woven, PVC rubber, and leather patches from 50 pieces starting at $1.45/pc wholesale ($3.50 starter). Free 12-hour digital proof worldwide.'
   }
 };
 
@@ -42,9 +42,9 @@ export default async function CustomPatchesRoute() {
     serviceType: 'Custom Patch Manufacturing',
     tiers,
     fallbackOffers: [
-      { title: 'Sample Batch (50–100 Pcs)', price: 3.5 },
-      { title: 'Production Batch (100–500 Pcs)', price: 4.5 },
-      { title: 'Wholesale Bulk Batch (500+ Pcs)', price: 5.5 }
+      { title: 'Starter Batch (50–99 Pcs)', price: 3.5 },
+      { title: 'Standard Batch (100–249 Pcs)', price: 2.4 },
+      { title: 'Wholesale Bulk (250+ Pcs)', price: 1.45 }
     ]
   });
   const faqSchema = buildFaqJsonLd(PATCHES_SEO_CONTENT.faqs);

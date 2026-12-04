@@ -98,12 +98,27 @@ export async function handleCreateOrder(context) {
           try { liveSettings = JSON.parse(liveSettings); } catch { liveSettings = {}; }
         }
         const promoPercent = getLiveStudioDiscountPercent(liveSettings, primaryDbRow.type);
+        let activePatchTiers = [];
+        if (primaryDbRow.type === 'patch') {
+          const { data: patchRows, error: patchRowsError } = await supabase
+            .from('pricing_tiers')
+            .select('id,service_type,title,price,is_active,display_order,sort_order')
+            .eq('is_active', true)
+            .ilike('service_type', '%patch%')
+            .order('display_order', { ascending: true });
+          if (!patchRowsError && Array.isArray(patchRows)) {
+            activePatchTiers = patchRows;
+          }
+        }
         const quote = calculatePackageQuote({
           tier: liveTier,
+          tiers: primaryDbRow.type === 'patch' ? activePatchTiers : undefined,
           service: primaryDbRow.type,
           quantity: primaryDbRow.quantity,
           isRush: primaryDbRow.isRush === true,
-          discountPercent: promoPercent
+          discountPercent: promoPercent,
+          patchWidth: primaryDbRow.type === 'patch' ? primaryDbRow.patchWidth : undefined,
+          patchHeight: primaryDbRow.type === 'patch' ? primaryDbRow.patchHeight : undefined
         });
         const matchesMoney = (value, expected) => value !== null && value !== undefined && value !== '' &&
           Number.isFinite(Number(value)) && Math.abs(Number(value) - expected) < 0.005;

@@ -115,6 +115,7 @@ export const OrderWizardModal = () => {
               ? null
               : (orderWizardInitialData?.type || orderWizardInitialData?.category || null)
           }
+          initialTier={orderWizardInitialData?.tierKey || null}
           initialPackage={orderWizardInitialData?.selectedPackage || orderWizardInitialData?.package_id || (orderWizardInitialData?.title ? { title: orderWizardInitialData.title } : null)}
           _isModal={true}
           onCloseModal={handleSafeClose}

@@ -41,7 +41,9 @@ test('admin unrelated settings edits do not overwrite active campaign fields fro
 test('direct order link renders a server page without client-side search-param suspense bailout', () => {
   const order = read('app/order/page.jsx');
   assert.match(order, /export default async function OrderPage\(\{ searchParams \}\)/);
-  assert.match(order, /<StreamlinedOrderFlow initialService=\{service\} \/>/);
+  assert.match(order, /initialService=\{service\}/);
+  assert.match(order, /initialTier=\{tier\}/);
+  assert.match(order, /initialPackage=\{packageId\}/);
   assert.doesNotMatch(order, /useSearchParams|BAILOUT_TO_CLIENT_SIDE_RENDERING/);
 });
 

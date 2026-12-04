@@ -7,19 +7,19 @@ import { PRICING_SEO_CONTENT } from '../../src/lib/seo/seoGuides';
 
 export const metadata = {
   title: 'Embroidery Digitizing & Custom Patch Pricing | From $10',
-  description: 'Transparent flat-rate pricing for commercial embroidery digitizing ($10–$35) and custom manufactured patches (50+ pcs from $3.50/pc) with free minor revisions.',
+  description: 'Transparent flat-rate pricing for commercial embroidery digitizing ($10–$30) and custom manufactured patches (50+ pcs from $1.45–$3.50/pc) with free minor revisions.',
   alternates: {
     canonical: '/pricing'
   },
   openGraph: {
     title: 'Embroidery Digitizing & Custom Patch Pricing | From $10',
-    description: 'Transparent flat-rate pricing for commercial embroidery digitizing ($10–$35) and custom manufactured patches (50+ pcs from $3.50/pc) with free minor revisions.',
+    description: 'Transparent flat-rate pricing for commercial embroidery digitizing ($10–$30) and custom manufactured patches (50+ pcs from $1.45–$3.50/pc) with free minor revisions.',
     url: '/pricing'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Embroidery Digitizing & Custom Patch Pricing | From $10',
-    description: 'Transparent flat-rate pricing for commercial embroidery digitizing ($10–$35) and custom manufactured patches (50+ pcs from $3.50/pc) with free minor revisions.'
+    description: 'Transparent flat-rate pricing for commercial embroidery digitizing ($10–$30) and custom manufactured patches (50+ pcs from $1.45–$3.50/pc) with free minor revisions.'
   }
 };
 
@@ -40,7 +40,7 @@ export default async function PricingLayout({ children }) {
     fallbackOffers: [
       { title: 'Left Chest & Cap Small Logo', price: 10 },
       { title: 'Mid-Size & 3D Puff Embroidery Digitizing', price: 20 },
-      { title: 'Sample Patch Batch (50–100 Pcs)', price: 3.5 }
+      { title: 'Starter Patch Batch (50–99 Pcs)', price: 3.5 }
     ]
   });
   const faqSchema = buildFaqJsonLd(PRICING_SEO_CONTENT.faqs);

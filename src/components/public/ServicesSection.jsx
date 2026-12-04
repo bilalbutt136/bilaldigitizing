@@ -14,38 +14,29 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { normalizeCategory, matchCategory } from '../../utils/categoryUtils';
-import { getServiceStartingPrice, formatUSD } from '../../utils/livePricing';
+import { getServiceStartingPrice, formatUSD, buildPackageOrderUrl } from '../../utils/livePricing';
 import { PackageCard } from './PackageCard';
+import { useNavigate } from '../../utils/navigation';
 
 export const ServicesSection = () => {
   const {
     activeHomeServiceTab = 'all',
-    openOrderWizard,
-    protectedNavigate,
     dynamicPricingTiers = []
   } = useAppState();
+  const navigate = useNavigate();
 
   const activeTab = normalizeCategory(activeHomeServiceTab || 'all');
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
   const handleLaunchOrder = (serviceType, tierKey = 'standard', pkgData = null) => {
     const sType = serviceType === 'patch' || serviceType === 'patches' ? 'patch' : 'embroidery';
-
-    if (openOrderWizard) {
-      openOrderWizard({
-        type: sType,
-        tierKey,
-        title: pkgData?.title || undefined,
-        rate: pkgData?.price ? `$${Number(pkgData.price).toFixed(2)}` : undefined
-      });
-    } else if (protectedNavigate) {
-      protectedNavigate('customer', true, {
-        type: sType,
-        tierKey,
-        title: pkgData?.title || undefined,
-        rate: pkgData?.price ? `$${Number(pkgData.price).toFixed(2)}` : undefined
-      });
-    }
+    const resolvedTier = pkgData?.tierKey || tierKey || 'standard';
+    navigate(buildPackageOrderUrl({
+      service: sType,
+      tier: resolvedTier,
+      packageId: pkgData?.id || null,
+      source: 'homepage_package'
+    }));
   };
 
   // Dynamic Tiers from DB grouped strictly by Embroidery Digitizing (homepage) & Custom Patches (header Services -> /custom-patches)

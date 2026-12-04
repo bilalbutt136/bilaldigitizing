@@ -2,7 +2,16 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useAppState } from '../../context/StateContext';
-import { getAvailableTiers, getServiceStartingPrice, calculatePackageQuote, formatUSD } from '../../utils/livePricing';
+import {
+  getAvailableTiers,
+  getServiceStartingPrice,
+  calculatePackageQuote,
+  formatUSD,
+  PATCH_VOLUME_TIERS,
+  getPatchVolumeBracket,
+  validateAndPricePatchSize,
+  isDescendingPatchSchedule
+} from '../../utils/livePricing';
 import { getLiveStudioDiscountPercent } from '../../utils/mobileOffer.js';
 import { useLivePromotion } from '../../hooks/useLivePromotion';
 import { requiredEmbroideryRank, eligibleEmbroideryTiers, chooseEmbroideryTier } from '../../utils/embroiderySizeEligibility';
@@ -29,6 +38,7 @@ import { uploadFileToCloudinaryFull } from '../../services/supabaseService';
 
 export const StreamlinedOrderFlow = ({
   initialService = null,
+  initialTier = null,
   initialPackage = null,
   _initialPackage = null,
   onOrderComplete = null,
@@ -76,6 +86,38 @@ export const StreamlinedOrderFlow = ({
   }, [_isModal, initialService]);
 
   const incomingPackage = initialPackage || _initialPackage;
+
+  const resolveTierIndexFromHint = (hint) => {
+    const raw = String(hint || '').toLowerCase().trim();
+    if (!raw) return -1;
+    if (['basic', 'starter', 'sample', '1', '0', 'emb-basic', 'patch-basic'].includes(raw)) return 0;
+    if (['standard', 'production', 'medium', '2', 'emb-standard', 'patch-standard'].includes(raw)) return 1;
+    if (['premium', 'wholesale', 'bulk', 'full', '3', 'emb-premium', 'patch-premium'].includes(raw)) return 2;
+    return -1;
+  };
+
+  const inferredInitialService = (() => {
+    const rawSvc = String(initialService || '').toLowerCase().trim();
+    if (rawSvc && rawSvc !== 'all') {
+      return rawSvc.includes('patch') ? 'patch' : 'embroidery';
+    }
+    if (incomingPackage) {
+      const pkgKey = typeof incomingPackage === 'string'
+        ? incomingPackage
+        : (incomingPackage.id || incomingPackage.title || '');
+      const matched = (dynamicPricingTiers || []).find(t =>
+        (t.id && String(t.id) === String(pkgKey)) ||
+        (t.title && t.title.toLowerCase() === String(pkgKey).toLowerCase())
+      );
+      if (matched?.service_type) {
+        return String(matched.service_type).toLowerCase().includes('patch') ? 'patch' : 'embroidery';
+      }
+      if (String(pkgKey).toLowerCase().includes('patch')) return 'patch';
+      if (String(pkgKey).toLowerCase().includes('emb')) return 'embroidery';
+    }
+    return null;
+  })();
+
   const [orderMode, setOrderMode] = useState('regular');
   const [monthlyCount, setMonthlyCount] = useState(10);
   const [monthlyPlans, setMonthlyPlans] = useState([]);
@@ -96,18 +138,15 @@ export const StreamlinedOrderFlow = ({
   }, []);
 
   // Has the customer chosen a service yet?
-  // When starting the order from general entry points, show the 3 services selection screen first!
+  // When starting the order from general entry points, show the service selection screen first.
   const [hasSelectedService, setHasSelectedService] = useState(() => {
-    if (!initialService || initialService === 'all') return false;
-    return true;
+    if (inferredInitialService) return true;
+    if (incomingPackage || initialTier) return true;
+    return false;
   });
 
   // Service switcher: 'embroidery' | 'patch'
-  const [selectedService, setSelectedService] = useState(() => {
-    const norm = String(initialService || '').toLowerCase();
-    if (norm.includes('patch')) return 'patch';
-    return 'embroidery';
-  });
+  const [selectedService, setSelectedService] = useState(() => inferredInitialService || 'embroidery');
 
   // Dynamic Tiers for the selected service (Editable from Admin Dynamic Pricing Editor)
   const getActiveTiers = (serviceKey) => getAvailableTiers(dynamicPricingTiers, serviceKey);
@@ -121,12 +160,36 @@ export const StreamlinedOrderFlow = ({
   ];
   const currentServiceTiers = getActiveTiers(selectedService);
 
+  const matchRequestedTier = (tiersList, tierIdValue, tierHint) => {
+    if (!Array.isArray(tiersList) || tiersList.length === 0) return null;
+    if (tierIdValue) {
+      const exact = tiersList.find(t =>
+        (t.id && String(t.id) === String(tierIdValue)) ||
+        (t.title && t.title.toLowerCase() === String(tierIdValue).toLowerCase())
+      );
+      if (exact) return exact;
+      const idxFromId = resolveTierIndexFromHint(tierIdValue);
+      if (idxFromId >= 0) return tiersList[Math.min(idxFromId, tiersList.length - 1)] || null;
+    }
+    const hintIdx = resolveTierIndexFromHint(tierHint);
+    if (hintIdx >= 0) return tiersList[Math.min(hintIdx, tiersList.length - 1)] || null;
+    return tiersList[0] || null;
+  };
+
   // Selected Package Tier State (Dynamically linked to DB / Admin Tiers)
   const [selectedTierId, setSelectedTierId] = useState(() => {
+    const initialList = getAvailableTiers(dynamicPricingTiers, inferredInitialService || 'embroidery');
     if (incomingPackage) {
-      if (typeof incomingPackage === 'string') return incomingPackage;
-      if (incomingPackage.id) return String(incomingPackage.id);
-      if (incomingPackage.title) return String(incomingPackage.title);
+      const rawKey = typeof incomingPackage === 'string'
+        ? incomingPackage
+        : (incomingPackage.id || incomingPackage.title || '');
+      const matched = matchRequestedTier(initialList, rawKey, initialTier);
+      if (matched?.id) return String(matched.id);
+      if (rawKey) return String(rawKey);
+    }
+    if (initialTier) {
+      const matched = matchRequestedTier(initialList, null, initialTier);
+      if (matched?.id) return String(matched.id);
     }
     return '';
   });
@@ -140,10 +203,7 @@ export const StreamlinedOrderFlow = ({
   // Never downgrade a manually chosen premium tier when the size becomes smaller.
   const minEmbroideryRank = requiredEmbroideryRank(sizeOption, customWidth, customHeight);
   const eligibleEmbroidery = eligibleEmbroideryTiers(currentServiceTiers, minEmbroideryRank);
-  const requestedTier = currentServiceTiers.find(t =>
-    (t.id && String(t.id) === String(selectedTierId)) ||
-    (t.title && t.title.toLowerCase() === String(selectedTierId).toLowerCase())
-  ) || (selectedTierId ? null : currentServiceTiers[0] || null);
+  const requestedTier = matchRequestedTier(currentServiceTiers, selectedTierId, initialTier);
   const currentTier = selectedService === 'embroidery'
     ? chooseEmbroideryTier(currentServiceTiers, minEmbroideryRank, requestedTier)
     : requestedTier;
@@ -172,6 +232,33 @@ export const StreamlinedOrderFlow = ({
   const [designQuantity, setDesignQuantity] = useState(1);
   const [patchQuantity, setPatchQuantity] = useState(50);
   const [additionalDetails, setAdditionalDetails] = useState('');
+  const initialPatchPresetAppliedRef = useRef(false);
+
+  // When landing directly on a pre-selected Custom Patch tier (e.g., Standard 100–249 or Wholesale 250+),
+  // align initial quantity to that bracket once, and keep selectedTierId synced with patchQuantity afterward.
+  useEffect(() => {
+    if (selectedService !== 'patch' || !currentServiceTiers.length) return;
+    if (!initialPatchPresetAppliedRef.current && (incomingPackage || initialTier)) {
+      initialPatchPresetAppliedRef.current = true;
+      const targetIdx = currentServiceTiers.findIndex(t => currentTier && String(t.id || t.title) === String(currentTier.id || currentTier.title));
+      const hintIdx = targetIdx >= 0 ? targetIdx : resolveTierIndexFromHint(initialTier || (typeof incomingPackage === 'string' ? incomingPackage : incomingPackage?.id));
+      if (hintIdx === 1) {
+        setPatchQuantity(100);
+        return;
+      }
+      if (hintIdx >= 2) {
+        setPatchQuantity(250);
+        return;
+      }
+    }
+    initialPatchPresetAppliedRef.current = true;
+    const bracket = getPatchVolumeBracket(Math.max(50, parseInt(patchQuantity, 10) || 50));
+    const bracketTier = currentServiceTiers[Math.min(bracket.index, currentServiceTiers.length - 1)];
+    const targetTierKey = bracketTier ? String(bracketTier.id || bracketTier.title) : '';
+    if (targetTierKey && selectedTierId !== targetTierKey) {
+      setSelectedTierId(targetTierKey);
+    }
+  }, [selectedService, patchQuantity, currentServiceTiers, currentTier, selectedTierId, incomingPackage, initialTier]);
 
   // Artwork Uploads
   const [uploadedFiles, setUploadedFiles] = useState([]);
@@ -199,19 +286,28 @@ export const StreamlinedOrderFlow = ({
   // Restore pending order draft if returning from auth (e.g. Google Login redirect)
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const hasExplicitIncoming = Boolean(
+      (initialService && initialService !== 'all') ||
+      initialTier ||
+      incomingPackage
+    );
     try {
       const rawDraft = localStorage.getItem('bdigi_pending_order_draft');
       if (rawDraft) {
         const draft = JSON.parse(rawDraft);
-        if (typeof draft.hasSelectedService === 'boolean') setHasSelectedService(draft.hasSelectedService);
-        if (draft.selectedService) setSelectedService(draft.selectedService);
-        if (draft.selectedTierId) setSelectedTierId(draft.selectedTierId);
-        if (draft.orderMode === 'monthly' && ['embroidery','vector'].includes(draft.selectedService)) setOrderMode('monthly');
+        if (!hasExplicitIncoming) {
+          if (typeof draft.hasSelectedService === 'boolean') setHasSelectedService(draft.hasSelectedService);
+          if (draft.selectedService) setSelectedService(draft.selectedService);
+          if (draft.selectedTierId) setSelectedTierId(draft.selectedTierId);
+        }
+        if (draft.orderMode === 'monthly' && ['embroidery','vector'].includes(draft.selectedService) && !hasExplicitIncoming) setOrderMode('monthly');
         if (MONTHLY_DESIGN_LIMITS.includes(Number(draft.monthlyCount))) setMonthlyCount(Number(draft.monthlyCount));
         if (draft.designQuantity) setDesignQuantity(Math.max(1, Number(draft.designQuantity) || 1));
-        if (draft.patchQuantity) setPatchQuantity(Math.max(50, Number(draft.patchQuantity) || 50));
+        if (draft.patchQuantity && (!hasExplicitIncoming || draft.selectedService === selectedService)) {
+          setPatchQuantity(Math.max(50, Number(draft.patchQuantity) || 50));
+        }
         if (draft.turnaround) setTurnaround(draft.turnaround);
-        if (['2', '2.5', '3', '4', '5', 'custom'].includes(String(draft.patchSizeOption))) setPatchSizeOption(String(draft.patchSizeOption));
+        if (['2', '2.5', '3', '3.5', '4', '5', 'custom'].includes(String(draft.patchSizeOption))) setPatchSizeOption(String(draft.patchSizeOption));
         if (draft.patchCustomWidth !== undefined) setPatchCustomWidth(String(draft.patchCustomWidth));
         if (draft.patchCustomHeight !== undefined) setPatchCustomHeight(String(draft.patchCustomHeight));
         if (draft.vectorTurnaround) setVectorTurnaround(draft.vectorTurnaround);
@@ -230,7 +326,7 @@ export const StreamlinedOrderFlow = ({
     } catch (e) {
       console.warn('Failed to restore draft:', e);
     }
-  }, []);
+  }, [initialService, initialTier, incomingPackage, selectedService]);
 
   // Save draft helper
   const saveDraft = () => {
@@ -265,16 +361,36 @@ export const StreamlinedOrderFlow = ({
     }
   };
 
+  // Helper Labels & Dimensions for Patch Quote / Summary
+  const getPatchDimensions = () => {
+    const width = Number(patchSizeOption === 'custom' ? patchCustomWidth : patchSizeOption);
+    const height = Number(patchSizeOption === 'custom' ? patchCustomHeight : patchSizeOption);
+    return { width, height };
+  };
+  const patchDimValues = selectedService === 'patch' ? getPatchDimensions() : {};
+  const patchSizePricing = selectedService === 'patch'
+    ? validateAndPricePatchSize(patchDimValues.width, patchDimValues.height)
+    : null;
+
   // Only live, admin-enabled campaign rates are applied to regular orders.
   const { settings: livePromoSettings, loading: livePromoLoading, error: livePromoError } = useLivePromotion();
   const liveDiscountPercent = getLiveStudioDiscountPercent(livePromoSettings, selectedService);
-  // Active administrator-configured Supabase prices only.
+  // Active administrator-configured Supabase prices only (with descending patch volume + 5"+ size surcharge).
   const calculatePricing = () => {
     const safePatchQty = Math.max(50, parseInt(patchQuantity, 10) || 50);
     const quantity = selectedService === 'patch' ? safePatchQty : Math.max(1, Number(designQuantity) || 1);
     const isRush = selectedService === 'patch' ? false
       : selectedService === 'vector' ? vectorTurnaround === 'rush' : turnaround === 'rush';
-    return calculatePackageQuote({ tier: currentTier, service: selectedService, quantity, isRush, discountPercent: liveDiscountPercent });
+    return calculatePackageQuote({
+      tier: currentTier,
+      tiers: selectedService === 'patch' ? currentServiceTiers : undefined,
+      service: selectedService,
+      quantity,
+      isRush,
+      discountPercent: liveDiscountPercent,
+      patchWidth: selectedService === 'patch' ? patchDimValues.width : undefined,
+      patchHeight: selectedService === 'patch' ? patchDimValues.height : undefined
+    });
   };
   const isMonthlyMode = orderMode === 'monthly' && selectedService !== 'patch';
   const monthlyPlan = isMonthlyMode ? findPublishedMonthlyBundle({ plans: monthlyPlans }, selectedService, monthlyCount) : null;
@@ -283,14 +399,8 @@ export const StreamlinedOrderFlow = ({
     total: monthlyPlan.price, quantity: monthlyPlan.designs,
     tierTitle: monthlyPlan.title, patchPieces: 0
   } : null;
-  const pricing = (isMonthlyMode ? monthlyQuote : calculatePricing()) || { unitPrice: 0, subtotal: 0, rush: 0, total: 0, quantity: 0, patchPieces: 0, tierTitle: '' };
+  const pricing = (isMonthlyMode ? monthlyQuote : calculatePricing()) || { unitPrice: 0, baseUnitPrice: 0, oversizedSurchargePerPiece: 0, isOversized: false, subtotal: 0, rush: 0, total: 0, quantity: 0, patchPieces: 0, tierTitle: '' };
   const hasValidLivePrice = (isMonthlyMode ? Boolean(monthlyQuote) : Boolean(currentTier?.id && pricing.total > 0)) && (isMonthlyMode || (!livePromoLoading && !livePromoError));
-  // Helper Labels for Summary
-  const getPatchDimensions = () => {
-    const width = Number(patchSizeOption === 'custom' ? patchCustomWidth : patchSizeOption);
-    const height = Number(patchSizeOption === 'custom' ? patchCustomHeight : patchSizeOption);
-    return { width, height };
-  };
   const getPatchSizeLabel = () => {
     const { width, height } = getPatchDimensions();
     if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return 'Enter patch size';
@@ -1328,22 +1438,37 @@ export const StreamlinedOrderFlow = ({
               {/* 2. CUSTOM PATCHES OPTIONS */}
               {selectedService === 'patch' && (
                 <div>
-                  {/* Package Tier / Quality Tier (Live from Admin Dynamic Pricing Tiers) */}
+                  {/* Package Tier / Quality Tier (Descending Bulk Volume Pricing) */}
                   <div className="bdigi-form-row">
-                    <label className="bdigi-label">Patch Tier</label>
+                    <label htmlFor="bdigi-patch-tier" className="bdigi-label">Patch Tier</label>
                     <div className="bdigi-select-wrapper">
                       <select
+                        id="bdigi-patch-tier"
                         value={currentTier?.id || currentTier?.title || ''}
-                        onChange={(e) => setSelectedTierId(e.target.value)}
+                        onChange={(e) => {
+                          const targetId = e.target.value;
+                          const pickedIdx = currentServiceTiers.findIndex(t => String(t.id || t.title) === targetId);
+                          setSelectedTierId(targetId);
+                          if (pickedIdx === 0 && (Number(patchQuantity) < 50 || Number(patchQuantity) >= 100)) setPatchQuantity(50);
+                          else if (pickedIdx === 1 && (Number(patchQuantity) < 100 || Number(patchQuantity) >= 250)) setPatchQuantity(100);
+                          else if (pickedIdx >= 2 && Number(patchQuantity) < 250) setPatchQuantity(250);
+                        }}
                         className="bdigi-select"
                       >
                         {!currentTier && <option value="">Select a valid package</option>}
-                        {currentServiceTiers.map(tier => {
+                        {currentServiceTiers.map((tier, idx) => {
                           const val = String(tier.id || tier.title);
-                          const displayPrice = Number(tier.price).toFixed(2);
+                          const isDescendingDb = isDescendingPatchSchedule(currentServiceTiers);
+                          const displayPrice = (isDescendingDb
+                            ? Number(tier.price)
+                            : PATCH_VOLUME_TIERS[Math.min(idx, PATCH_VOLUME_TIERS.length - 1)].defaultUnitPrice
+                          ).toFixed(2);
+                          const label = isDescendingDb
+                            ? tier.title
+                            : (PATCH_VOLUME_TIERS[Math.min(idx, PATCH_VOLUME_TIERS.length - 1)]?.label || tier.title);
                           return (
                             <option key={val} value={val}>
-                              {tier.title} — ${displayPrice} / piece
+                              {label} — ${displayPrice} / piece
                             </option>
                           );
                         })}
@@ -1400,12 +1525,13 @@ export const StreamlinedOrderFlow = ({
                     <div>
                       <div className="bdigi-select-wrapper">
                         <select id="bdigi-patch-size" value={patchSizeOption} onChange={(e) => setPatchSizeOption(e.target.value)} className="bdigi-select">
-                          <option value="2">2" × 2"</option>
-                          <option value="2.5">2.5" × 2.5"</option>
-                          <option value="3">3" × 3"</option>
-                          <option value="4">4" × 4"</option>
-                          <option value="5">5" × 5"</option>
-                          <option value="custom">Custom Size</option>
+                          <option value="2">2" × 2" (Standard Base Rate)</option>
+                          <option value="2.5">2.5" × 2.5" (Standard Base Rate)</option>
+                          <option value="3">3" × 3" (Standard Base Rate)</option>
+                          <option value="3.5">3.5" × 3.5" (Standard Base Rate)</option>
+                          <option value="4">4" × 4" (Standard Base Rate)</option>
+                          <option value="5">5" × 5" (Oversized +40%)</option>
+                          <option value="custom">Custom Size (0.5"–24")</option>
                         </select>
                         <span className="bdigi-select-arrow"><ChevronDown size={17}/></span>
                       </div>
@@ -1421,6 +1547,17 @@ export const StreamlinedOrderFlow = ({
                             onChange={(e) => setPatchCustomHeight(e.target.value)}
                             style={{ width: '85px', height: '39px', textAlign: 'center', padding: '0 0.45rem' }} />
                           <span style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem' }}>in</span>
+                        </div>
+                      )}
+                      {patchSizePricing && !patchSizePricing.valid && (
+                        <div className="bdigi-package-notice is-warning" role="alert" style={{ marginTop: '0.4rem' }}>
+                          <AlertCircle size={15} aria-hidden="true" /> Enter valid dimensions between 0.5&Prime; and 24&Prime;.
+                        </div>
+                      )}
+                      {patchSizePricing?.valid && patchSizePricing.isOversized && (
+                        <div className="bdigi-package-notice" role="status" style={{ marginTop: '0.4rem' }}>
+                          <ShieldCheck size={15} aria-hidden="true" />
+                          {pricing.patchSizeBandLabel}: +${pricing.oversizedSurchargePerPiece.toFixed(2)}/pc over ≤4&Prime; base rate
                         </div>
                       )}
                     </div>
@@ -1490,6 +1627,9 @@ export const StreamlinedOrderFlow = ({
                         <span className="bdigi-select-arrow" style={{ right: '7px' }}><ChevronDown size={14}/></span>
                       </div>
                       <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 700 }}>Min 50</span>
+                    </div>
+                    <div style={{ marginTop: '0.4rem', fontSize: '0.73rem', color: 'var(--color-text-secondary)', fontWeight: 700 }}>
+                      Volume breaks (≤4&Prime;): 50–99 = $3.50/pc · 100–249 = $2.40/pc · 250+ = $1.45/pc
                     </div>
                   </div>
                 </div>
@@ -1791,6 +1931,18 @@ export const StreamlinedOrderFlow = ({
 
                 {/* LIVE PRICE COUNT BREAKDOWN */}
                 <div style={{ borderTop: '1px solid var(--color-border, #e2e8f0)', paddingTop: '0.75rem', marginBottom: '1.15rem' }}>
+                  {!isMonthlyMode && selectedService === 'patch' && pricing.isOversized && (
+                    <>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--color-text-secondary, #475569)', marginBottom: '0.25rem' }}>
+                        <span>Base Bulk Rate ({pricing.patchPieces} × ${pricing.baseUnitPrice.toFixed(2)}):</span>
+                        <span>${(pricing.baseUnitPrice * pricing.patchPieces).toFixed(2)}</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#b45309', fontWeight: 700, marginBottom: '0.25rem' }}>
+                        <span>Oversized 5&Prime;+ Surcharge (+${pricing.oversizedSurchargePerPiece.toFixed(2)}/pc):</span>
+                        <span>+${(pricing.oversizedSurchargePerPiece * pricing.patchPieces).toFixed(2)}</span>
+                      </div>
+                    </>
+                  )}
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', color: 'var(--color-text-secondary, #475569)', marginBottom: '0.3rem' }}>
                     <span>
                       {isMonthlyMode ? 'Monthly bundle (one-time):' : selectedService === 'patch'

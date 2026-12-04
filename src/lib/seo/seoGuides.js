@@ -254,9 +254,9 @@ export const PRICING_SEO_CONTENT = {
       linkLabel: 'Explore Embroidery Packages'
     },
     {
-      title: 'Custom Patches ($3.50 – $5.50 / pc)',
+      title: 'Custom Patches ($1.45 – $3.50 / pc)',
       eyebrow: '50-PC MINIMUM · FREE DIGITAL PROOF',
-      description: 'Embroidered, woven, 3D PVC rubber, and leather patches with Velcro, heat-seal iron-on, or sew-on backings and express air shipping.',
+      description: 'Embroidered, woven, 3D PVC rubber, and leather patches up to 4" with descending bulk breaks ($3.50 / $2.40 / $1.45) and oversized 5"+ support.',
       href: '/custom-patches',
       linkLabel: 'Explore Custom Patches'
     }

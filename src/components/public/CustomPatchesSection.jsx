@@ -18,9 +18,12 @@ import {
 import { PackageCard } from './PackageCard';
 import { ServiceProcessTimelineSection } from './ServiceProcessTimelineSection';
 import { matchCategory } from '../../utils/categoryUtils';
+import { buildPackageOrderUrl, isDescendingPatchSchedule } from '../../utils/livePricing';
+import { useNavigate } from '../../utils/navigation';
 
 export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = false }) => {
-  const { openOrderWizard, setIsOrderWizardOpen, patchCards: _patchCards = [], dynamicPricingTiers = [], serviceCmsContent: _serviceCmsContent = {}, portfolioSamples: _portfolioSamples, homePageConfig = {} } = useAppState();
+  const { patchCards: _patchCards = [], dynamicPricingTiers = [], serviceCmsContent: _serviceCmsContent = {}, portfolioSamples: _portfolioSamples, homePageConfig = {} } = useAppState();
+  const navigate = useNavigate();
 
   const dbSettings = homePageConfig?.settings || {};
 
@@ -35,18 +38,23 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
       id: 'patch-basic',
       category: 'patch',
       tierKey: 'basic',
-      title: 'Sample Batch (50–100 Pcs)',
-      subTitle: 'Minimum run perfect for small brands, clubs, prototypes & event samples',
+      title: 'Starter Batch (50–99 Pcs)',
+      subTitle: 'Standard embroidered, woven or 3D PVC patches up to 3.5" × 3.5" with free digital proof',
+      sizeLimit: 'Up to 3.5" × 3.5"',
+      sizeLabel: 'Starter (Up to 3.5")',
+      maxSizeInches: 3.5,
       icon: Zap,
-      discountTag: 'SAMPLE RUN',
+      discountTag: 'STARTER RUN',
       rate: '$3.50',
+      price: 3.50,
+      original_price: 4.00,
       unit: '/ piece',
-      delivery: '3–5 Days',
-      btnText: 'Order Sample Run ($3.50)',
-      badge: 'SAMPLE RUN',
+      delivery: '10–14 Business Days',
+      btnText: 'Order Starter Batch ($3.50)',
+      badge: 'STARTER RUN',
       popular: false,
       features: [
-        '50 Pieces Minimum Order',
+        '50–99 Pieces · Up to 3.5" × 3.5"',
         '12-Hour Free Digital Production Proof',
         'Velcro Hook & Loop or Iron-On Backings',
         'Custom Embroidered, Woven or 3D PVC',
@@ -57,20 +65,25 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
       id: 'patch-standard',
       category: 'patch',
       tierKey: 'standard',
-      title: 'Production Batch (100–500 Pcs)',
-      subTitle: 'Standard volume for company uniforms, tactical gear, martial arts & apparel brands',
+      title: 'Standard Batch (100–249 Pcs)',
+      subTitle: 'Volume savings for uniforms, tactical gear, clubs & apparel brands up to 4" × 4"',
+      sizeLimit: 'Up to 4" × 4"',
+      sizeLabel: 'Standard (Up to 4")',
+      maxSizeInches: 4.0,
       icon: Trophy,
       discountTag: 'MOST POPULAR',
-      rate: '$4.50',
+      rate: '$2.40',
+      price: 2.40,
+      original_price: 3.00,
       unit: '/ piece',
-      delivery: '4–7 Days',
-      btnText: 'Order Production Run ($4.50)',
+      delivery: '10–14 Business Days',
+      btnText: 'Order Standard Batch ($2.40)',
       badge: 'MOST POPULAR',
       popular: true,
       features: [
+        '100–249 Pieces · Up to 4" × 4"',
         'Merrowed Border or Laser-Cut Edge',
         'Up to 9 Thread Colors Included Free',
-        'Free Military-Grade Backing Choice',
         'Free Doorstep Worldwide Express Shipping',
         'Free Digital Proof with Unlimited Edits'
       ]
@@ -79,21 +92,26 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
       id: 'patch-premium',
       category: 'patch',
       tierKey: 'premium',
-      title: 'Wholesale Bulk Batch (500+ Pcs)',
-      subTitle: 'Factory-direct wholesale pricing with volume discounts & priority factory line',
+      title: 'Wholesale Bulk (250+ Pcs)',
+      subTitle: 'Factory-direct wholesale per-unit pricing for 250+ patches up to 4" × 4"',
+      sizeLimit: 'Up to 4" × 4"',
+      sizeLabel: 'Wholesale (Up to 4")',
+      maxSizeInches: 4.0,
       icon: Sparkles,
-      discountTag: 'WHOLESALE',
-      rate: '$5.50',
+      discountTag: 'WHOLESALE BULK',
+      rate: '$1.45',
+      price: 1.45,
+      original_price: 2.00,
       unit: '/ piece',
-      delivery: '7–10 Days',
-      btnText: 'Order Wholesale Bulk ($5.50)',
-      badge: 'WHOLESALE',
+      delivery: '10–14 Business Days',
+      btnText: 'Order Wholesale Bulk ($1.45)',
+      badge: 'WHOLESALE BULK',
       popular: false,
       features: [
-        'Factory Direct Wholesale Rate ($5.50/pc)',
+        '250+ Pieces · Up to 4" × 4"',
+        'Factory Direct Wholesale Rate ($1.45/pc)',
         'Priority Dedicated Manufacturing Line',
         'Custom Retail Backer Cards Available',
-        'Express Air Doorstep Global Delivery',
         'Dedicated Production QA Manager'
       ]
     }
@@ -103,53 +121,54 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
     .filter(t => matchCategory(t.service_type, 'patch'))
     .sort((a, b) => (a.display_order || 0) - (b.display_order || 0));
 
-  const mappedDynamicPatchCards = dbDynamicPatchTiers.map((t, idx) => ({
-    id: t.id || `patch-tier-${idx}`,
-    category: 'patch',
-    service_type: 'patches',
-    tierKey: idx === 0 ? 'basic' : idx === 1 ? 'standard' : 'premium',
-    title: t.title,
-    subTitle: t.subtitle,
-    subtitle: t.subtitle,
-    icon: idx === 0 ? Zap : idx === 1 ? Trophy : Sparkles,
-    discountTag: t.badge_text || (t.is_popular ? 'MOST POPULAR' : ''),
-    rate: typeof t.price === 'number' ? `$${t.price.toFixed(2)}` : (String(t.price).startsWith('$') ? String(t.price) : `$${t.price}`),
-    price: t.price,
-    original_price: t.original_price,
-    unit: t.price_unit || '/ piece',
-    price_unit: t.price_unit || '/ piece',
-    delivery: t.turnaround_time || '4–7 Days',
-    turnaround_time: t.turnaround_time || '4–7 Days',
-    btnText: t.button_text || `Order ${t.title.split(' ')[0]} ($${t.price})`,
-    button_text: t.button_text || `Order ${t.title.split(' ')[0]} ($${t.price})`,
-    badge: t.badge_text || (t.is_popular ? 'MOST POPULAR' : ''),
-    badge_text: t.badge_text || (t.is_popular ? 'MOST POPULAR' : ''),
-    popular: Boolean(t.is_popular),
-    is_popular: Boolean(t.is_popular),
-    features: Array.isArray(t.features) ? t.features : []
-  }));
+  const useDbPatchValues = isDescendingPatchSchedule(dbDynamicPatchTiers);
+  const mappedDynamicPatchCards = dbDynamicPatchTiers.map((t, idx) => {
+    const def = defaultPatchCards[Math.min(idx, defaultPatchCards.length - 1)] || defaultPatchCards[0];
+    const source = useDbPatchValues ? t : def;
+    const priceVal = Number(source.price);
+    return {
+      id: t.id || def.id || `patch-tier-${idx}`,
+      category: 'patch',
+      service_type: 'patches',
+      tierKey: idx === 0 ? 'basic' : idx === 1 ? 'standard' : 'premium',
+      title: source.title,
+      subTitle: source.subtitle || source.subTitle,
+      subtitle: source.subtitle || source.subTitle,
+      sizeLimit: def.sizeLimit,
+      sizeLabel: def.sizeLabel,
+      maxSizeInches: def.maxSizeInches,
+      icon: idx === 0 ? Zap : idx === 1 ? Trophy : Sparkles,
+      discountTag: source.badge_text || source.badge || (source.is_popular || source.popular ? 'MOST POPULAR' : ''),
+      rate: `$${priceVal.toFixed(2)}`,
+      price: priceVal,
+      original_price: source.original_price,
+      unit: source.price_unit || source.unit || '/ piece',
+      price_unit: source.price_unit || source.unit || '/ piece',
+      delivery: source.turnaround_time || source.delivery || '10–14 Business Days',
+      turnaround_time: source.turnaround_time || source.delivery || '10–14 Business Days',
+      btnText: source.button_text || source.btnText || `Order ${source.title.split(' ')[0]} ($${priceVal.toFixed(2)})`,
+      button_text: source.button_text || source.btnText || `Order ${source.title.split(' ')[0]} ($${priceVal.toFixed(2)})`,
+      badge: source.badge_text || source.badge || (source.is_popular || source.popular ? 'MOST POPULAR' : ''),
+      badge_text: source.badge_text || source.badge || (source.is_popular || source.popular ? 'MOST POPULAR' : ''),
+      popular: Boolean(source.is_popular || source.popular),
+      is_popular: Boolean(source.is_popular || source.popular),
+      features: Array.isArray(source.features) ? source.features : []
+    };
+  });
 
   const cardsToRender = mappedDynamicPatchCards.length > 0 ? mappedDynamicPatchCards : defaultPatchCards;
 
 
 
   const handleStartOrder = (tierKey = 'standard', cardObj = null) => {
-    setSelectedTier(tierKey);
-    const targetTitle = cardObj?.title || (tierKey === 'basic' ? 'Micro Woven Patches' : tierKey === 'premium' ? '3D PVC & Leather Patches' : 'Embroidered Patches');
-    const targetRate = cardObj?.rate || (tierKey === 'basic' ? '$3.50' : tierKey === 'premium' ? '$5.50' : '$4.50');
-
-    if (openOrderWizard) {
-      openOrderWizard({
-        tierKey,
-        type: 'patch',
-        category: 'Custom Patches',
-        title: targetTitle,
-        rate: targetRate,
-        quantity: 100
-      });
-    } else if (setIsOrderWizardOpen) {
-      setIsOrderWizardOpen(true);
-    }
+    const resolvedTier = cardObj?.tierKey || tierKey || 'standard';
+    setSelectedTier(resolvedTier);
+    navigate(buildPackageOrderUrl({
+      service: 'patch',
+      tier: resolvedTier,
+      packageId: cardObj?.id || null,
+      source: 'patches_service_page'
+    }));
   };
 
   const defaultPatchProcessSteps = [
@@ -182,18 +201,18 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
       note: 'Free unlimited revisions until approved'
     },
     {
-      label: 'Sample Run (50–100 Pcs)',
-      time: '3–5 Business Days',
+      label: 'Starter Run (50–99 Pcs)',
+      time: '10–14 Business Days',
       note: 'Fast prototype & club batches'
     },
     {
-      label: 'Production Run (100–500 Pcs)',
-      time: '5–7 Business Days',
+      label: 'Standard Run (100–249 Pcs)',
+      time: '10–14 Business Days',
       note: 'Uniform & commercial batch orders'
     },
     {
-      label: 'Wholesale Bulk (500+ Pcs)',
-      time: '7–10 Business Days',
+      label: 'Wholesale Bulk (250+ Pcs)',
+      time: '10–14 Business Days',
       note: 'Priority dedicated factory line'
     },
     {
@@ -339,7 +358,7 @@ export const CustomPatchesSection = ({ hideTabs: _hideTabs = false, hideHero = f
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <button
               className="btn btn-primary-orange btn-lg"
-              onClick={() => handleStartOrder('standard')}
+              onClick={() => handleStartOrder('standard', cardsToRender[1] || cardsToRender[0])}
               style={{ fontWeight: 800, padding: '0.85rem 2rem', fontSize: '1.05rem' }}
             >
               {dbSettings.patch_hero_btn_primary || 'Order Custom Patches'} <ArrowRight size={20} />

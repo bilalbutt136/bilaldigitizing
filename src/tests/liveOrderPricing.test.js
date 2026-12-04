@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { getAvailableTiers, getServiceStartingPrice, calculatePackageQuote, formatUSD } from '../utils/livePricing.js';
+import {
+  getAvailableTiers,
+  getServiceStartingPrice,
+  calculatePackageQuote,
+  formatUSD,
+  buildPackageOrderUrl
+} from '../utils/livePricing.js';
+import { getPackageSizeInfo } from '../utils/packageSizeUtils.js';
 
 const active = (id, service_type, price, display_order = 1) => ({ id, service_type, price, display_order, title: id, is_active: true });
 
@@ -77,12 +84,63 @@ test('direct order flow and server enforce canonical pricing rather than browser
 });
 
 
-test('pricing-page selection reaches the wizard by live package ID', () => {
-  const page = fs.readFileSync('app/pricing/page.jsx', 'utf8');
+test('descending patch volume tiers and 5"+ oversized surcharge calculate accurately', () => {
+  const starter = active('pat-1', 'patches', 3.50, 1);
+  const standard = active('pat-2', 'patches', 2.40, 2);
+  const wholesale = active('pat-3', 'patches', 1.45, 3);
+  const patchTiers = [starter, standard, wholesale];
+
+  // 50-99 pcs = $3.50/pc (standard <= 4")
+  const q50 = calculatePackageQuote({ tier: wholesale, tiers: patchTiers, service: 'patch', quantity: 50, patchWidth: 3.5, patchHeight: 3.5 });
+  assert.equal(q50.unitPrice, 3.50);
+  assert.equal(q50.subtotal, 175);
+  assert.equal(q50.isOversized, false);
+
+  // 100-249 pcs = $2.40/pc (standard <= 4")
+  const q100 = calculatePackageQuote({ tier: starter, tiers: patchTiers, service: 'patch', quantity: 100, patchWidth: 4, patchHeight: 4 });
+  assert.equal(q100.unitPrice, 2.40);
+  assert.equal(q100.subtotal, 240);
+
+  // 250+ pcs = $1.45/pc (standard <= 4")
+  const q250 = calculatePackageQuote({ tier: starter, tiers: patchTiers, service: 'patch', quantity: 250, patchWidth: 4, patchHeight: 4 });
+  assert.equal(q250.unitPrice, 1.45);
+  assert.equal(q250.subtotal, 362.50);
+
+  // Even if DB still carries old inverted prices, livePricing enforces descending brackets
+  const invertedTiers = [active('pat-1', 'patches', 3.5, 1), active('pat-2', 'patches', 4.5, 2), active('pat-3', 'patches', 5.5, 3)];
+  const qInverted = calculatePackageQuote({ tier: invertedTiers[2], tiers: invertedTiers, service: 'patch', quantity: 250, patchWidth: 4, patchHeight: 4 });
+  assert.equal(qInverted.unitPrice, 1.45);
+
+  // 5"+ oversized patch adds +40% surcharge on top of volume unit rate (5"x5" @ 100 pcs => 2.40 * 1.4 = $3.36/pc)
+  const qOversized5 = calculatePackageQuote({ tier: standard, tiers: patchTiers, service: 'patch', quantity: 100, patchWidth: 5, patchHeight: 5 });
+  assert.equal(qOversized5.isOversized, true);
+  assert.equal(qOversized5.baseUnitPrice, 2.40);
+  assert.equal(qOversized5.unitPrice, 3.36);
+  assert.equal(qOversized5.subtotal, 336);
+
+  // Invalid dimensions reject quote
+  assert.equal(calculatePackageQuote({ tier: starter, tiers: patchTiers, service: 'patch', quantity: 50, patchWidth: 30, patchHeight: 4 }), null);
+
+  // packageSizeUtils never defaults patch packages to 12" x 12"
+  assert.equal(getPackageSizeInfo({ title: 'Starter Batch (50–99 Pcs)', service_type: 'patches' }, 'patch', 0).maxInches, 3.5);
+  assert.equal(getPackageSizeInfo({ title: 'Wholesale Bulk (250+ Pcs)', service_type: 'patches' }, 'patches', 2).maxInches, 4.0);
+  assert.doesNotMatch(getPackageSizeInfo({ title: 'Wholesale Bulk (250+ Pcs)', service_type: 'patches' }, 'patches', 2).limit, /12"/);
+});
+
+test('pricing-page, homepage and service selections route cleanly to /order with package pre-selection', () => {
+  const pricingPage = fs.readFileSync('app/pricing/page.jsx', 'utf8');
+  const servicesSection = fs.readFileSync('src/components/public/ServicesSection.jsx', 'utf8');
+  const embPage = fs.readFileSync('src/components/public/EmbroideryDigitizingPage.jsx', 'utf8');
+  const patchesPage = fs.readFileSync('src/components/public/CustomPatchesSection.jsx', 'utf8');
   const modal = fs.readFileSync('src/components/customer/OrderWizardModal.jsx', 'utf8');
   const store = fs.readFileSync('src/components/customer/StoreOrderModal.jsx', 'utf8');
-  assert.match(page, /handleOrder\(pkg\.serviceType, pkg\.title, pkg\.price, pkg\.id\)/);
-  assert.match(page, /getAvailableTiers\(dynamicPricingTiers, activeTab\)/);
+  assert.match(pricingPage, /handleOrder\(pkg\.serviceType, pkg\.title, pkg\.price, pkg\.id, pkg\.tierKey\)/);
+  assert.match(pricingPage, /getAvailableTiers\(dynamicPricingTiers, activeTab\)/);
+  assert.match(pricingPage, /buildPackageOrderUrl/);
+  assert.match(servicesSection, /buildPackageOrderUrl/);
+  assert.match(embPage, /buildPackageOrderUrl/);
+  assert.match(patchesPage, /buildPackageOrderUrl/);
+  assert.equal(buildPackageOrderUrl({ service: 'patch', tier: 'premium', packageId: 'pat-3', source: 'pricing_page' }), '/order?service=patch&tier=premium&package=pat-3&source=pricing_page');
   assert.match(modal, /initialPackage=\{orderWizardInitialData\?\.selectedPackage \|\| orderWizardInitialData\?\.package_id/);
   assert.match(store, /const hasValidPrice = Number\.isFinite\(unitPrice\) && unitPrice > 0/);
   assert.doesNotMatch(store, /selectedStoreItem\.price \|\| '\$10\.00'/);

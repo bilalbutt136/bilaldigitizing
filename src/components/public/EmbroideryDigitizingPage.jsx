@@ -9,9 +9,12 @@ import {
 } from 'lucide-react';
 import { PackageCard } from './PackageCard';
 import { ServiceProcessTimelineSection } from './ServiceProcessTimelineSection';
+import { buildPackageOrderUrl } from '../../utils/livePricing';
+import { useNavigate } from '../../utils/navigation';
 
 export const EmbroideryDigitizingPage = ({ hideHero = false }) => {
-  const { setIsOrderWizardOpen, openOrderWizard, dynamicPricingTiers = [], homePageConfig = {} } = useAppState();
+  const { dynamicPricingTiers = [], homePageConfig = {} } = useAppState();
+  const navigate = useNavigate();
   const dbSettings = homePageConfig?.settings || {};
 
   const [_selectedTier, setSelectedTier] = useState('standard');
@@ -124,21 +127,18 @@ export const EmbroideryDigitizingPage = ({ hideHero = false }) => {
 
 
   const handleSelectTier = (tierKey = 'standard', cardObj = null) => {
-    setSelectedTier(tierKey);
-    if (openOrderWizard) {
-      openOrderWizard({
-        tierKey,
-        type: 'embroidery',
-        title: cardObj?.title || `${tierKey.toUpperCase()} Digitizing`,
-        rate: cardObj?.rate
-      });
-    } else if (setIsOrderWizardOpen) {
-      setIsOrderWizardOpen(true);
-    }
+    const resolvedTier = cardObj?.tierKey || tierKey || 'standard';
+    setSelectedTier(resolvedTier);
+    navigate(buildPackageOrderUrl({
+      service: 'embroidery',
+      tier: resolvedTier,
+      packageId: cardObj?.id || null,
+      source: 'embroidery_service_page'
+    }));
   };
 
   const handleStartOrder = () => {
-    handleSelectTier('standard');
+    handleSelectTier('standard', activeCards[1] || activeCards[0]);
   };
 
   return (
