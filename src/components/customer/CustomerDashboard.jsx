@@ -20,7 +20,6 @@ import {
   User,
   Sun,
   Moon,
-  PenTool as _PenTool,
   X,
   Zap,
   PackageCheck,
@@ -541,12 +540,10 @@ export const CustomerDashboard = () => {
 
   // Live dynamic package tier starting prices from Supabase
   const embTiers = (dynamicPricingTiers || []).filter(t => matchCategory(t?.service_type, 'embroidery'));
-  const vecTiers = (dynamicPricingTiers || []).filter(t => matchCategory(t?.service_type, 'vector'));
   const patchTiers = (dynamicPricingTiers || []).filter(t => matchCategory(t?.service_type, 'patch'));
 
   const embMinPrice = embTiers.length > 0 ? Math.min(...embTiers.map(t => Number(t?.price) || 10)) : 10;
-  const vecMinPrice = vecTiers.length > 0 ? Math.min(...vecTiers.map(t => Number(t?.price) || 15)) : 15;
-  const patchMinPrice = patchTiers.length > 0 ? Math.min(...patchTiers.map(t => Number(t?.price) || 1.5)) : 1.5;
+  const patchMinPrice = patchTiers.length > 0 ? Math.min(...patchTiers.map(t => Number(t?.price) || 1.45)) : 1.45;
 
   const studioServiceList = [
     {
@@ -555,13 +552,6 @@ export const CustomerDashboard = () => {
       desc: 'DST, PES, EMB files with wilcom native stitch pathing',
       icon: Layers,
       price: `$${embMinPrice % 1 === 0 ? embMinPrice : embMinPrice.toFixed(2)}`
-    },
-    {
-      id: 'vector',
-      title: 'Vector Art Tracing',
-      desc: 'Crisp vector AI, EPS, SVG for printing & engraving',
-      icon: PenTool,
-      price: `$${vecMinPrice % 1 === 0 ? vecMinPrice : vecMinPrice.toFixed(2)}`
     },
     {
       id: 'patch',
@@ -1577,7 +1567,7 @@ export const CustomerDashboard = () => {
                     </div>
                   )}
 
-                  {/* 3 Core Services Choice */}
+                  {/* 2 Core Services Choice */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.25rem' }}>
                     <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                       Studio Services

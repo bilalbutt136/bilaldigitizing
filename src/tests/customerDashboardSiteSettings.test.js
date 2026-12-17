@@ -12,6 +12,14 @@ test('CustomerDashboard safely defines and destructures siteSettings from useApp
   assert.match(content, /Boolean\(siteSettings\?\.enableAppInstallPrompt\)/, 'Install prompt feature check uses safe siteSettings');
 });
 
+test('CustomerDashboard does not reference removed PenTool icon or dead vector card', () => {
+  const content = read('src/components/customer/CustomerDashboard.jsx');
+  assert.doesNotMatch(content, /\bPenTool\b|\b_PenTool\b/);
+  assert.match(content, /id:\s*'embroidery'/);
+  assert.match(content, /id:\s*'patch'/);
+  assert.doesNotMatch(content, /id:\s*'vector'/);
+});
+
 test('audioNotification properly scopes resolvedMsgId without reference error', () => {
   const content = read('src/utils/audioNotification.js');
   assert.match(content, /let resolvedMsgId = messageId;/, 'resolvedMsgId must be declared with let');
